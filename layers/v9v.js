@@ -120,8 +120,8 @@ SCH.pendDo = (id, ok) => {
   const mine = () => SCH.GROUPS.filter(g => g.mentor === p.by && g.status !== 'Closed');
   const find = n => mine().find(g => v9vKey(g.name) === v9vKey(n) || v9vKey(progName(g.prog)) === v9vKey(n));
   const prFor = n => PROGS.find(x => v9vKey(x.name) === v9vKey(n) || v9vKey(progName(x.id)) === v9vKey(n) || v9vKey(x.subject || '') === v9vKey(n));
-  const plan = subs.map(n => { const g = find(n); return { n, g, pr: prFor(n) }; });
-  const impact = [d ? 'Uses ' + d.id + ' (a matching record exists)' : 'New Student ID, class ' + p.cls].concat(subs.length ? ['Classes: ' + plan.map(x => x.n + (x.g ? ' (existing class)' : ' (new class)')).join(', ')] : legacy ? ['Added to ' + legacy.name] : [], [plan.some(x => x.pr) ? 'Enrolled and billed from ' + fdate(p.start || TODAY) + ': ' + plan.filter(x => x.pr).map(x => x.pr.name + ' (' + money(x.pr.fee) + ')').join(', ') : 'No programme matches these subjects yet, so nothing is billed until you add an enrolment in Programmes & Enrolments'].concat(plan.some(x => !x.pr) && plan.some(x => x.pr) ? ['Not billed yet (no matching programme): ' + plan.filter(x => !x.pr).map(x => x.n).join(', ')] : [], p.gmail ? ['Student Portal opens for ' + p.gmail] : []));
+  const plan = subs.map(n => { const g = find(n); return { n, g, pr: prFor(n) || null }; });
+  const impact = [d ? 'Uses ' + d.id + ' (a matching record exists)' : 'New Student ID, class ' + p.cls].concat(subs.length ? ['Classes: ' + plan.map(x => x.n + (x.g ? ' (existing class)' : ' (new class)')).join(', ')] : legacy ? ['Added to ' + legacy.name] : [], ['Enrolled from ' + fdate(p.start || TODAY) + ': ' + plan.map(x => x.n + ' (' + (x.pr ? money(x.pr.fee) : 'new subject, fee BDT 0 until you set it') + ')').join(', ')].concat(plan.some(x => !x.pr) ? ['New subject added to Programmes: ' + plan.filter(x => !x.pr).map(x => x.n).join(', ') + ' · set its fee in Programmes & Enrolments'] : [], p.gmail ? ['Student Portal opens for ' + p.gmail] : []));
   SCH.confirm({ kind: 'submit', title: 'Approve ' + p.name + '?', body: d ? 'A matching record exists (' + d.id + '). Approving links to it instead of making a second student.' : 'A new student record is made.', impact, ok: 'Approve', onOk: () => {
     let s = d;
     if (!s) { s = { id: 'STU-' + (1001 + STUDENTS.length), name: p.name, guardian: p.guardian, phone: p.phone, cls: p.cls, board: p.board, beh: 'good', joined: p.start || TODAY, status: 'Active', notes: [{ d: TODAY, t: 'Added by ' + SCH.mName(p.by) + ' and approved by ' + (ME() || {}).name + '.' + (subs.length ? ' Subjects: ' + subs.join(', ') + '.' : '') + ' ' + (p.note || ''), by: (ME() || {}).name }], gmail: p.gmail }; STUDENTS.push(s); }
@@ -129,7 +129,7 @@ SCH.pendDo = (id, ok) => {
     const nextId = () => 'G' + (1 + Math.max(0, ...SCH.GROUPS.map(x => +(/^G(\d+)$/.exec(x.id || '') || [0, 0])[1])));
     const keep = [];
     plan.forEach(x => {
-      let g = x.g;
+      let g = x.g; x.pr = x.pr || V9V.progFor(x.n);
       if (!g) { g = { key: x.pr ? x.pr.id + '|' + p.by + '|' : 'req|' + p.by + '|' + v9vKey(x.n), id: nextId(), prog: x.pr ? x.pr.id : '', mentor: p.by, batch: '', name: x.n, stu: [], per: 2, status: 'Active', custom: { subject: x.n, board: p.board || '', level: p.cls || '', type: 'Group', when: '' } }; SCH.GROUPS.push(g); }
       if (g.status === 'Pending') g.status = 'Active';
       if (!g.prog && x.pr) { g.prog = x.pr.id; g.key = x.pr.id + '|' + p.by + '|'; }
@@ -230,7 +230,7 @@ V9V.combo = (sel, custom) => {
   const pick = (v, t) => { sel.value = v; inp.value = t; dd.hidden = true; sel.dispatchEvent(new Event('change', { bubbles: true })); };
   const draw = () => {
     const q = inp.value.trim(), l = items().filter(x => !q || V9V.match(x.t, q)).slice(0, 40), exact = items().some(x => v9vKey(x.t) === v9vKey(q));
-    dd.innerHTML = (custom && q && !exact ? '<button type="button" class="v9v-add" data-new="1">+ Use “' + v9vEsc(q) + '” as a new programme</button>' : '') + l.map((x, i) => '<button type="button" data-i="' + i + '">' + v9vEsc(x.t) + '</button>').join('') || '<p class="v9h-ph">No match</p>';
+    dd.innerHTML = (custom && q && !exact ? '<button type="button" class="v9v-add" data-new="1">+ Use “' + v9vEsc(q) + '” as a new ' + (sel.dataset.noun || 'programme') + '</button>' : '') + l.map((x, i) => '<button type="button" data-i="' + i + '">' + v9vEsc(x.t) + '</button>').join('') || '<p class="v9h-ph">No match</p>';
     dd.hidden = false; dd._l = l;
   };
   const useNew = () => {
@@ -272,6 +272,19 @@ V9V.portalSync = s => {
 
 /* ---- delete a subject from a student (Owner / Admin) ---- */
 V9V.subjChain = id => { let c = ENROL.find(x => x.id === id); while (c && c.prev && ENROL.find(x => x.id === c.prev)) c = ENROL.find(x => x.id === c.prev); const out = []; while (c) { out.push(c); c = c.next ? ENROL.find(x => x.id === c.next) : null; } return out; };
+V9V.subjDelCore = id => {   /* the removal itself; used by the office button and by an approved teacher request */
+  const e = ENROL.find(x => x.id === id); if (!e) return { ok: false, msg: 'This subject is already gone' };
+  const ch = V9V.subjChain(id), ids = ch.map(x => x.id), sid = e.stu, name = progName(e.prog), s = stuOf(sid);
+  const invs = INVOICES.filter(i => i.stu === sid && (i.items || []).some(it => ids.includes(it.enr)));
+  const paid = invs.filter(i => invPaid(i) > 0);
+  if (paid.length) return { ok: false, msg: 'Money was already received for ' + name + ' (' + paid.map(i => mlab(i.month)).join(', ') + '). Use Change status → Withdrawn instead, so the accounts stay correct.' };
+  invs.forEach(i => { if (i.items.every(it => ids.includes(it.enr))) INVOICES.splice(INVOICES.indexOf(i), 1); else i.items = i.items.filter(it => !ids.includes(it.enr)); });
+  ids.forEach(x => ENROL.splice(ENROL.findIndex(y => y.id === x), 1));
+  try { V8.sync(sid); } catch (x) { }
+  try { if (typeof movements === 'function') MOVES = movements(); } catch (x) { }
+  log('Subject deleted', s.name + ' · ' + name, ch.length + ' period(s)');
+  return { ok: true, name, sid, sname: s.name };
+};
 V9V.subjDel = id => {
   const e = ENROL.find(x => x.id === id); if (!e) return;
   if (typeof V9J === 'undefined' || !V9J.boss()) { toast('Only the Owner or an Admin can delete a subject'); return; }
@@ -281,10 +294,71 @@ V9V.subjDel = id => {
   if (paid.length) { toast('Money was already received for ' + name + ' (' + paid.map(i => mlab(i.month)).join(', ') + '). Use Change status → Withdrawn instead, so the accounts stay correct.'); return; }
   const gone = invs.filter(i => i.items.every(it => ids.includes(it.enr)));
   SCH.confirm({ kind: 'delete', title: 'Delete ' + esc(name) + ' for ' + esc(s.name) + '?', body: 'The subject is removed from this student completely. This cannot be undone.', impact: [ch.length + ' enrolment period' + (ch.length > 1 ? 's' : '') + ' removed', gone.length ? gone.length + ' unpaid invoice' + (gone.length > 1 ? 's' : '') + ' removed (' + gone.map(i => mlab(i.month)).join(', ') + ')' : 'No invoice is affected', invs.length - gone.length ? 'This subject’s line is taken off ' + (invs.length - gone.length) + ' other invoice(s)' : 'Removed from the teacher’s class list', 'Nothing was paid for this subject'].filter(Boolean), ok: 'Delete subject', onOk: () => {
-    invs.forEach(i => { if (gone.includes(i)) INVOICES.splice(INVOICES.indexOf(i), 1); else i.items = i.items.filter(it => !ids.includes(it.enr)); });
-    ids.forEach(x => ENROL.splice(ENROL.findIndex(y => y.id === x), 1));
-    try { V8.sync(sid); } catch (x) { }
-    try { if (typeof movements === 'function') MOVES = movements(); } catch (x) { }
-    log('Subject deleted', s.name + ' · ' + name, ch.length + ' period(s)'); closeSheet(); render(); stuView(sid, 'sub'); toast(name + ' deleted for ' + s.name);
+    const r = V9V.subjDelCore(id); if (!r.ok) { toast(r.msg); return; }
+    closeSheet(); render(); stuView(sid, 'sub'); toast(name + ' deleted for ' + s.name);
   } });
 };
+
+
+/* ---- a programme for a subject typed by hand (fee BDT 0 until the office sets it) ---- */
+V9V.progFor = name => {
+  const nm = V9V.canon ? V9V.canon(String(name).trim()) : String(name).trim();
+  let p = PROGS.find(x => v9vKey(x.name) === v9vKey(nm));
+  if (!p) { p = { id: 'PRG-' + ('0' + (PROGS.length + 1)).slice(-2), name: nm, fee: 0, cycle: 'Monthly', subject: nm, board: '', level: '', type: 'One-to-One', classes: 8, minutes: 60, desc: '', status: 'Active', custom: [] }; PROGS.push(p); log('Programme added', p.name, p.id + ' · typed in by a teacher request · fee to be set'); }
+  return p;
+};
+
+/* ---- teachers: every subject change is a request the office approves (add, change status, remove) ---- */
+V8.direct = () => ST.role !== 'Mentor';
+try { SCH.MODS = SCH.MODS.filter(m => m[0] !== 'subjdirect'); } catch (e) { }
+(() => {
+  const _add = V8.subjAdd;
+  V8.subjAdd = sid => {
+    if (ST.role !== 'Mentor') return _add(sid);
+    const have = ENROL.filter(e => e.stu === sid && V8.enLive(e)).map(e => e.prog), list = PROGS.filter(p => p.status !== 'Archived' && !have.includes(p.id));
+    sheet('ADD A SUBJECT', esc(stuOf(sid).name), `${note('This goes to the office. They approve it and set the fee. Type to search, or write a subject that is not in the list.', 'info', 'info')}${fld('Subject', `<select id="sa-p">${opts(list.map(p => [p.id, p.name]))}</select>`)}${fld('Start month', `<select id="sa-m">${opts([CUR, nextM(CUR)].map(m => [m, mlab(m)]), nextM(CUR))}</select>`)}${fld('Note for the office', '<input id="sa-n" placeholder="e.g. Guardian asked for extra Maths support">')}
+      <div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px">${SCH.btn('Cancel', `V8.tpSubj('${sid}')`)}${SCH.btn('Send to the office', `V8.subjAddSave('${sid}')`, { cls: 'p', icon: 'send' })}</div>`);
+    const sel = document.getElementById('sa-p'); if (sel) { sel.dataset.noun = 'subject'; V9V.combo(sel, true); const i = sel.parentNode.querySelector('.v9v-cb input'); if (i) { i.value = ''; sel.selectedIndex = -1; i.placeholder = 'Type or choose a subject'; } }
+  };
+  const _sas = V8.subjAddSave;
+  V8.subjAddSave = sid => {
+    const sel = document.getElementById('sa-p');
+    if (ST.role === 'Mentor' && sel && sel.value === '__new') {
+      const nm = (sel.options[sel.selectedIndex] || {}).textContent || '';
+      if (nm.trim().length < 2) { toast('Write the subject name'); return; }
+      V8.SREQ.push({ id: V9V.srId(), by: SCH.mentor(), sid, kind: 'add', prog: '', custom: nm.trim(), M: SCH.val('sa-m'), note: SCH.val('sa-n'), status: 'Pending', at: SCH.nowStamp() });
+      log('Subject requested', stuOf(sid).name, nm.trim()); V8.tpSubj(sid); render(); toast('Sent to the office'); return;
+    }
+    if (ST.role === 'Mentor' && sel && !sel.value) { toast('Choose or write a subject'); return; }
+    return _sas(sid);
+  };
+  const _rt = V8.reqText;
+  V8.reqText = r => r.kind === 'add' && !r.prog && r.custom ? 'add ' + r.custom + ' (new subject) from ' + mlab(r.M) : r.kind === 'del' ? 'remove ' + (r.pname || progName((ENROL.find(e => e.id === r.en) || {}).prog)) : _rt(r);
+  const _sd = V8.sreqDo;
+  V8.sreqDo = function (id, ok) {
+    const r = V8.SREQ.find(x => x.id === id);
+    if (r && r.status === 'Pending' && ST.role !== 'Mentor' && SCH.can('stusubj', 'p')) {
+      if (r.kind === 'add' && !r.prog && r.custom && ok) r.prog = V9V.progFor(r.custom).id;
+      if (r.kind === 'del') {
+        const done = st => { r.status = st; r.done = SCH.nowStamp(); r.doneBy = V8.me().name; };
+        if (!ok) { done('Declined'); log('Subject request declined', stuOf(r.sid).name, V8.reqText(r)); render(); toast('Declined'); return; }
+        const res = V9V.subjDelCore(r.en); if (!res.ok) { toast(res.msg); return; }
+        done('Approved'); render(); toast(res.name + ' removed for ' + res.sname); return;
+      }
+    }
+    return _sd.apply(this, arguments);
+  };
+})();
+V9V.subjAskDel = en => {
+  const e = ENROL.find(x => x.id === en); if (!e || ST.role !== 'Mentor') return; const name = progName(e.prog);
+  if (V8.SREQ.some(r => r.kind === 'del' && r.en === en && r.status === 'Pending')) { toast('Already sent to the office'); return; }
+  sheet('REMOVE A SUBJECT', esc(stuOf(e.stu).name) + ' · ' + esc(name), `${note('The office checks this first. If money was already received for the subject, they will withdraw it instead of deleting it.', 'info')}${fld('Reason', '<input id="sd-r" placeholder="e.g. Added by mistake, student left this subject">')}
+    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px">${SCH.btn('Cancel', `V8.tpSubj('${e.stu}')`)}${SCH.btn('Send to the office', `V9V.subjAskDelSave('${en}')`, { cls: 'p bad', icon: 'send' })}</div>`);
+};
+V9V.subjAskDelSave = en => {
+  const e = ENROL.find(x => x.id === en), r = SCH.val('sd-r'); if (!e) return; if (SCH.err('sd-r', r.length < 3 ? 'Write a short reason.' : '')) return;
+  V8.SREQ.push({ id: V9V.srId(), by: SCH.mentor(), sid: e.stu, kind: 'del', en, pname: progName(e.prog), note: r, status: 'Pending', at: SCH.nowStamp() });
+  log('Subject removal requested', stuOf(e.stu).name, progName(e.prog)); V8.tpSubj(e.stu); render(); toast('Sent to the office');
+};
+
+V9V.srId = () => 'SR-' + (1 + Math.max(0, ...V8.SREQ.map(r => +((/^SR-(\d+)$/.exec(r.id || '') || [0, 0])[1]))));
