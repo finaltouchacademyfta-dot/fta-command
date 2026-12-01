@@ -56,19 +56,30 @@
       if (d.type === 'fta-updated') updateReady();
     });
     /* look for a new version now and then (the page itself opens from this device at once) */
-    setInterval(() => { if (REG && document.visibilityState === 'visible') REG.update().catch(() => { }); }, 30 * 60000);
+    setInterval(() => { if (REG && document.visibilityState === 'visible') REG.update().catch(() => { }); }, 10 * 60000);
+    /* a new worker took over from an older one while this page was open: same card */
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => updateReady());
     document.addEventListener('visibilitychange', () => { if (REG && document.visibilityState === 'visible') REG.update().catch(() => { }); });
   });
-  /* a new version is installed: one tap reloads (never by itself, so nothing being typed is lost) */
+  /* a new version is installed: a clear card with one button; one tap saves any open work and reloads (never by itself, so nothing being typed is lost) */
   function updateReady() {
     if (document.getElementById('fta-upd')) return;
-    const b = document.createElement('div'); b.id = 'fta-upd'; b.setAttribute('role', 'status');
-    b.innerHTML = '<span>A new version of the app is ready.</span><button type="button">Reload</button><button type="button" aria-label="Later">×</button>';
-    b.style.cssText = 'position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:14px;background:#111;color:#F2F2F2;font:600 14px/1.3 Inter,system-ui,sans-serif;border:1px solid rgba(231,199,127,.55);box-shadow:0 14px 34px -10px rgba(0,0,0,.6);max-width:calc(100vw - 24px)';
-    const [, ok, no] = b.children;
-    ok.style.cssText = 'border:1px solid #E7C77F;background:#1E1E1E;color:#F1D79B;border-radius:10px;padding:7px 14px;font:inherit;cursor:pointer';
-    no.style.cssText = 'border:0;background:transparent;color:#BDBDBD;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px';
-    ok.onclick = async () => { ok.disabled = true; ok.textContent = 'Saving…'; try { if (FTA.sync) await Promise.race([FTA.sync(), new Promise(r => setTimeout(r, 4000))]); } catch (e) { } location.reload(); };
+    if (!document.getElementById('fta-upd-css')) {
+      const st = document.createElement('style'); st.id = 'fta-upd-css';
+      st.textContent = '#fta-upd{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483600;width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;background:linear-gradient(180deg,#1C1A15,#121110);color:#F5EFE0;font:500 13.5px/1.35 Inter,system-ui,sans-serif;border:1px solid rgba(231,199,127,.6);box-shadow:0 18px 40px -12px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.4);animation:ftaUpIn .35s cubic-bezier(.2,.9,.3,1.2)}'
+        + '#fta-upd .fu-i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(231,199,127,.14);border:1px solid rgba(231,199,127,.45);color:#F1D79B}'
+        + '#fta-upd .fu-t{flex:1;min-width:0}#fta-upd .fu-t b{display:block;font-size:14.5px;font-weight:700;color:#FFF6DD}#fta-upd .fu-t span{color:#C9C2B0;font-size:12.5px}'
+        + '#fta-upd .fu-go{flex:none;border:0;border-radius:11px;padding:10px 16px;font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer;color:#1A1204;background:linear-gradient(180deg,#E9CB84,#C79A3C);box-shadow:0 6px 16px -8px rgba(231,199,127,.8)}'
+        + '#fta-upd .fu-go:disabled{opacity:.7;cursor:default}#fta-upd .fu-x{flex:none;border:0;background:transparent;color:#A9A292;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}'
+        + '@keyframes ftaUpIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}@media(prefers-reduced-motion:reduce){#fta-upd{animation:none}}@media(max-width:380px){#fta-upd .fu-t span{display:none}}';
+      document.head.appendChild(st);
+    }
+    const b = document.createElement('div'); b.id = 'fta-upd'; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite');
+    b.innerHTML = '<div class="fu-i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>'
+      + '<div class="fu-t"><b>Update available</b><span>Tap Update to get the latest version.</span></div>'
+      + '<button type="button" class="fu-go">Update</button><button type="button" class="fu-x" aria-label="Later">×</button>';
+    const ok = b.querySelector('.fu-go'), no = b.querySelector('.fu-x');
+    ok.onclick = async () => { ok.disabled = true; ok.textContent = 'Updating…'; try { if (FTA.sync) await Promise.race([FTA.sync(), new Promise(r => setTimeout(r, 4000))]); } catch (e) { } location.reload(); };
     no.onclick = () => b.remove();
     document.body.appendChild(b);
   }

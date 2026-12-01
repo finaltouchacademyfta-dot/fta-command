@@ -4555,7 +4555,7 @@ stuList = function (pg) {
     return qcard({ name: s.name, id: s.id, tone: stuTone(s), tags: uniq(en.map(e => e.type)), status: pill(s.status) + ' ' + stuPayPill(s), open: `stuView(${J(s.id)})`,
       boxes: [[money(stuMonthBilled(s, m)), 'Payable · ' + MF[+m.slice(5) - 1]], [money(stuMonthPaid(s, m)), 'দিয়েছে ✓', 'ok'], due ? [money(due), 'মোট বাকি', 'bad'] : adv > 0 ? [money(adv), 'অগ্রিম জমা', 'gold'] : ['—', 'সব শোধ', 'ok']],
       actions: `<button class="btn s" onclick="stuView(${J(s.id)})">${ic('info')}View</button>${R_().edit ? `<button class="btn s p" onclick="payForm(${J(s.id)})">${ic('payments')}Payment</button>` : ''}`,
-      foot: `<span>Guardian: <b>${esc(s.guardian)}</b></span><span>WhatsApp: ${waA(s.phone, 'Mobile')}</span><span class="sub">${en.map(e => esc(progName(e.prog)) + ' · ' + esc(menName(e.mentor))).join(' | ')}</span>` });
+      foot: `<div class="sx-ct"><div class="sx-c"><small>Guardian</small><b>${esc(s.guardian)}</b></div><div class="sx-c"><small>WhatsApp</small><span>${waA(s.phone, 'Mobile')}</span></div></div><div class="sx-subs"><small class="sx-t">Studying</small>${en.length ? en.map(e => `<span class="sx-sub"><b>${esc(progName(e.prog))}</b><em>${esc(menName(e.mentor))}</em></span>`).join('') : '<span class="sx-none">No subject enrolled yet</span>'}</div>` });
   }).join('')}</div>` : '<div class="tw"><div class="empty">কোনো student পাওয়া যায়নি।</div></div>') + pager(pre.length, ST.sp, 'stuPage', 12);
 };
 const _psStu = PAGES.students;

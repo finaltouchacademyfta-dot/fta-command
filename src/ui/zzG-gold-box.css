@@ -1,0 +1,11 @@
+/* gold outline on every card-style box, all themes and skins */
+html:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(.card,.kpi,.tw,.ph-card,.ncard,.sc-tile,.wal,.qc,.banner,.rs){border-color:color-mix(in srgb,var(--gold,#D4A84A) 60%,transparent)!important}
+html:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(.card,.kpi):hover{border-color:var(--gold,#D4A84A)!important}
+
+/* profile tabs in a sheet: real buttons, not loose text. Wrap to a tidy grid, current one filled gold */
+html:root:root:root:root:root #sheet .tabs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px!important;border-bottom:0!important;overflow:visible!important;padding-bottom:12px;margin-bottom:10px}
+html:root:root:root:root:root #sheet .tabs button{display:flex!important;align-items:center;justify-content:center;text-align:center;white-space:normal!important;min-height:44px;padding:8px 10px!important;font-size:14px;font-weight:700;line-height:1.2;border:1px solid var(--line-2)!important;border-radius:11px!important;background:var(--surface-2)!important;color:var(--ink)!important;box-shadow:none!important}
+html:root:root:root:root:root #sheet .tabs button:hover{border-color:var(--gold)!important}
+html:root:root:root:root:root #sheet .tabs button.on{background:linear-gradient(180deg,var(--gold),color-mix(in srgb,var(--gold) 78%,#000))!important;border-color:var(--gold)!important;color:var(--on-gold,#1A1204)!important;box-shadow:0 4px 14px -6px color-mix(in srgb,var(--gold) 70%,transparent)!important}
+@media(max-width:600px){html:root:root:root:root:root #sheet .tabs{grid-template-columns:1fr 1fr}}
+html:root:root:root:root:root #sheet .tabs button::after,html:root:root:root:root:root #sheet .tabs button::before{display:none!important}

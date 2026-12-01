@@ -672,3 +672,15 @@ html body:not(#zz3a):not(#zz3b):not(#zz3c):not(#zz3d):not(#zz3e) #zl-room .zl-pf
 .zl-mute:hover{border-color:var(--zl-gold);color:var(--zl-gold)}
 @media (max-width:760px){.zl-prev{aspect-ratio:4/3}.zl-pvav p{display:none}.zl-pvav .zc-av{width:76px;height:76px;font-size:26px}}
 @media (hover:none){.zl-pinb{left:auto;top:auto;right:8px;bottom:8px;transform:none;width:32px;height:32px;opacity:.85}.zl-pinb .zi{width:16px;height:16px}}
+/* role badges (Mentor / Student / Office) next to every name, WhatsApp-label style */
+.zc-badge{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;font:700 10.5px/1.5 var(--f-ui,system-ui);letter-spacing:.02em;vertical-align:middle;border:1px solid transparent;white-space:nowrap}
+.zc-badge.mentor{background:color-mix(in srgb,#c9a44c 20%,transparent);color:#a77f1c;border-color:color-mix(in srgb,#c9a44c 45%,transparent)}
+.zc-badge.student{background:color-mix(in srgb,#2f9e6e 16%,transparent);color:#1f7d55;border-color:color-mix(in srgb,#2f9e6e 40%,transparent)}
+.zc-badge.office{background:color-mix(in srgb,#5b7fd6 16%,transparent);color:#3d62b8;border-color:color-mix(in srgb,#5b7fd6 40%,transparent)}
+html[data-theme="dark"] .zc-badge.mentor{color:#e7c77f}html[data-theme="dark"] .zc-badge.student{color:#74d6a6}html[data-theme="dark"] .zc-badge.office{color:#9db8f5}
+.zc-sep{font-style:normal;opacity:.55;margin:0 4px}
+.zc-ht b{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
+.zc-ab.sure{background:#c0392b;color:#fff;width:auto;padding:0 10px;border-radius:15px;font:700 11px var(--f-ui,system-ui)}
+.zc-ab.sure::after{content:" Tap again";margin-left:4px}
+.zc-ed{min-width:min(280px,60vw)}.zc-ed textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--zc-line,rgba(127,127,127,.35));background:transparent;color:inherit;font:inherit;padding:8px;resize:vertical}
+.zc-edb{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}.zc-edb button{border:1px solid var(--zc-line,rgba(127,127,127,.35));background:transparent;color:inherit;border-radius:999px;padding:5px 14px;font:700 12px var(--f-ui,system-ui);cursor:pointer}.zc-edb button.p{background:var(--zc-g,#c9a44c);color:#1a1405;border-color:transparent}

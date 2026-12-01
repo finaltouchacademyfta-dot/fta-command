@@ -231,7 +231,11 @@
     const R = me.role, office = has(MSG_OFFICE, R);
     if (!office && R !== 'Mentor' && R !== 'Student') return NO('You cannot send messages');
     if (data == null) return prev ? (office ? YES(null) : NO('Only the Owner or Admin can remove a message')) : IGNORE;
-    if (prev) return IGNORE;                                                            /* a sent message never changes */
+    if (prev) {                                                                          /* a sent message changes only when the office edits it */
+      if (!office || typeof data.text !== 'string') return IGNORE;
+      const nt = txt(data.text, 2000).trim(); if (!nt) return NO('Write a message'); if (nt === prev.text) return IGNORE;
+      return { ok: true, merged: true, data: Object.assign({}, prev, { text: nt, edited: true, editedAt: new Date(now || Date.now()).toISOString(), editedBy: 'U:office' }) };
+    }
     const mine = R === 'Mentor' ? me.mentor_id : R === 'Student' ? me.student_id : 'U:office';
     if (!mine) return NO('Your account is not linked yet');
     const room = String(data.room || ''), text = txt(data.text, 2000).trim();

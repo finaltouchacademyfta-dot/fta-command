@@ -6,3 +6,40 @@ $M .v9v-rm{border:0;background:transparent;color:var(--muted);cursor:pointer;fon
 $M .v9v-cnt{margin-right:auto;font-size:12.5px;color:var(--muted);align-self:center}
 $M #v9h-pop input#v9v-q{width:100%;margin-bottom:10px}
 @media(max-width:560px){$M #sheet .grid.g2 .fld.v9h-wide{grid-column:1/-1}}
+/* Theme picker on phones: same content as the laptop, but compact so the whole list is in reach */
+@media(max-width:600px){
+html:root #sheet .skl{gap:8px;margin-bottom:10px}
+html:root #sheet .sk{padding:7px;border-radius:12px;font-size:13px;line-height:1.25}
+html:root #sheet .sk .pv{height:44px;margin-bottom:6px;border-radius:8px}
+html:root #sheet .sk .pv .m{padding:5px;gap:4px}
+html:root #sheet .sk .pv .m span{height:7px;border-radius:4px}
+html:root #sheet .sk small{font-size:11px;line-height:1.3;margin-top:1px}
+html:root #sheet .thl{grid-template-columns:1fr 1fr;gap:8px}
+html:root #sheet .th{padding:7px 9px;font-size:13px;gap:8px;border-radius:12px}
+html:root #sheet .th .sw{transform:scale(.85);transform-origin:left center}
+}
+.v9v-cb{position:relative}.v9v-cb input{width:100%}
+.v9v-dd{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;max-height:240px;overflow:auto;background:var(--surface);border:1px solid var(--gold);border-radius:12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.v9v-dd button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 12px;font-size:14px;cursor:pointer}
+.v9v-dd button:hover{background:var(--gold-faint)}.v9v-dd .v9v-add{color:var(--gold-ink);font-weight:600}.v9v-dd .v9h-ph{padding:10px 12px;margin:0}
+
+/* student card: guardian + subjects read at a glance, in boxes */
+.qc-f:has(.sx-ct){display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch}
+.qc-f .sx-ct{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sx-c{border:1px solid var(--line-2);background:var(--surface-2);border-radius:11px;padding:8px 12px;min-width:0}
+.sx-c>small,.sx-t{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sx-c b,.sx-c span{display:block;font-size:15px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.sx-c a{font-weight:700}
+.sx-subs{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.sx-subs .sx-t{width:100%;margin-bottom:-2px}
+.sx-sub{display:flex;flex-direction:column;border:1px solid var(--gold);background:var(--gold-faint);border-radius:11px;padding:7px 12px;min-width:0;max-width:100%}
+.sx-sub b{font-size:14.5px;font-weight:700;color:var(--ink)}.sx-sub em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.sx-none{font-size:13.5px;color:var(--muted)}
+.qc-f:has(.sx-ct) .sp{display:none}.qc-f:has(.sx-ct) .lk{justify-self:end}
+@media(max-width:600px){.qc-f .sx-ct{gap:6px}.sx-c{padding:7px 10px}.sx-c b,.sx-c span{font-size:14px}.sx-sub{flex:1 1 100%;padding:6px 11px}.sx-sub b{font-size:14px}}
+
+/* student profile overview: each fact in its own box, two to a row on phones */
+.kv{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv>div{border:1px solid var(--line-2);background:var(--surface-2);border-radius:11px;padding:9px 12px;min-width:0}
+.kv>div small{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.kv>div span{display:block;margin-top:2px;font-size:15.5px;font-weight:700}
+@media(max-width:600px){.kv{grid-template-columns:1fr 1fr}}
