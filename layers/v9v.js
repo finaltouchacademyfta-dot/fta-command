@@ -133,6 +133,7 @@ SCH.pendDo = (id, ok) => {
       if (!g.stu.includes(s.id)) g.stu.push(s.id);
     });
     if (legacy) { if (legacy.status === 'Pending') legacy.status = 'Active'; if (!legacy.stu.includes(s.id)) legacy.stu.push(s.id); }
+    if (p.gmail) { if (!s.gmail) s.gmail = p.gmail; V9V.portalSync(s); }
     p.status = 'Approved'; p.stuId = s.id;
     SCH.log('New student approved', s.name + ' · ' + s.id + (subs.length ? ' · ' + subs.join(', ') : ''), 'ok'); PAGES[ST.page](); toast(s.name + ' approved as ' + s.id);
   } });
@@ -247,3 +248,17 @@ V9V.combo = (sel, custom) => {
     return es.apply(this, arguments);
   };
 })();
+
+
+/* A Gmail on a student must also open the Student Portal (that is what lets the student sign in).
+   Called when the office approves a teacher's new student and when the office edits a student. */
+V9V.portalSync = s => {
+  try {
+    const e = String(s.gmail || '').trim().toLowerCase(); if (!/^[^\s@]+@gmail\.com$/.test(e) || !SCH.SPORT) return;
+    const p = SCH.portal(s.id);
+    if (p) { if (p.gmail !== e && !SCH.SPORT.some(x => x.gmail === e && x !== p)) { p.gmail = e; SCH.log('Student portal Gmail updated', s.name + ' · ' + e, 'ok'); } return; }
+    if (SCH.SPORT.some(x => x.gmail === e)) return;   /* already used by another student: nothing to open */
+    SCH.SPORT.push({ stu: s.id, gmail: e, status: 'Active', by: (ME() || {}).name, role: ST.role, at: TODAY, last: '' });
+    SCH.log('Student portal opened', s.name + ' · ' + e, 'ok');
+  } catch (x) { }
+};

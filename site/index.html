@@ -12680,7 +12680,7 @@ PU.eSave = sid => {
   const over = newPay.find(r => r.paid - invPaid(r.i) > Math.max(0, r.pay - invPaid(r.i))); if (over) { toast('Paid is more than payable for ' + mlab(over.i.month) + '. Put extra money through Receive payment as advance.'); return; }
   /* details */
   const before = JSON.stringify([s.name, s.guardian, s.phone, s.cls, s.board, s.gmail]);
-  s.name = nm; s.guardian = $('#pe-g').value.trim() || '—'; s.phone = $('#pe-p').value.trim() || '—'; s.cls = $('#pe-c').value.trim() || '—'; s.board = $('#pe-b').value; s.gmail = $('#pe-e').value.trim();
+  s.name = nm; s.guardian = $('#pe-g').value.trim() || '—'; s.phone = $('#pe-p').value.trim() || '—'; s.cls = $('#pe-c').value.trim() || '—'; s.board = $('#pe-b').value; s.gmail = $('#pe-e').value.trim(); if (window.V9V && V9V.portalSync) V9V.portalSync(s);
   if (JSON.stringify([s.name, s.guardian, s.phone, s.cls, s.board, s.gmail]) !== before) log('Student edited', s.name + ' · ' + sid, 'Details updated');
   const why = $('#pe-why') ? $('#pe-why').value.trim() : '';
   ch.forEach(r => { const d = r.pay - invNet(r.i); r.i.adj = (r.i.adj || 0) + d; r.i.adjNote = (r.i.adjNote ? r.i.adjNote + ' · ' : '') + (d < 0 ? '− ' : '+ ') + money(Math.abs(d)) + ': ' + why + ' · by ' + ME().name + ' · ' + fdate(TODAY); log('Invoice adjusted', s.name + ' · ' + r.i.id + ' · ' + mlab(r.i.month), money(r.pay - d) + ' → ' + money(r.pay) + ' · ' + why); });
@@ -14652,6 +14652,7 @@ SCH.pendDo = (id, ok) => {
       if (!g.stu.includes(s.id)) g.stu.push(s.id);
     });
     if (legacy) { if (legacy.status === 'Pending') legacy.status = 'Active'; if (!legacy.stu.includes(s.id)) legacy.stu.push(s.id); }
+    if (p.gmail) { if (!s.gmail) s.gmail = p.gmail; V9V.portalSync(s); }
     p.status = 'Approved'; p.stuId = s.id;
     SCH.log('New student approved', s.name + ' · ' + s.id + (subs.length ? ' · ' + subs.join(', ') : ''), 'ok'); PAGES[ST.page](); toast(s.name + ' approved as ' + s.id);
   } });
@@ -14766,6 +14767,20 @@ V9V.combo = (sel, custom) => {
     return es.apply(this, arguments);
   };
 })();
+
+
+/* A Gmail on a student must also open the Student Portal (that is what lets the student sign in).
+   Called when the office approves a teacher's new student and when the office edits a student. */
+V9V.portalSync = s => {
+  try {
+    const e = String(s.gmail || '').trim().toLowerCase(); if (!/^[^\s@]+@gmail\.com$/.test(e) || !SCH.SPORT) return;
+    const p = SCH.portal(s.id);
+    if (p) { if (p.gmail !== e && !SCH.SPORT.some(x => x.gmail === e && x !== p)) { p.gmail = e; SCH.log('Student portal Gmail updated', s.name + ' · ' + e, 'ok'); } return; }
+    if (SCH.SPORT.some(x => x.gmail === e)) return;   /* already used by another student: nothing to open */
+    SCH.SPORT.push({ stu: s.id, gmail: e, status: 'Active', by: (ME() || {}).name, role: ST.role, at: TODAY, last: '' });
+    SCH.log('Student portal opened', s.name + ' · ' + e, 'ok');
+  } catch (x) { }
+};
 
 </script>
 <script>document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('pm-paused',document.hidden)});</script>

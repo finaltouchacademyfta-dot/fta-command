@@ -469,7 +469,7 @@ PU.eSave = sid => {
   const over = newPay.find(r => r.paid - invPaid(r.i) > Math.max(0, r.pay - invPaid(r.i))); if (over) { toast('Paid is more than payable for ' + mlab(over.i.month) + '. Put extra money through Receive payment as advance.'); return; }
   /* details */
   const before = JSON.stringify([s.name, s.guardian, s.phone, s.cls, s.board, s.gmail]);
-  s.name = nm; s.guardian = $('#pe-g').value.trim() || '—'; s.phone = $('#pe-p').value.trim() || '—'; s.cls = $('#pe-c').value.trim() || '—'; s.board = $('#pe-b').value; s.gmail = $('#pe-e').value.trim();
+  s.name = nm; s.guardian = $('#pe-g').value.trim() || '—'; s.phone = $('#pe-p').value.trim() || '—'; s.cls = $('#pe-c').value.trim() || '—'; s.board = $('#pe-b').value; s.gmail = $('#pe-e').value.trim(); if (window.V9V && V9V.portalSync) V9V.portalSync(s);
   if (JSON.stringify([s.name, s.guardian, s.phone, s.cls, s.board, s.gmail]) !== before) log('Student edited', s.name + ' · ' + sid, 'Details updated');
   const why = $('#pe-why') ? $('#pe-why').value.trim() : '';
   ch.forEach(r => { const d = r.pay - invNet(r.i); r.i.adj = (r.i.adj || 0) + d; r.i.adjNote = (r.i.adjNote ? r.i.adjNote + ' · ' : '') + (d < 0 ? '− ' : '+ ') + money(Math.abs(d)) + ': ' + why + ' · by ' + ME().name + ' · ' + fdate(TODAY); log('Invoice adjusted', s.name + ' · ' + r.i.id + ' · ' + mlab(r.i.month), money(r.pay - d) + ' → ' + money(r.pay) + ' · ' + why); });
