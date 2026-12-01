@@ -3,7 +3,15 @@
    misspelling) and it is kept exactly as typed. The request carries the subjects; the office creates the classes
    when it approves, so nothing here touches fees, invoices or payments.                                      */
 const V9V = window.V9V = { M: new Map(), S: [] };
-V9V.EN = ['English Language', 'English Literature', 'IGCSE English First Language', 'IGCSE English as a Second Language', 'O Level English Language', 'A Level English Language', 'A Level English Literature', 'Spoken English', 'English Grammar', 'Vocabulary Building', 'Creative Writing', 'Academic Writing', 'Reading Comprehension', 'Phonics', 'Handwriting', 'Public Speaking', 'IELTS Academic', 'IELTS General Training', 'TOEFL', 'PTE Academic', 'Duolingo English Test', 'SAT English (Reading & Writing)', 'Business English', 'English for Kids', 'Mathematics', 'Additional Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'ICT', 'Economics', 'Business Studies', 'Accounting', 'Bangla', 'Islamic Studies', 'General Science', 'Social Studies', 'Geography', 'History'];
+V9V.EN = (() => {
+  const base = ['English Language', 'English Literature', 'English as a Second Language (ESL)', 'Spoken English', 'English Grammar', 'Vocabulary Building', 'Creative Writing', 'Academic Writing', 'Reading Comprehension', 'Phonics', 'Handwriting', 'Public Speaking', 'IELTS Academic', 'IELTS General Training', 'TOEFL', 'PTE Academic', 'Duolingo English Test', 'SAT English (Reading & Writing)', 'Business English', 'English for Kids', 'Mathematics', 'Additional Mathematics', 'Further Mathematics', 'Statistics', 'Physics', 'Chemistry', 'Biology', 'Combined Science', 'General Science', 'Computer Science', 'ICT', 'Economics', 'Business Studies', 'Accounting', 'History', 'Geography', 'Sociology', 'Psychology', 'Law', 'Social Studies', 'Environmental Management', 'Global Perspectives', 'Art & Design', 'Bangla', 'Islamic Studies', 'Religious Studies'];
+  const ig = ['English Language', 'Literature in English', 'English as a Second Language', 'Mathematics', 'Additional Mathematics', 'Physics', 'Chemistry', 'Biology', 'Combined Science', 'Computer Science', 'ICT', 'Economics', 'Business Studies', 'Accounting', 'History', 'Geography', 'Sociology', 'Environmental Management', 'Islamic Studies', 'Bangla', 'Religious Studies', 'Art & Design', 'Statistics'];
+  const al = ['English Language', 'Literature in English', 'English General Paper', 'Mathematics', 'Further Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'Information Technology', 'Economics', 'Business', 'Accounting', 'History', 'Geography', 'Sociology', 'Psychology', 'Law', 'Global Perspectives & Research'];
+  const out = base.slice();
+  ['Cambridge IGCSE', 'Cambridge O Level', 'Edexcel IGCSE'].forEach(q => ig.forEach(x => out.push(q + ' ' + x)));
+  ['Cambridge AS Level', 'Cambridge A Level', 'Edexcel IAL'].forEach(q => al.forEach(x => out.push(q + ' ' + x)));
+  return out;
+})();
 const v9vKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const v9vEsc = s => (typeof esc === 'function' ? esc(s) : String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
 V9V.names = () => {
@@ -14,11 +22,12 @@ V9V.names = () => {
   return [...seen.values()];
 };
 V9V.canon = typed => { const k = v9vKey(typed), hit = V9V.names().find(n => v9vKey(n) === k); return hit || String(typed).trim().replace(/\s+/g, ' ').slice(0, 60); };
+V9V.match = (name, q) => { const w = v9vKey(name).split(' '), t = v9vKey(q).split(' ').filter(Boolean); return t.every(x => w.some(y => y.indexOf(x) === 0)); };   /* each typed piece starts a word: "igcse phy" finds Physics, not Geography */
 V9V.shown = [];
 V9V.draw = () => {
   const box = document.getElementById('v9v-l'); if (!box) return;
   const q = (document.getElementById('v9v-q') || {}).value || '', k = v9vKey(q);
-  let list = V9V.names().filter(n => !k || v9vKey(n).includes(k));
+  let list = V9V.names().filter(n => !k || V9V.match(n, k));
   list.sort((a, b) => (V9V.M.has(v9vKey(b)) - V9V.M.has(v9vKey(a))) || ((v9vKey(b).startsWith(k) ? 1 : 0) - (v9vKey(a).startsWith(k) ? 1 : 0)));
   V9V.shown = list;
   const exact = !!k && V9V.names().some(n => v9vKey(n) === k);
@@ -42,7 +51,7 @@ V9V.open = () => {
 };
 V9V.apply = () => {
   const el = document.getElementById('v9v-q'), t = el && el.value.trim();
-  if (t && !V9V.names().some(n => v9vKey(n).includes(v9vKey(t)))) { const n = V9V.canon(t); V9V.M.set(v9vKey(n), n); }   /* typed and nothing matched: keep it as typed */
+  if (t && !V9V.names().some(n => V9V.match(n, t))) { const n = V9V.canon(t); V9V.M.set(v9vKey(n), n); }   /* typed and nothing matched: keep it as typed */
   V9V.S = [...V9V.M.values()]; V9H.popClose(); V9V.chips();
 };
 V9V.rm = i => { V9V.S.splice(i, 1); V9V.chips(); };
@@ -136,3 +145,105 @@ V8.myShare = function () {
   const card = SCH.card('My share · ' + mlab(CUR), 'What you earn from your students this month', R.length ? `<div class="sc-list">${R.map(r => `<div class="sc-li"><div class="grow"><b>${esc(stuOf(r.stu).name)}</b><small>${esc(progName(r.prog))}${r.batch ? ' · batch' : ''}</small></div><div class="v8-myp">${r.fixed ? '<small>—</small>' : `<b>${money(r.t)}</b><small>this month</small>`}</div></div>`).join('')}</div><div class="v8-mytot"><span>Your earning this month so far</span><b>${money(tot)}</b></div>` : SCH.empty('No approved invoices for your students this month yet.'));
   const MZx = window.MZ; return card + (MZx && MZx.on && MZx.on() && ST.role === 'Mentor' && mid ? MZx.myPayCard(mid) : '');
 };
+
+/* ===== the office's own student form: same typeahead, English-academy suggestions, and any typed subject is accepted ===== */
+V9H.sbOpen = () => {
+  const F = V9H.F, custom = F.custom || [], progKeys = new Set(PROGS.map(p => v9vKey(p.name)));
+  const extra = V9V.names().filter(n => !progKeys.has(v9vKey(n)) && !custom.some(c => v9vKey(c) === v9vKey(n)));
+  const row = (v, label, sub, on, n) => `<label class="v9f-pick" data-n="${v9vEsc(n.toLowerCase())}"><input type="checkbox" value="${v9vEsc(v)}" ${on ? 'checked' : ''}><span>${v9vEsc(label)}${sub ? `<small>${v9vEsc(sub)}</small>` : ''}</span></label>`;
+  V9H.pop(`<div class="v9h-h"><b>Subjects</b><small>Start typing to see matches, tick every subject this student will take, or type your own</small><button type="button" class="v9h-x" aria-label="Close" onclick="V9H.popClose()">${ic('x')}</button></div>
+    <input id="v9h-sq" placeholder="Type a subject, e.g. IGCSE Physics, A Level, IELTS…" autocomplete="off" spellcheck="false" oninput="V9H.sbFilter(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();V9H.sbAddTyped()}">
+    <div class="v9v-hint">Not in the list? Press Enter to use exactly what you typed. A subject with no programme is saved on the student; add its fee later in Programmes &amp; Enrolments.</div>
+    <div id="v9h-sadd"></div>
+    <div class="v9h-list" id="v9h-sbl">${custom.map(c => row('c:' + c, c, 'New subject · no fee yet', true, c)).join('')}${PROGS.filter(p => p.status !== 'Archived').map(p => row(p.id, p.name, (p.type || '') + ' · ' + money(p.fee) + ' a month', V9H.F.subs[p.id], p.name)).join('')}${extra.map(n => row('c:' + n, n, 'No fee yet', false, n)).join('')}</div>
+    <div class="acts"><button class="btn" type="button" onclick="V9H.popClose()">Cancel</button><button class="btn p" type="button" onclick="V9H.sbApply()">Done</button></div>`);
+};
+V9H.sbFilter = q => {
+  const k = v9vKey(q);
+  document.querySelectorAll('#v9h-sbl .v9f-pick').forEach(l => { l.hidden = !!k && !V9V.match(l.dataset.n, k); });
+  const exact = [...document.querySelectorAll('#v9h-sbl .v9f-pick')].some(l => v9vKey(l.dataset.n) === k), a = document.getElementById('v9h-sadd');
+  if (a) a.innerHTML = k && !exact ? `<button type="button" class="v9v-addrow" onclick="V9H.sbAddTyped()">${ic('plus')}<span>Use “${v9vEsc(q.trim())}” as a new subject</span></button>` : '';
+};
+V9H.sbAddTyped = () => {
+  const el = document.getElementById('v9h-sq'); if (!el) return; const t = el.value.trim().replace(/\s+/g, ' ').slice(0, 60); if (!t) return;
+  const hit = [...document.querySelectorAll('#v9h-sbl .v9f-pick')].find(l => v9vKey(l.dataset.n) === v9vKey(t));
+  if (hit) { hit.querySelector('input').checked = true; hit.hidden = false; } else document.getElementById('v9h-sbl').insertAdjacentHTML('afterbegin', `<label class="v9f-pick" data-n="${v9vEsc(t.toLowerCase())}"><input type="checkbox" value="c:${v9vEsc(t)}" checked><span>${v9vEsc(t)}<small>New subject · no fee yet</small></span></label>`);
+  el.value = ''; V9H.sbFilter(''); el.focus();
+};
+V9H.sbApply = () => {
+  const el = document.getElementById('v9h-sq'), t = el && el.value.trim();
+  if (t && ![...document.querySelectorAll('#v9h-sbl .v9f-pick')].some(l => V9V.match(l.dataset.n, t))) V9H.sbAddTyped();
+  const on = [...document.querySelectorAll('#v9h-sbl input:checked')].map(i => i.value), S = {}, C = [];
+  on.forEach(v => { if (v.indexOf('c:') === 0) C.push(v.slice(2)); else S[v] = V9H.F.subs[v] || ''; });
+  V9H.F.subs = S; V9H.F.custom = C; V9H.popClose(); V9H.sbDraw();
+};
+V9V._sbDraw = V9H.sbDraw;
+V9H.sbDraw = () => {
+  V9V._sbDraw();
+  const F = V9H.F, C = (F && F.custom) || [], chips = document.querySelector('#v9h-sb .v9h-chips'), el = document.getElementById('v9h-sl'); if (!chips || !C.length) return;
+  if (chips.querySelector('.v9h-ph')) chips.innerHTML = '';
+  chips.insertAdjacentHTML('beforeend', C.map(c => `<span class="v9h-chip">${v9vEsc(c)}</span>`).join(''));
+  if (el) el.insertAdjacentHTML('beforeend', C.map((c, i) => `<div class="v9h-sr"><div class="grow"><b>${v9vEsc(c)}</b><small>New subject · no fee yet. Add a programme later to start billing.</small></div><button type="button" class="v9h-x" aria-label="Remove ${v9vEsc(c)}" onclick="V9H.F.custom.splice(${i},1);V9H.sbDraw()">${ic('x')}</button></div>`).join(''));
+};
+V9V._save2 = saveStudent;
+saveStudent = function () {
+  const custom = V9H.F && V9H.F.custom ? V9H.F.custom.slice() : [], n0 = STUDENTS.length, isNew = SCH.NEW() && V9H.F && document.getElementById('v9h-sb');
+  V9V._save2.apply(this, arguments);
+  if (!isNew || !custom.length || STUDENTS.length === n0) return;
+  const s = STUDENTS[STUDENTS.length - 1]; s.subjects = custom;
+  (s.notes = s.notes || []).push({ d: TODAY, t: 'Subjects without a programme yet: ' + custom.join(', ') + '. Add a programme and fee in Programmes & Enrolments to start billing.', by: (ME() || {}).name });
+  log('Custom subjects noted', s.name + ' · ' + s.id, custom.join(', ')); render(); toast('Saved. ' + custom.join(', ') + ' has no fee yet.');
+};
+
+/* sample build only: two private mentor <-> student chats so the office can try reading, writing, editing and removing */
+if (window.FTA_MODE === 'demo') {
+  window.addEventListener('load', () => setTimeout(() => {
+    try {
+      FTA.MSG = FTA.MSG || []; if (FTA.MSG.some(x => /^dm:/.test(x.room || ''))) return;
+      const mk = (mid, n) => { const g = SCH.GROUPS.find(x => x.mentor === mid && (x.stu || []).length > n); return g && [mid, g.stu[n]]; };
+      [[mk('MEN-01', 0), ['Hello! Did you finish today’s grammar worksheet?', 'Yes sir, I have done it. Can I send a photo?', 'Please do, I will check it tonight.']], [mk('MEN-02', 0), ['Reminder: algebra test on Saturday.', 'Thank you sir, I will revise tonight.']]].forEach(([pair, lines]) => {
+        if (!pair) return; const room = 'dm:' + pair.slice().sort().join('|'); const t0 = Date.now() - 3600e3;
+        lines.forEach((text, i) => FTA.MSG.push({ id: 'DEMO-' + room + i, room, gid: '', by: pair[i % 2], name: '', role: i % 2 ? 'Student' : 'Mentor', text, at: new Date(t0 + i * 240e3).toISOString() }));
+      });
+      if (typeof PAGES !== 'undefined' && ST && /chat/.test(ST.page || '')) PAGES[ST.page]();
+    } catch (e) { }
+  }, 600));
+}
+
+/* ---- Enrol form: Student and Programme become type-ahead boxes (same feel as the subject boxes) ---- */
+V9V.combo = (sel, custom) => {
+  if (!sel || sel.dataset.v9c) return; sel.dataset.v9c = '1'; sel.style.display = 'none';
+  const wrap = document.createElement('div'); wrap.className = 'v9v-cb';
+  const inp = document.createElement('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.placeholder = custom ? 'Type or choose, e.g. IGCSE Physics' : 'Type a name or ID';
+  const dd = document.createElement('div'); dd.className = 'v9v-dd'; dd.hidden = true;
+  wrap.append(inp, dd); sel.parentNode.insertBefore(wrap, sel.nextSibling);
+  const items = () => [...sel.options].filter(o => o.value !== '__new').map(o => ({ v: o.value, t: o.textContent }));
+  const cur = () => { const o = sel.options[sel.selectedIndex]; return o ? o.textContent : ''; };
+  inp.value = cur();
+  const pick = (v, t) => { sel.value = v; inp.value = t; dd.hidden = true; sel.dispatchEvent(new Event('change', { bubbles: true })); };
+  const draw = () => {
+    const q = inp.value.trim(), l = items().filter(x => !q || V9V.match(x.t, q)).slice(0, 40), exact = items().some(x => v9vKey(x.t) === v9vKey(q));
+    dd.innerHTML = (custom && q && !exact ? '<button type="button" class="v9v-add" data-new="1">+ Use “' + v9vEsc(q) + '” as a new programme</button>' : '') + l.map((x, i) => '<button type="button" data-i="' + i + '">' + v9vEsc(x.t) + '</button>').join('') || '<p class="v9h-ph">No match</p>';
+    dd.hidden = false; dd._l = l;
+  };
+  const useNew = () => {
+    const q = inp.value.trim(); if (!q) return; let o = sel.querySelector('option[value="__new"]');
+    if (!o) { o = document.createElement('option'); o.value = '__new'; sel.appendChild(o); } o.textContent = V9V.canon ? V9V.canon(q) : q; sel.value = '__new'; inp.value = o.textContent; dd.hidden = true;
+  };
+  inp.addEventListener('focus', () => { inp.select(); draw(); }); inp.addEventListener('input', draw);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = dd._l && dd._l[0]; if (f && v9vKey(f.t).startsWith(v9vKey(inp.value.trim()))) pick(f.v, f.t); else if (custom) useNew(); else if (f) pick(f.v, f.t); } if (e.key === 'Escape') dd.hidden = true; });
+  dd.addEventListener('mousedown', e => { e.preventDefault(); const b = e.target.closest('button'); if (!b) return; if (b.dataset.new) useNew(); else { const x = dd._l[+b.dataset.i]; if (x) pick(x.v, x.t); } });
+  inp.addEventListener('blur', () => setTimeout(() => { dd.hidden = true; const q = inp.value.trim(), x = items().find(i => v9vKey(i.t) === v9vKey(q)); if (x) { if (sel.value !== x.v) pick(x.v, x.t); } else if (custom && q) useNew(); else inp.value = cur(); }, 120));
+};
+(() => {
+  const ef = V8.enrForm; V8.enrForm = function (id) { const r = ef.apply(this, arguments); if (!id) { V9V.combo(document.getElementById('ef-s'), false); V9V.combo(document.getElementById('ef-p'), true); } return r; };
+  const es = V8.enrSave; V8.enrSave = function (id) {
+    const s = document.getElementById('ef-p');
+    if (!id && s && s.value === '__new') {   /* a programme typed in by hand: create it, then enrol as usual */
+      const name = s.options[s.selectedIndex].textContent.trim(); let p = PROGS.find(x => v9vKey(x.name) === v9vKey(name));
+      if (!p) { p = { id: 'PRG-' + String(PROGS.length + 1).padStart(2,'0'), name, fee: 0, cycle: 'Monthly', subject: name, board: '', level: '', type: 'One-to-One', classes: 8, minutes: 60, desc: '', status: 'Active', custom: [] }; PROGS.push(p); log('Programme added', p.name, p.id + ' · from the enrol form'); }
+      const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; s.appendChild(o); s.value = p.id;
+    }
+    return es.apply(this, arguments);
+  };
+})();

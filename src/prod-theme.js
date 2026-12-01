@@ -43,8 +43,8 @@ window.__ftaRun = function (code, v) {
   function quiet(f) { const ov = document.getElementById('ov'), was = !!(ov && !ov.hidden); f(); if (!was && typeof closeSheet === 'function') { try { closeSheet(); } catch (e) { } } }
   /* first visit (nothing saved yet): FTA Premium (dark), English. Anyone who picks another theme keeps their own choice. */
   /* FTA Premium is the opening theme on every device. Devices that opened an older version once are moved to it once
-     (marker fta-default-v6); after that, whatever theme a person picks is kept. */
-  let first = false; try { first = !localStorage.getItem('fta-skin') && !localStorage.getItem(KEY); if (!localStorage.getItem('fta-default-v6')) { first = true; localStorage.setItem('fta-default-v6', '1'); localStorage.removeItem('fta-skin'); localStorage.removeItem(KEY); localStorage.removeItem('fta-theme'); } } catch (e) { }
+     (marker fta-default-v7); after that, whatever theme a person picks is kept. */
+  let first = false; try { first = !localStorage.getItem('fta-skin') && !localStorage.getItem(KEY); if (!localStorage.getItem('fta-default-v7')) { first = true; localStorage.setItem('fta-default-v7', '1'); localStorage.removeItem('fta-skin'); localStorage.removeItem(KEY); localStorage.removeItem('fta-theme'); } } catch (e) { }
   if (first) {
     try { localStorage.setItem('fta-demo-theme', 'dark'); if (!localStorage.getItem('fta-lang')) localStorage.setItem('fta-lang', 'en'); } catch (e) { }
     if (typeof LANG !== 'undefined' && LANG !== 'en' && typeof setLang === 'function') setLang('en');

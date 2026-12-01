@@ -23,7 +23,7 @@ const ready = p => p.waitForFunction(() => document.documentElement.classList.co
   await p.goto(URL0); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.goto(URL0); await login();
   let s = await state(); ok(s.th === 'dark' && s.pal === 'premium', 'fresh device opens in dark FTA Premium ' + JSON.stringify(s));
   console.log('2. device with an old theme and the previous marker (light + other skin)');
-  await p.evaluate(() => { localStorage.setItem('fta-default-v5', '1'); localStorage.removeItem('fta-default-v6'); localStorage.setItem('fta-skin', 'lux'); localStorage.setItem('fta-theme', 'teal'); localStorage.setItem('fta-demo-theme', 'light'); });
+  await p.evaluate(() => { localStorage.setItem('fta-default-v6', '1'); localStorage.removeItem('fta-default-v7'); localStorage.setItem('fta-skin', 'lux'); localStorage.setItem('fta-theme', 'teal'); localStorage.setItem('fta-demo-theme', 'light'); });
   await p.reload(); await ready(p); s = await state(); ok(s.th === 'dark' && s.pal === 'premium', 'moved to dark FTA Premium once ' + JSON.stringify(s));
   console.log('3. a person picks another theme: it is kept');
   await p.evaluate(() => { setSkin('m-light'); }); await p.waitForTimeout(300); await p.reload(); await ready(p);

@@ -182,8 +182,9 @@
   const other = r => { const p = me().pid; return r.members.find(x => x !== p) || r.a; };
   const mineIn = r => r.members.includes(me().pid);
   const canWrite = r => { const m = me(); if (!r) return false; if (r.kind === 'group') return m.kind === 'o' ? canSeeAll() : mineIn(r); return mineIn(r) || canSeeAll(); };
-  const lab = p => pname(p) + (prole(p) ? ' — ' + prole(p) : '');
-  const title = r => r.kind === 'group' ? r.g.name : mineIn(r) ? lab(other(r)) : lab(r.a) + ' ↔ ' + lab(r.b);
+  const badge = p => prole(p) ? '<span class="zc-badge ' + prole(p).toLowerCase() + '">' + prole(p) + '</span>' : '';
+  const title = r => r.kind === 'group' ? r.g.name : mineIn(r) ? pname(other(r)) : pname(r.a) + ' ↔ ' + pname(r.b);
+  const titleH = r => r.kind === 'group' ? h(r.g.name) : mineIn(r) ? h(pname(other(r))) + badge(other(r)) : h(pname(r.a)) + badge(r.a) + ' <i class="zc-sep">↔</i> ' + h(pname(r.b)) + badge(r.b);
   function myRooms() {
     const m = me(), ids = new Set();
     myGroups().forEach(g => ids.add('g:' + g.id));
@@ -201,6 +202,7 @@
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
     send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/>', back: '<path d="M15 5l-7 7 7 7"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
     video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'
   };
   const I = n => '<svg class="zi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IP[n] || '') + '</svg>';
@@ -219,7 +221,7 @@
       const l = roomMsgs(r.id).slice(-1)[0], u = unread(r.id), live = r.kind === 'group' && running().some(x => x.gid === r.g.id);
       const pv = l ? (l.by === m.pid ? 'You: ' : r.kind === 'group' ? String(pname(l.by) !== l.by ? pname(l.by) : l.name || l.by).split(' ')[0] + ': ' : '') + String(l.text).slice(0, 80) : r.kind === 'group' ? pname(r.g.mentor) + ' · ' + (r.g.stu || []).length + ' students' : mineIn(r) ? prole(other(r)) : 'Private chat';
       return '<button type="button" class="zc-ri' + (CH.room === r.id ? ' on' : '') + (u ? ' unread' : '') + '" data-room="' + h(r.id) + '">' + (r.kind === 'group' ? gav(46) : av(mineIn(r) ? other(r) : r.a, 46)) +
-        '<span class="zc-rt"><span class="zc-r1"><b>' + h(t) + (r.kind === 'dm' && !mineIn(r) ? ' <small>private</small>' : '') + '</b><time>' + (l ? shortDay(l.at) : '') + '</time></span><span class="zc-r2"><small>' + (live ? '<span class="zc-livepill"><span class="zc-livedot"></span>Live</span>' : '') + h(pv) + '</small>' + (u ? '<em class="zc-ub">' + u + '</em>' : '') + '</span></span></button>';
+        '<span class="zc-rt"><span class="zc-r1"><b>' + titleH(r) + (r.kind === 'dm' && !mineIn(r) ? ' <small>private</small>' : '') + '</b><time>' + (l ? shortDay(l.at) : '') + '</time></span><span class="zc-r2"><small>' + (live ? '<span class="zc-livepill"><span class="zc-livedot"></span>Live</span>' : '') + h(pv) + '</small>' + (u ? '<em class="zc-ub">' + u + '</em>' : '') + '</span></span></button>';
     }).join('');
     if (q) { const have = new Set(rs.filter(r => r.kind === 'dm' && mineIn(r)).map(other)); const start = (m.kind === 'o' ? [] : ['U:office']).concat(contacts()).filter(p => !have.has(p) && pname(p).toLowerCase().includes(q)).slice(0, 8); if (start.length) html += '<h6 class="zc-h6">Start a new chat</h6>' + start.map(p => '<button type="button" class="zc-ri" data-room="' + h(dmId(m.kind === 'o' ? 'U:office' : m.pid, p)) + '">' + av(p, 46) + '<span class="zc-rt"><span class="zc-r1"><b>' + h(pname(p)) + '</b></span><span class="zc-r2"><small>' + prole(p) + '</small></span></span></button>').join(''); }
     return html || '<p class="zc-empty">' + (q ? 'No chat found. Type a name to start a new chat.' : CH.filter === 'all' ? 'No chats yet.' : 'Nothing here.') + '</p>';
@@ -243,7 +245,7 @@
       const keep = $('zc-in') ? $('zc-in').value : '';
       CH.shown = r.id; CH.sig = '';
       V.innerHTML = '<header class="zc-hd"><button type="button" class="zc-ib zc-back" data-a="back" aria-label="Back to chats">' + I('back') + '</button>' + (r.kind === 'group' ? gav(40) : av(mineIn(r) ? other(r) : r.a, 40)) +
-        '<div class="zc-ht"><b>' + h(title(r)) + '</b><small>' + h(r.kind === 'group' ? pname(r.g.mentor) + ' · ' + (r.g.stu || []).length + ' students' : mineIn(r) ? prole(other(r)) : 'Private chat · mentor and student · office can reply') + '</small></div>' +
+        '<div class="zc-ht"><b>' + titleH(r) + '</b><small>' + h(r.kind === 'group' ? pname(r.g.mentor) + ' · ' + (r.g.stu || []).length + ' students' : mineIn(r) ? (other(r) === 'U:office' ? 'Academy office' : 'Private chat') : 'Private chat · mentor and student · office can reply') + '</small></div>' +
         (r.kind === 'group' && G(() => PAGES[(me().kind === 't' ? 'tp' : me().kind === 's' ? 'sp' : 'cx') + '-live']) ? '<div class="zc-ha"><button type="button" class="zc-ib" data-a="live" title="Class status" aria-label="Class status">' + I('video') + '</button></div>' : '') + '</header>' +
         (me().kind !== 'o' ? '<div class="zc-monote">' + I('eye') + 'The academy office can read this chat to keep students safe. Do not share phone numbers.</div>' : '') +
         '<div class="zc-body" id="zc-body"><div class="zc-ml" id="zc-ml" role="log" aria-live="polite"></div></div>' +
@@ -264,9 +266,9 @@
         const dl = dayLabel(x.at); if (dl !== lastDay) { html += '<div class="zc-day"><span>' + dl + '</span></div>'; lastDay = dl; prev = null; }
         const mine = x.by === m.pid, first = prev !== x.by; prev = x.by;
         html += '<div class="zc-row ' + (mine ? 'me' : 'them') + (first ? ' first' : '') + '" data-id="' + h(x.id) + '">' + (r.kind === 'group' && !mine ? (first ? av(x.by, 28) : '<span class="zc-avsp"></span>') : '') +
-          '<div class="zc-bw"><div class="zc-b">' + (!mine && (r.kind === 'group' || !mineIn(r)) && first ? '<span class="zc-nm ' + ncol(x.by) + '">' + h(x.by === 'U:office' ? 'Academy Office' : pname(x.by) !== x.by ? pname(x.by) : x.name || x.by) + '<small>' + prole(x.by) + '</small></span>' : '') +
-          '<p class="zc-tx">' + h(x.text) + '</p><span class="zc-meta">' + (x._local ? 'sending…' : tm(x.at)) + '</span></div></div>' +
-          (canSeeAll() && !x._local ? '<div class="zc-acts"><button type="button" class="zc-ab" data-a="del" data-id="' + h(x.id) + '" title="Remove message" aria-label="Remove message">' + I('trash') + '</button></div>' : '') + '</div>';
+          '<div class="zc-bw"><div class="zc-b">' + (!mine && (r.kind === 'group' || !mineIn(r)) && first ? '<span class="zc-nm ' + ncol(x.by) + '">' + h(x.by === 'U:office' ? 'Academy Office' : pname(x.by) !== x.by ? pname(x.by) : x.name || x.by) + badge(x.by) + '</span>' : '') +
+          '<p class="zc-tx">' + h(x.text) + '</p><span class="zc-meta">' + (x._local ? 'sending…' : (x.edited ? 'edited · ' : '') + tm(x.at)) + '</span></div></div>' +
+          (canSeeAll() && !x._local ? '<div class="zc-acts"><button type="button" class="zc-ab" data-a="edit" data-id="' + h(x.id) + '" title="Edit message" aria-label="Edit message">' + I('edit') + '</button><button type="button" class="zc-ab" data-a="del" data-id="' + h(x.id) + '" title="Remove message" aria-label="Remove message">' + I('trash') + '</button></div>' : '') + '</div>';
       });
       ML.innerHTML = html || '<div class="zc-hello"><span>' + I('chat') + '</span><b>No messages yet</b><small>Say hello 👋</small></div>';
       if (B && atBottom) B.scrollTop = B.scrollHeight;
@@ -300,8 +302,22 @@
       else if (a.dataset.a === 'live') G(() => go((me().kind === 't' ? 'tp' : me().kind === 's' ? 'sp' : 'cx') + '-live'));
       else if (a.dataset.a === 'del') {
         const x = FTA.MSG.find(y => y.id === a.dataset.id); if (!x || !canSeeAll()) return;
-        if (!confirm('Remove this message for everyone?')) return;
+        if (!a.classList.contains('sure')) { a.classList.add('sure'); a.title = 'Tap again to remove for everyone'; setTimeout(() => { a.classList.remove('sure'); a.title = 'Remove message'; }, 4000); return; }
         FTA.MSG.splice(FTA.MSG.indexOf(x), 1); G(() => log('Message removed', x.room, String(x.text).slice(0, 60))); G(() => FTA.sync && FTA.sync()); drawMain(true); drawSide();
+      }
+      else if (a.dataset.a === 'edit') {
+        const x = FTA.MSG.find(y => y.id === a.dataset.id); if (!x || !canSeeAll()) return;
+        const row = a.closest('.zc-row'), tx = row && row.querySelector('.zc-tx'); if (!tx || row.querySelector('.zc-ed')) return;
+        const w = document.createElement('div'); w.className = 'zc-ed';
+        w.innerHTML = '<textarea maxlength="2000" rows="3" aria-label="Edit message"></textarea><div class="zc-edb"><button type="button" data-a="edit-cancel">Cancel</button><button type="button" class="p" data-a="edit-save" data-id="' + h(x.id) + '">Save</button></div>';
+        w.querySelector('textarea').value = x.text; tx.replaceWith(w); w.querySelector('textarea').focus();
+      }
+      else if (a.dataset.a === 'edit-cancel') drawMain(true);
+      else if (a.dataset.a === 'edit-save') {
+        const x = FTA.MSG.find(y => y.id === a.dataset.id), ta = a.closest('.zc-ed') && a.closest('.zc-ed').querySelector('textarea'); if (!x || !ta || !canSeeAll()) return;
+        const t = ta.value.trim(); if (!t) return;
+        if (t !== x.text) { x.text = t; x.edited = true; x.editedAt = new Date().toISOString(); G(() => log('Message edited', x.room, t.slice(0, 60))); G(() => FTA.sync && FTA.sync()); }
+        drawMain(true); drawSide();
       }
     };
   }

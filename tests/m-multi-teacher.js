@@ -61,7 +61,7 @@ const rec = (p, c, id) => p.evaluate(([c, id]) => { const r = FTA.mock.db().reco
   await p.evaluate(() => { go('students'); studentForm(); }); await p.waitForTimeout(500);
   await p.fill('#nf-n', 'Zara Ahmed'); await p.fill('#nf-g', 'Kamal Ahmed'); await p.fill('#nf-p', '01711000009'); await p.fill('#nf-c', 'Grade 10'); await p.fill('#nf-e', 'zara.student@gmail.com');
   await p.click('#v9h-sb'); await p.waitForTimeout(300);
-  for (const n of ['IGCSE English', 'IGCSE Maths', 'IGCSE Physics']) await p.locator('#v9h-sbl label:has-text("' + n + '")').click();
+  for (const n of ['IGCSE English', 'IGCSE Maths', 'IGCSE Physics']) await p.locator('#v9h-sbl label:has-text("' + n + '")').first().click();
   await p.click('#v9h-pop button:has-text("Done")'); await p.waitForTimeout(400);
   const rows = await p.evaluate(() => [...document.querySelectorAll('#sheet select')].filter(s => s.offsetParent && [...s.options].some(o => /MEN-/.test(o.value))).map(s => ({ id: s.id, v: s.value, opts: [...s.options].map(o => o.value).join(',') })));
   console.log('     mentor pickers:', JSON.stringify(rows));
