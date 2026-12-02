@@ -124,7 +124,7 @@ SCH.pendDo = (id, ok) => {
   const impact = [d ? 'Uses ' + d.id + ' (a matching record exists)' : 'New Student ID, class ' + p.cls].concat(subs.length ? ['Classes: ' + plan.map(x => x.n + (x.g ? ' (existing class)' : ' (new class)')).join(', ')] : legacy ? ['Added to ' + legacy.name] : [], ['Enrolled from ' + fdate(p.start || TODAY) + ': ' + plan.map(x => x.n + ' (' + (x.pr ? money(x.pr.fee) : 'new subject, fee BDT 0 until you set it') + ')').join(', ')].concat(plan.some(x => !x.pr) ? ['New subject added to Programmes: ' + plan.filter(x => !x.pr).map(x => x.n).join(', ') + ' · set its fee in Programmes & Enrolments'] : [], p.gmail ? ['Student Portal opens for ' + p.gmail] : []));
   SCH.confirm({ kind: 'submit', title: 'Approve ' + p.name + '?', body: d ? 'A matching record exists (' + d.id + '). Approving links to it instead of making a second student.' : 'A new student record is made.', impact, ok: 'Approve', onOk: () => {
     let s = d;
-    if (!s) { s = { id: 'STU-' + (1001 + STUDENTS.length), name: p.name, guardian: p.guardian, phone: p.phone, cls: p.cls, board: p.board, beh: 'good', joined: p.start || TODAY, status: 'Active', notes: [{ d: TODAY, t: 'Added by ' + SCH.mName(p.by) + ' and approved by ' + (ME() || {}).name + '.' + (subs.length ? ' Subjects: ' + subs.join(', ') + '.' : '') + ' ' + (p.note || ''), by: (ME() || {}).name }], gmail: p.gmail }; STUDENTS.push(s); }
+    if (!s) { s = { id: 'STU-' + (1001 + FTA.n(STUDENTS, 'STU-', 1001)), name: p.name, guardian: p.guardian, phone: p.phone, cls: p.cls, board: p.board, beh: 'good', joined: p.start || TODAY, status: 'Active', notes: [{ d: TODAY, t: 'Added by ' + SCH.mName(p.by) + ' and approved by ' + (ME() || {}).name + '.' + (subs.length ? ' Subjects: ' + subs.join(', ') + '.' : '') + ' ' + (p.note || ''), by: (ME() || {}).name }], gmail: p.gmail }; STUDENTS.push(s); }
     if (p.phones && p.phones.length) s.phones = Array.from(new Set((s.phones || []).concat(p.phones)));
     const nextId = () => 'G' + (1 + Math.max(0, ...SCH.GROUPS.map(x => +(/^G(\d+)$/.exec(x.id || '') || [0, 0])[1])));
     const keep = [];
@@ -248,7 +248,7 @@ V9V.combo = (sel, custom) => {
     const s = document.getElementById('ef-p');
     if (!id && s && s.value === '__new') {   /* a programme typed in by hand: create it, then enrol as usual */
       const name = s.options[s.selectedIndex].textContent.trim(); let p = PROGS.find(x => v9vKey(x.name) === v9vKey(name));
-      if (!p) { p = { id: 'PRG-' + String(PROGS.length + 1).padStart(2,'0'), name, fee: 0, cycle: 'Monthly', subject: name, board: '', level: '', type: 'One-to-One', classes: 8, minutes: 60, desc: '', status: 'Active', custom: [] }; PROGS.push(p); log('Programme added', p.name, p.id + ' · from the enrol form'); }
+      if (!p) { p = { id: 'PRG-' + String(FTA.n(PROGS, 'PRG-') + 1).padStart(2, '0'), name, fee: 0, cycle: 'Monthly', subject: name, board: '', level: '', type: 'One-to-One', classes: 8, minutes: 60, desc: '', status: 'Active', custom: [] }; PROGS.push(p); log('Programme added', p.name, p.id + ' · from the enrol form'); }
       const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; s.appendChild(o); s.value = p.id;
     }
     return es.apply(this, arguments);
@@ -304,7 +304,7 @@ V9V.subjDel = id => {
 V9V.progFor = name => {
   const nm = V9V.canon ? V9V.canon(String(name).trim()) : String(name).trim();
   let p = PROGS.find(x => v9vKey(x.name) === v9vKey(nm));
-  if (!p) { p = { id: 'PRG-' + ('0' + (PROGS.length + 1)).slice(-2), name: nm, fee: 0, cycle: 'Monthly', subject: nm, board: '', level: '', type: 'One-to-One', classes: 8, minutes: 60, desc: '', status: 'Active', custom: [] }; PROGS.push(p); log('Programme added', p.name, p.id + ' · typed in by a teacher request · fee to be set'); }
+  if (!p) { p = { id: 'PRG-' + String(FTA.n(PROGS, 'PRG-') + 1).padStart(2, '0'), name: nm, fee: 0, cycle: 'Monthly', subject: nm, board: '', level: '', type: 'One-to-One', classes: 8, minutes: 60, desc: '', status: 'Active', custom: [] }; PROGS.push(p); log('Programme added', p.name, p.id + ' · typed in by a teacher request · fee to be set'); }
   return p;
 };
 
@@ -361,4 +361,64 @@ V9V.subjAskDelSave = en => {
   log('Subject removal requested', stuOf(e.stu).name, progName(e.prog)); V8.tpSubj(e.stu); render(); toast('Sent to the office');
 };
 
-V9V.srId = () => 'SR-' + (1 + Math.max(0, ...V8.SREQ.map(r => +((/^SR-(\d+)$/.exec(r.id || '') || [0, 0])[1]))));
+V9V.srId = () => 'SR-' + (1 + Math.max(0, ...V8.SREQ.map(r => +((/^SR-(\d+)/.exec(r.id || '') || [0, 0])[1])))) + '-' + (((ME() || {}).mentor || 'X').replace(/\D/g, '') || 'X') + Math.random().toString(36).slice(2, 6);
+
+/* =====================================================================
+   V9W · data integrity: one subject per student and teacher, every class list in step with the enrolments
+   - guards: a student can never get the same subject twice from the same teacher (whatever the programme id)
+   - repair: duplicates with no money are removed, a missing class membership is added; nothing with money is ever touched
+   - runs for the Owner / Admin whenever the data changes (after a change is confirmed, and when the data loads)
+   ===================================================================== */
+const V9W = window.V9W = { last: { removed: [], added: [], blocked: [] }, sig: '' };
+V9W.live = e => !e.next && (!e.end || e.end.slice(0, 7) >= CUR);
+V9W.pk = e => v9vKey(progName(e.prog)) + '|' + (e.mentor || '') + '|' + (e.batch || '');
+V9W.has = (sid, prog, mentor, batch) => ENROL.some(e => e.stu === sid && V9W.live(e) && V9W.pk(e) === V9W.pk({ prog, mentor, batch }));
+V9W.dupes = () => {
+  const m = new Map();
+  ENROL.filter(V9W.live).forEach(e => { const k = e.stu + '#' + V9W.pk(e); (m.get(k) || m.set(k, []).get(k)).push(e); });
+  return [...m.values()].filter(a => a.length > 1);
+};
+V9W.money = e => { const ids = V9V.subjChain(e.id).map(x => x.id); return INVOICES.filter(i => i.stu === e.stu && (i.items || []).some(it => ids.includes(it.enr))); };
+V9W.fix = () => {
+  const out = { removed: [], added: [], blocked: [] };
+  V9W.dupes().forEach(set => {
+    const rank = e => { const inv = V9W.money(e); return [inv.some(i => invPaid(i) > 0) ? 0 : 1, inv.some(i => i.status === 'Approved') ? 0 : 1, e.start || '', e.id]; };
+    set.sort((a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; });
+    set.slice(1).forEach(e => {
+      const name = progName(e.prog), who = (stuOf(e.stu) || {}).name || e.stu, r = V9V.subjDelCore(e.id);
+      if (r.ok) out.removed.push(who + ' · ' + name); else out.blocked.push(who + ' · ' + name + ' (money already received on both copies)');
+    });
+  });
+  ENROL.filter(e => V9W.live(e) && V8.billed(V8.enStatus(e))).forEach(e => {
+    let g = SCH.GROUPS.find(x => x.prog === e.prog && x.mentor === e.mentor && (x.batch || '') === (e.batch || '') && x.status !== 'Closed');
+    if (!g) { g = { key: e.prog + '|' + e.mentor + '|' + (e.batch || ''), id: 'G' + (1 + FTA.n(SCH.GROUPS, 'G')), prog: e.prog, mentor: e.mentor, batch: e.batch || '', name: progName(e.prog).replace(/ · .*$/, ''), stu: [], per: e.batch ? 2 : 4, status: 'Active' }; SCH.GROUPS.push(g); }
+    if (!g.stu.includes(e.stu)) { g.stu.push(e.stu); out.added.push((stuOf(e.stu) || {}).name + ' → ' + g.name); }
+  });
+  V9W.last = out; return out;
+};
+V9W.run = () => {
+  if (ST.role !== 'Owner' && !(typeof V9J !== 'undefined' && V9J.boss && V9J.boss())) return;
+  const sig = [ENROL.length, SCH.GROUPS.length, INVOICES.length, STUDENTS.length, SCH.GROUPS.reduce((n, g) => n + g.stu.length, 0)].join('|');
+  if (sig === V9W.sig) return;
+  const r = V9W.fix(); V9W.sig = [ENROL.length, SCH.GROUPS.length, INVOICES.length, STUDENTS.length, SCH.GROUPS.reduce((n, g) => n + g.stu.length, 0)].join('|');
+  if (r.removed.length || r.added.length) { log('Data check', (r.removed.length ? r.removed.length + ' duplicate subject(s) removed' : '') + (r.added.length ? (r.removed.length ? ', ' : '') + r.added.length + ' class list(s) completed' : ''), r.removed.concat(r.added).join('; ')); setTimeout(() => toast('Data check: ' + (r.removed.length ? r.removed.length + ' duplicate subject removed' : '') + (r.added.length ? (r.removed.length ? ', ' : '') + r.added.length + ' class list completed' : '')), 300); }
+};
+(() => {
+  const r0 = render; render = function () { try { V9W.run(); } catch (e) { } return r0.apply(this, arguments); };
+  const a0 = V8.addEnrol;
+  V8.addEnrol = function (sid, pid, mid, M, why) {
+    if (V9W.has(sid, pid, mid, '')) { toast(stuOf(sid).name + ' already has ' + progName(pid) + ' with ' + menName(mid)); return; }
+    return a0.apply(this, arguments);
+  };
+  const sd = V8.sreqDo;
+  V8.sreqDo = function (id, ok) {
+    const r = V8.SREQ.find(x => x.id === id);
+    if (r && ok && r.status === 'Pending' && r.kind === 'add') {
+      const pr = r.prog ? PROGS.find(p => p.id === r.prog) : r.custom ? PROGS.find(p => v9vKey(p.name) === v9vKey(V9V.canon ? V9V.canon(r.custom) : r.custom)) : null;
+      if (pr && V9W.has(r.sid, pr.id, r.by, '')) { r.status = 'Declined'; r.done = SCH.nowStamp(); r.doneBy = V8.me().name; r.reply = 'Student already has this subject'; log('Subject request closed', stuOf(r.sid).name, 'already has ' + pr.name); render(); toast(stuOf(r.sid).name + ' already has ' + pr.name + ' · request closed'); return; }
+    }
+    return sd.apply(this, arguments);
+  };
+  const g0 = PAGES['ac-portals'];
+  if (g0) PAGES['ac-portals'] = function () { const o = g0.apply(this, arguments), b = V9W.last.blocked; if (b && b.length) { const pg = document.querySelector('#view .page'); if (pg) pg.insertAdjacentHTML('afterbegin', note('<b>Needs a look:</b> ' + b.map(esc).join(' · ') + '. Withdraw the extra one from the student profile.', 'warn')); } return o; };
+})();

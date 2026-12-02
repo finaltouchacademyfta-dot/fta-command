@@ -1,0 +1,55 @@
+/* Worker R2 · mentor adds a student (subjects typeahead, no money) */
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const R = require('./rlib.js');
+const ROOT = path.join(__dirname, '..', 'site-mock'), PORT = 8793, URL0 = 'http://localhost:' + PORT + '/';
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon' };
+const server = http.createServer((q, s) => { let f = path.join(ROOT, decodeURIComponent(new URL(q.url, URL0).pathname)); if (f.endsWith('/')) f += 'index.html'; if (!f.startsWith(ROOT) || !fs.existsSync(f)) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); fs.createReadStream(f).pipe(s); });
+let pass = 0, fail = 0; const errs = [];
+const ok = (c, m) => { if (c) { pass++; console.log('  ✓ ' + m); } else { fail++; console.log('  ✗ ' + m); } };
+const OWNER = 'owner@gmail.com', T1 = 'nusrat.teacher@gmail.com', ST1 = 'zara.student@gmail.com';
+const ready = p => p.waitForFunction(() => document.documentElement.classList.contains('fta-on') && window.FTA && FTA.member, null, { timeout: 30000 });
+(async () => {
+  await new Promise(r => server.listen(PORT, r));
+  const b = await chromium.launch();
+  const p = await (await b.newContext({ viewport: { width: 1360, height: 900 } })).newPage(); await R.setup(p);
+  p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
+  const as = async email => { await p.evaluate(async () => { if (window.FTA && FTA.sync && FTA.member) await FTA.sync(); }); await p.evaluate(e => localStorage.setItem('fta-mock-session', e), email); await p.reload(); await ready(p); };
+  const sync = () => p.evaluate(() => FTA.sync());
+  const setMember = (e, patch) => p.evaluate(([e, patch]) => { const d = JSON.parse(localStorage.getItem('fta-mock-db')); d.members[e] = Object.assign(d.members[e] || { email: e, created_at: new Date().toISOString() }, patch); localStorage.setItem('fta-mock-db', JSON.stringify(d)); }, [e, patch]);
+  await p.goto(URL0); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.goto(URL0);
+  await p.waitForSelector('#fg-email', { timeout: 30000 }); await p.fill('#fg-email', OWNER); await p.click('#fg-go'); await ready(p);
+  await p.evaluate(T1 => {
+    PROGS.push({ id: 'PRG-01', name: 'IGCSE Mathematics', fee: 6000, type: 'Individual', status: 'Active', subject: 'Maths' });
+    MENTORS.push({ id: 'MEN-01', name: 'Ibrahim', gmail: T1, phone: '01712334455', subjects: 'Maths', status: 'Active', model: 'pct_fee', rate: 50, join: '2026-10-01', eff: '2026-10-01', notes: '' });
+    STUDENTS.push({ id: 'STU-1001', name: 'Zara Ahmed', gmail: 'zara.student@gmail.com', guardian: 'Ahmed', phone: '01711555001', cls: 'Grade 8', board: 'Cambridge', beh: 'good', joined: '2026-10-05', status: 'Active', notes: [] });
+    ENROL.push({ id: 'ENR-2001', stu: 'STU-1001', prog: 'PRG-01', mentor: 'MEN-01', type: 'One-to-One', batch: '', start: '2026-10-01', end: '', disc: 0, discEnd: '', discBy: '', classes: 8, freq: 'Monthly', status: 'Active' });
+    V9G.toGroups('STU-1001'); SCH.SPORT.push({ stu: 'STU-1001', gmail: 'zara.student@gmail.com', status: 'Active', by: 'Owner', at: TODAY }); render();
+  }, T1);
+  await sync(); await setMember(ST1, { role: 'Student', student_id: 'STU-1001', name: 'Zara Ahmed' });
+  await sync(); await setMember(T1, { role: 'Mentor', mentor_id: 'MEN-01', name: 'Ibrahim' });
+  console.log('1. owner: a duplicate subject is cleaned automatically');
+  await p.evaluate(() => { ENROL.push(Object.assign({}, ENROL[0], { id: 'ENR-2002' })); SCH.GROUPS.forEach(g => { g.stu = g.stu.filter(s => s !== 'STU-1001'); }); render(); });
+  await p.waitForTimeout(500);
+  let s = await p.evaluate(() => ({ en: ENROL.filter(e => e.stu === 'STU-1001').map(e => e.id), g: SCH.GROUPS.filter(g => g.stu.includes('STU-1001')).length, last: V9W.last }));
+  console.log(JSON.stringify(s)); ok(s.en.length === 1 && s.en[0] === 'ENR-2001', 'one enrolment left'); ok(s.g === 1, 'class list completed'); 
+  console.log('2. guards: the same subject cannot be added again');
+  const t = await p.evaluate(() => { const n = ENROL.length; V8.addEnrol('STU-1001', 'PRG-01', 'MEN-01', CUR, ''); return [n, ENROL.length]; });
+  ok(t[0] === t[1], 'add refused');
+  console.log('3. ids never repeat after deletes');
+  const ids = await p.evaluate(() => { PROGS.push({ id: 'PRG-02', name: 'A', fee: 1, type: 'Individual', status: 'Active', subject: 'A' }, { id: 'PRG-03', name: 'B', fee: 1, type: 'Individual', status: 'Active', subject: 'B' }); PROGS.splice(PROGS.findIndex(x => x.id === 'PRG-02'), 1); const p = V9V.progFor('Zoology Club'); return [p.id, PROGS.map(x => x.id)]; });
+  ok(new Set(ids[1]).size === ids[1].length, 'programme ids unique ' + ids[1].join(','));
+  console.log('4. teacher profile: same tabs as the office, no money');
+  await as(T1); await p.evaluate(() => go('tp-students')); await p.waitForTimeout(600);
+  await p.evaluate(() => V9Q.open('STU-1001')); await p.waitForTimeout(400);
+  let tabs = await p.$$eval('#sheet .tabs button', b => b.map(x => x.textContent.trim())); console.log(tabs);
+  ok(tabs.join('|') === 'Overview|Subjects & Status|Progress|Exams & Results', 'tab set');
+  for (const tb of ['ov', 'sub', 'prog', 'ex']) { await p.evaluate(t => V9Q.profile('STU-1001', t), tb); await p.waitForTimeout(300); const tx = await p.innerText('#sheet'); if (/BDT|Fee\b|Invoice|Ledger|Outstanding|advance|Receive payment|Statement/i.test(tx) && tb === 'sub') console.log(tx.match(/.{0,40}(BDT|Fee\b|Invoice|Ledger|Outstanding|advance|Receive payment|Statement).{0,40}/i)[0]); ok(!/BDT|Fee\b|Invoice|Ledger|Outstanding|advance|Receive payment|Statement/i.test(tx), 'no money on ' + tb); ok(/Zara Ahmed/i.test(tx), 'name on ' + tb); }
+  await p.evaluate(() => V9Q.profile('STU-1001', 'sub')); await p.waitForTimeout(300);
+  ok(/IGCSE Mathematics/.test(await p.innerText('#sheet')), 'subjects tab lists the subject'); ok(/Ask to add a subject/.test(await p.innerText('#sheet')), 'ask to add button');
+  await p.evaluate(() => V9Q.profile('STU-1001', 'ov')); await p.waitForTimeout(300);
+  ok(/Edit details|Change status/.test(await p.innerText('#sheet')), 'request actions on overview');
+  await p.screenshot({ path: '/tmp/mentor-profile.png' });
+  ok(errs.length === 0, 'no page errors: ' + errs.join(' | '));
+  console.log(pass + ' passed, ' + fail + ' failed'); await b.close(); server.close();
+})();

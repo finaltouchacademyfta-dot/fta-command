@@ -10,23 +10,44 @@ SCH.MODS.push(['stureq', 'Teachers ask the office to edit or delete a student', 
 Object.keys(ROLES).forEach(r => { if (SCH.PERM[r] && SCH.PERM[r].stureq == null) SCH.PERM[r].stureq = r === 'Mentor' ? 'ed' : ''; });
 V9Q.can = a => ST.role === 'Mentor' && SCH.can('stureq', a);
 V9Q.mine = sid => V8.SREQ.filter(r => r.by === SCH.mentor() && r.sid === sid && r.status === 'Pending');
-V9Q.newId = () => 'SR-' + (1 + Math.max(0, ...V8.SREQ.map(r => +((/^SR-(\d+)$/.exec(r.id || '') || [0, 0])[1]))));
+V9Q.newId = () => V9V.srId();
 V9Q.ok = sid => ST.role === 'Mentor' && V8.myStudents().some(s => s.id === sid);
 const KIND = { status: 'Status change', sedit: 'Edit details', sdel: 'Delete' };
-V9Q.open = sid => {
-  if (!V9Q.ok(sid)) { toast('This student is not in your classes'); return; }
+V9Q.ovHTML = sid => {
   const s = stuOf(sid), me = SCH.mentor(), subs = ENROL.filter(e => e.stu === sid && e.mentor === me && !e.next), pend = V9Q.mine(sid);
-  V8.SUBF.from = 'tp';
   const stat = SCH.can('stusubj', 'p');
-  sheet('MY STUDENT · ' + sid, esc(s.name), `${note('The office checks every change before it is made. Until then nothing changes for the student.', 'info')}
+  return `${note('The office checks every change before it is made. Until then nothing changes for the student.', 'info')}
     ${pend.length ? `<div class="v9q-pend"><b>Waiting for the office</b>${pend.map(r => `<div class="v9q-p"><span><b>${KIND[r.kind] || 'Request'}</b> · ${esc(V8.reqText(r))}${r.note ? ' · “' + esc(r.note) + '”' : ''}</span><button type="button" class="btn s" onclick="V9Q.cancel('${r.id}','${sid}')">${ic('x')}Cancel</button></div>`).join('')}</div>` : ''}
     <div class="v9q-acts">
       ${stat ? `<div class="v9q-a"><div><b>Change status</b><small>Active, Paused (Hold), Completed, Withdrawn ...</small></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${SCH.btn('Whole student', `V8.subjForm('${sid}','*')`, { cls: 's', icon: 'repeat' })}${subs.map(e => SCH.btn(esc(progName(e.prog)), `V8.subjForm('${sid}','${e.id}')`, { cls: 's', icon: 'repeat' })).join('')}</div></div>` : ''}
       ${V9Q.can('e') ? `<div class="v9q-a"><div><b>Edit details</b><small>Name, class, board, guardian</small></div>${SCH.btn('Edit', `V9Q.editForm('${sid}')`, { cls: 's', icon: 'edit' })}</div>` : ''}
       ${V9Q.can('d') ? `<div class="v9q-a"><div><b>Delete student</b><small>The Owner or an Admin decides. The record goes to the Recycle bin.</small></div>${SCH.btn('Ask to delete', `V9Q.delForm('${sid}')`, { cls: 's bad', icon: 'trash' })}</div>` : ''}
-    </div>
-    <div class="row" style="justify-content:flex-end;margin-top:14px">${SCH.btn('Close', 'closeSheet()')}</div>`);
+    </div>`;
 };
+V9Q.open = sid => V9Q.profile(sid, 'ov');
+/* the teacher's student profile: the same layout as the office profile, with no money anywhere */
+V9Q.profile = (sid, tab) => {
+  if (!V9Q.ok(sid)) { toast('This student is not in your classes'); return; }
+  tab = tab || 'ov'; V8.SUBF.from = 'tp';
+  const s = stuOf(sid), me = SCH.mentor(), mineG = SCH.GROUPS.filter(g => g.mentor === me && g.stu.includes(sid));
+  const T = [['ov', 'Overview'], ['sub', 'Subjects & Status'], ['prog', 'Progress'], ['ex', 'Exams & Results']];
+  const kv = (k, v) => `<div><small>${k}</small><span>${v}</span></div>`;
+  let body = '';
+  if (tab === 'ov') body = `<div class="kv">${kv('Student ID', esc(s.id))}${kv('Guardian', esc(s.guardian || '—'))}${kv('Contact', esc(s.phone || '—'))}${kv('Class / Board', esc(s.cls || '—') + ' · ' + esc(s.board || '—'))}${kv('Joined', s.joined ? SCH.fmtD(s.joined) : '—')}${kv('Status', pill(s.status || 'Active'))}${kv('My classes', mineG.length ? mineG.map(g => esc(g.name)).join(', ') : '—')}</div><div style="margin-top:14px">${V9Q.ovHTML(sid)}</div>`;
+  if (tab === 'sub') body = V8.subjHTML(sid);
+  if (tab === 'prog') body = SCH.progBody ? SCH.progBody(sid) : '';
+  if (tab === 'ex') {
+    const gids = mineG.map(g => g.id);
+    const paper = SCH.EXAMS.flatMap(e => mineG.map(g => ({ e, g, k: SCH.MARKS[e.id + '|' + g.id] }))).filter(x => x.k && x.k.status === 'Published' && x.k.m[sid] != null);
+    const online = (V8.stuExams ? V8.stuExams(sid) : []).filter(r => (r.o.gids || []).some(g => gids.includes(g)));
+    body = `<h3 style="font-size:16px;margin:4px 0 8px">Online exams</h3>${table([{ h: 'Exam', c: 'ttl', f: r => `<b>${esc(r.o.title)}</b><br><small class="sub">${esc(r.o.subj)}</small>` }, { h: 'Submitted', f: r => r.a && r.a.submitted ? V8.dt(r.a.submitted) : 'Absent' }, { h: 'Marks', r: 1, f: r => r.s ? esc(String(r.s.got != null ? r.s.got : r.s.score != null ? r.s.score : '—')) + (r.s.max != null ? ' / ' + r.s.max : '') : '—' }], online, { empty: 'No published online results yet' })}
+      <h3 style="font-size:16px;margin:18px 0 8px">Paper exams</h3>${table([{ h: 'Exam', c: 'ttl', f: x => `<b>${esc(x.e.name)}</b><br><small class="sub">${esc(x.e.term)}</small>` }, { h: 'Subject', f: x => esc(x.g.name) }, { h: 'Marks', r: 1, f: x => x.k.m[sid] + ' / ' + x.e.max }, { h: 'Grade', f: x => '<b>' + SCH.grade(x.k.m[sid], x.e.max) + '</b>' }], paper, { empty: 'No published paper results yet' })}`;
+  }
+  const head = `<div class="mn-prof"><span class="mono" aria-hidden="true">${esc(initials(s.name))}</span><div style="min-width:0"><h3>${esc(s.name)}</h3><div class="chips2">${pill(s.id, 'p-n')}${pill(s.status || 'Active')}${pill((s.cls || '—') + ' · ' + (s.board || '—'), 'p-info')}</div></div><div class="gd"><span>Guardian</span><b>${esc(s.guardian || '—')}</b>${esc(s.phone || '')}</div></div>`;
+  sheet('MY STUDENT · ' + sid, 'Student profile', `${head}<div class="tabs">${T.map(t => `<button class="${t[0] === tab ? 'on' : ''}" onclick="V9Q.profile('${sid}','${t[0]}')">${t[1]}</button>`).join('')}</div>${body}<div class="row" style="justify-content:flex-end;margin-top:14px">${SCH.btn('Close', 'closeSheet()')}</div>`, true);
+  const sh = $('#sheet'); if (sh && SCH.NEW && SCH.NEW()) sh.classList.add('drawer', 'wide');
+};
+V8.tpSubj = sid => V9Q.profile(sid, 'sub');
 V9Q.cancel = (id, sid) => {
   const i = V8.SREQ.findIndex(r => r.id === id && r.by === SCH.mentor() && r.status === 'Pending'); if (i < 0) return;
   const r = V8.SREQ[i]; V8.SREQ.splice(i, 1); SCH.log('Request cancelled', stuOf(sid).name + ' · ' + V8.reqText(r), 'info'); V9Q.open(sid); render(); toast('Request cancelled');

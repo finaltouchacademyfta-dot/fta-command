@@ -11187,7 +11187,7 @@ V8.sync = sids => {
   }));
   return uniq(touched);
 };
-V8.where = sid => { const g = SCH.GROUPS.filter(x => x.stu.includes(sid) && (ST.role !== 'Mentor' || x.mentor === SCH.mentor())); return 'Teacher class lists, attendance, homework, exams and progress' + (g.length ? ' (' + g.map(x => x.name).join(', ') + ')' : '') + ' · teacher profile and pay · draft invoices'; };
+V8.where = sid => { const g = SCH.GROUPS.filter(x => x.stu.includes(sid) && (ST.role !== 'Mentor' || x.mentor === SCH.mentor())); return 'Teacher class lists, attendance, homework, exams and progress' + (g.length ? ' (' + g.map(x => x.name).join(', ') + ')' : '') + (ST.role === 'Mentor' ? '' : ' · teacher profile and pay · draft invoices'); };
 
 /* ---------- 2. permissions ---------- */
 V8.subjCan = (act, sid) => {
@@ -11215,7 +11215,7 @@ V8.subjHTML = sid => {
     ${req.length ? req.map(r => note(`<b>${esc(SCH.mName(r.by))}</b> asks: ${esc(V8.reqText(r))}${r.note ? ' · “' + esc(r.note) + '”' : ''}${ST.role !== 'Mentor' && V8.subjCan('p') ? ` <span class="row" style="gap:6px;display:inline-flex;margin-left:6px">${SCH.btn('Approve', `V8.sreqDo('${r.id}',true)`, { cls: 's p', icon: 'check' })}${SCH.btn('Decline', `V8.sreqDo('${r.id}',false)`, { cls: 's', icon: 'x' })}</span>` : ' · waiting for the office'}`, 'warn', 'clock')).join('') : ''}
     <div class="v8-subj">${cur.map(row).join('') || '<p class="sub">No subjects yet.</p>'}</div>
     ${old.length ? `<details class="v8-subj-old"><summary>Earlier periods (${old.length})</summary><div class="v8-subj">${old.map(row).join('')}</div></details>` : ''}
-    <p class="sub" style="margin-top:10px">${ic('link')} A change here updates: ${esc(V8.where(sid))}. Approved invoices and past months stay as they are.</p>`;
+    <p class="sub" style="margin-top:10px">${ic('link')} A change here updates: ${esc(V8.where(sid))}.${me ? '' : ' Approved invoices and past months stay as they are.'}</p>`;
 };
 V8.subjHist = id => {
   const e = ENROL.find(x => x.id === id), chain = []; let c = e; while (c && c.prev) c = ENROL.find(x => x.id === c.prev); while (c) { chain.push(c); c = c.next ? ENROL.find(x => x.id === c.next) : null; }
@@ -11249,7 +11249,7 @@ V8.subjPrev = () => {
 V8.subjSave = () => {
   const sid = V8.SUBF.sid, en = V8.SUBF.en, S = V8.subjPick(), M = SCH.val('sf-m'), r = SCH.val('sf-r');
   if (SCH.err('sf-r', r.length < 3 ? 'Write a short reason.' : '')) return;
-  if (ST.role === 'Mentor' && !V8.direct()) { V8.SREQ.push({ id: 'SR-' + (V8.SREQ.length + 1), by: SCH.mentor(), sid, kind: 'status', en, S, M, note: r, status: 'Pending', at: SCH.nowStamp() }); log('Subject change requested', stuOf(sid).name, S + ' from ' + mlab(M)); V8.tpSubj(sid); toast('Sent to the office'); render(); return; }
+  if (ST.role === 'Mentor' && !V8.direct()) { V8.SREQ.push({ id: V9V.srId(), by: SCH.mentor(), sid, kind: 'status', en, S, M, note: r, status: 'Pending', at: SCH.nowStamp() }); log('Subject change requested', stuOf(sid).name, S + ' from ' + mlab(M)); V8.tpSubj(sid); toast('Sent to the office'); render(); return; }
   V8.subjApply({ sid, en, S, M, r, all: en === '*' ? (V8.q('#sf-all') || { checked: true }).checked : true });
 };
 V8.subjApply = o => {
@@ -11277,7 +11277,7 @@ V8.subjAdd = sid => {
 };
 V8.subjAddSave = sid => {
   const pid = SCH.val('sa-p'), M = SCH.val('sa-m'), n = SCH.val('sa-n'), me = SCH.mentor();
-  if (!V8.direct()) { V8.SREQ.push({ id: 'SR-' + (V8.SREQ.length + 1), by: me, sid, kind: 'add', prog: pid, M, note: n, status: 'Pending', at: SCH.nowStamp() }); log('Subject requested', stuOf(sid).name, progName(pid)); V8.tpSubj(sid); render(); toast('Sent to the office'); return; }
+  if (!V8.direct()) { V8.SREQ.push({ id: V9V.srId(), by: me, sid, kind: 'add', prog: pid, M, note: n, status: 'Pending', at: SCH.nowStamp() }); log('Subject requested', stuOf(sid).name, progName(pid)); V8.tpSubj(sid); render(); toast('Sent to the office'); return; }
   V8.addEnrol(sid, pid, me, M, n); V8.tpSubj(sid); render();
 };
 V8.addEnrol = (sid, pid, mid, M, why) => {

@@ -53,6 +53,9 @@
     G(() => { Object.keys(PERM0).forEach(r => { const cur = SCH.PERM[r]; if (!cur || typeof cur !== 'object') return; Object.keys(PERM0[r]).forEach(k => { if (cur[k] == null) { cur[k] = PERM0[r][k]; changed = true; } }); }); });
     const a = REG.find(x => x.c === 'perm'); if (a && changed && SNAP.perm && SNAP.perm.size) SNAP.perm = encodeAll(a);   /* filling in defaults is not an edit to send to the server */
   }
+  /* teachers and students receive subject enrolments without their fees; give such a row one empty fee line so no page that reads fees can fail */
+  const REDACTED = () => G(() => { const r = (MEMBER || {}).role; return r === 'Mentor' || r === 'Student'; });
+  const plain = (a, d) => a.c === 'enrol' && d && !Array.isArray(d.fees) ? Object.assign({}, d, { fees: [{ from: String(d.start || '').slice(0, 7), fee: 0, by: '', note: '' }], disc: 0 }) : d;
   const TABLE = [
     /* people */
     L('students', 'STUDENTS', () => STUDENTS), L('enrol', 'ENROL', () => ENROL), L('mentors', 'MENTORS', () => MENTORS), L('progs', 'PROGS', () => PROGS), L('batches', 'BATCHES', () => BATCHES),
@@ -428,8 +431,8 @@
       const cur = encodeOne(a, x.id), snap = SNAP[x.c] && SNAP[x.c].get(x.id);
       if (cur !== snap) return;                                                  /* changed here and not sent yet */
       if (META.get(k) === x.at && !(snap && snap.indexOf('fta-file:') > -1)) return;
-      const bad = x.data && G(() => window.FTAPolicy && window.FTAPolicy.shape(a.c, x.data)); if (bad) return;
-      applyOne(a, x.id, x.data); META.set(k, x.at); snapSet(x.c, x.id, encodeOne(a, x.id)); changed = true; touched.add(a);
+      const bad = x.data && G(() => window.FTAPolicy && window.FTAPolicy.shape(a.c, x.data, REDACTED())); if (bad) return;
+      applyOne(a, x.id, plain(a, x.data)); META.set(k, x.at); snapSet(x.c, x.id, encodeOne(a, x.id)); changed = true; touched.add(a);
     });
     REG.forEach(a => {
       if (APPEND.has(a.c) || a.kind === 'one') return; const sm = SNAP[a.c]; if (!sm) return;
@@ -553,9 +556,9 @@
       if (a.kind !== 'one') { const cur = encodeAll(a); cur.forEach((j, id) => { if (!ids.has(id)) applyOne(a, id, null); }); }
       recs.forEach(r => {
         /* a broken record (e.g. written before the shape checks existed) is set aside, not loaded, so one bad row cannot stop a page */
-        const bad = r.data && G(() => window.FTAPolicy && window.FTAPolicy.shape(a.c, r.data));
+        const bad = r.data && G(() => window.FTAPolicy && window.FTAPolicy.shape(a.c, r.data, REDACTED()));
         if (bad) { (FTA.skipped = FTA.skipped || []).push(a.c + '/' + r.id + ': ' + bad); return; }
-        applyOne(a, r.id, r.data); META.set(mk(a.c, r.id), r.at);
+        applyOne(a, r.id, plain(a, r.data)); META.set(mk(a.c, r.id), r.at);
       });
       sortArr(a);
       SNAP[a.c] = encodeAll(a);

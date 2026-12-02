@@ -8,7 +8,7 @@ const srv=http.createServer((q,s)=>{let f=path.join(ROOT,new URL(q.url,'http://x
  T('teacher sees Change status and Ask to remove on a subject',await p.locator('#sheet .v8-subj-r button:has-text("Change status")').count()>0&&await p.locator('#sheet .v8-subj-r button:has-text("Ask to remove")').count()>0);
  T('teacher sees no fee',await p.locator('#sheet .v8-subj-f').count()===0);
  /* add a custom subject */
- await p.click('#sheet button:has-text("subject")');await p.waitForTimeout(400);
+ await p.click('#sheet button:has-text("Ask to add a subject")');await p.waitForTimeout(400);
  const inp=p.locator('#sheet .v9v-cb input'); await inp.fill('Calligrafy'); await inp.press('Enter');await p.waitForTimeout(200);
  T('typeahead shows the programmes',true);
  await p.click('#sheet button:has-text("Send to the office")');await p.waitForTimeout(500);
