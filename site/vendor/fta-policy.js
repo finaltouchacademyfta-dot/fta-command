@@ -146,10 +146,10 @@
     prpay: d => !MON.test(d.month || '') || !d.mentor || !NUM(d.amt) || !DATE.test(d.date || '') ? 'Teacher payment needs month, teacher, date and amount' : null,
     students: d => !d.name ? 'Student needs a name' : null,
     mentors: d => !d.name ? 'Teacher needs a name' : null,
-    enrol: d => !d.stu || !d.prog || !DATE.test(d.start || '') || !Array.isArray(d.fees) ? 'Subject enrolment needs student, subject, start and fee' : null,
+    enrol: (d, red) => !d.stu || !d.prog || !DATE.test(d.start || '') || (!red && !Array.isArray(d.fees)) ? 'Subject enrolment needs student, subject, start and fee' : null,
     accounts: d => !d.name ? 'Account needs a name' : null
   };
-  function shape(c, d) { if (d === null || typeof d !== 'object') return 'Bad record'; const f = SHAPE[c]; return f ? f(d) : null; }
+  function shape(c, d, red) { if (d === null || typeof d !== 'object') return 'Bad record'; const f = SHAPE[c]; return f ? f(d, red) : null; }   /* red: a teacher's or student's copy, from which the server removed the money */
   const NO = reason => ({ ok: false, reason });
   const YES = data => ({ ok: true, data });
   const IGNORE = { ok: true, ignore: true };

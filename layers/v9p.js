@@ -114,8 +114,8 @@ V9P.addM = v => { V9P.M.push(v || ''); V9P.drawM(); const i = document.querySele
     if (bad) return;
     const phones = ex.out.filter(x => x !== pr.num); let m;
     if (id) { m = MENTORS.find(x => x.id === id); Object.assign(m, { name: n, gmail: e, phone: pr.num, phones, subjects: SCH.val('mf-s'), status: st }); }
-    else { m = { id: 'MEN-' + String(1 + MENTORS.length).padStart(2, '0'), name: n, gmail: e, phone: pr.num, phones, subjects: SCH.val('mf-s'), join: TODAY, status: st, model: 'fixed', rate: 0, eff: TODAY, pay: '', notes: 'Pay rule to be set by the Owner' }; MENTORS.push(m); }
-    let L = SCH.login(m.id); if (!L) { L = { tid: 'FTA-T' + String(1 + SCH.LOGINS.length).padStart(2, '0'), mentor: m.id, status: 'Active', _c: SCH.newCode(), created: SCH.fmtD(TODAY), last: '', device: '', tries: 0, lockUntil: 0, sessions: 0 }; SCH.LOGINS.push(L); }
+    else { m = { id: 'MEN-' + String(FTA.n(MENTORS, 'MEN-') + 1).padStart(2, '0'), name: n, gmail: e, phone: pr.num, phones, subjects: SCH.val('mf-s'), join: TODAY, status: st, model: 'fixed', rate: 0, eff: TODAY, pay: '', notes: 'Pay rule to be set by the Owner' }; MENTORS.push(m); }
+    let L = SCH.login(m.id); if (!L) { L = { tid: 'FTA-T' + String(FTA.n(SCH.LOGINS, 'FTA-T') + 1).padStart(2, '0'), mentor: m.id, status: 'Active', _c: SCH.newCode(), created: SCH.fmtD(TODAY), last: '', device: '', tries: 0, lockUntil: 0, sessions: 0 }; SCH.LOGINS.push(L); }
     L.gmail = e; L.method = 'Gmail'; if (st === 'Inactive') { L.status = 'Disabled'; L.sessions = 0; } else if (L.status === 'Disabled') L.status = 'Active';
     SCH.log(id ? 'Teacher changed' : 'Teacher added', n + ' · ' + e + ' · ' + st, 'ok'); V9P.M = []; closeSheet(); PAGES[ST.page](); toast(id ? 'Saved' : n + ' can now sign in with ' + e);
   };

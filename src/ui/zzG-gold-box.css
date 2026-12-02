@@ -9,3 +9,10 @@ html:root:root:root:root:root #sheet .tabs button:hover{border-color:var(--gold)
 html:root:root:root:root:root #sheet .tabs button.on{background:linear-gradient(180deg,var(--gold),color-mix(in srgb,var(--gold) 78%,#000))!important;border-color:var(--gold)!important;color:var(--on-gold,#1A1204)!important;box-shadow:0 4px 14px -6px color-mix(in srgb,var(--gold) 70%,transparent)!important}
 @media(max-width:600px){html:root:root:root:root:root #sheet .tabs{grid-template-columns:1fr 1fr}}
 html:root:root:root:root:root #sheet .tabs button::after,html:root:root:root:root:root #sheet .tabs button::before{display:none!important}
+
+/* subject row buttons (Change status / Delete / Ask to remove / History): icon beside the text, room inside the border */
+html .v8-subj-a{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+html .v8-subj-a .btn,html .v8-subj-a button.btn{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:9px 16px!important;min-height:40px;line-height:1.2;white-space:nowrap;text-align:center;width:100%}
+html .v8-subj-a .btn svg{flex:none;margin:0!important}
+html .v8-subj-a .v8-link{align-self:flex-end}
+@media (max-width:760px){html .v8-subj-a{flex-direction:row;flex-wrap:wrap;align-items:center}html .v8-subj-a .btn,html .v8-subj-a button.btn{width:auto;flex:1 1 auto}}
