@@ -6216,7 +6216,7 @@ render = function () { _render3(); sideExtras(); };
   const b = document.createElement('button'); b.id = 'totop'; b.type = 'button'; b.title = 'উপরে যান'; b.setAttribute('aria-label', 'উপরে যান'); b.innerHTML = ic('up'); b.hidden = true;
   b.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   document.body.appendChild(b);
-  window.addEventListener('scroll', () => { b.hidden = window.scrollY < 500; }, { passive: true });
+  let tt = 0; window.addEventListener('scroll', () => { if (tt) return; tt = requestAnimationFrame(() => { tt = 0; const h = window.scrollY < 500; if (b.hidden !== h) b.hidden = h; }); }, { passive: true });
 })();
 applyTheme();
 setTimeout(() => { try { sideExtras(); } catch (e) { } }, 400);
