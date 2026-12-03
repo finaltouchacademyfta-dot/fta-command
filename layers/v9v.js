@@ -280,6 +280,7 @@ V9V.subjDelCore = id => {   /* the removal itself; used by the office button and
   if (paid.length) return { ok: false, msg: 'Money was already received for ' + name + ' (' + paid.map(i => mlab(i.month)).join(', ') + '). Use Change status → Withdrawn instead, so the accounts stay correct.' };
   invs.forEach(i => { if (i.items.every(it => ids.includes(it.enr))) INVOICES.splice(INVOICES.indexOf(i), 1); else i.items = i.items.filter(it => !ids.includes(it.enr)); });
   ids.forEach(x => ENROL.splice(ENROL.findIndex(y => y.id === x), 1));
+  SCH.GROUPS.forEach(g => { if (g.prog === e.prog && g.mentor === e.mentor && !ENROL.some(y => y.stu === sid && y.prog === e.prog && y.mentor === e.mentor)) { const i = g.stu.indexOf(sid); if (i > -1) g.stu.splice(i, 1); } });
   try { V8.sync(sid); } catch (x) { }
   try { if (typeof movements === 'function') MOVES = movements(); } catch (x) { }
   log('Subject deleted', s.name + ' · ' + name, ch.length + ' period(s)');
@@ -393,6 +394,12 @@ V9W.fix = () => {
     let g = SCH.GROUPS.find(x => x.prog === e.prog && x.mentor === e.mentor && (x.batch || '') === (e.batch || '') && x.status !== 'Closed');
     if (!g) { g = { key: e.prog + '|' + e.mentor + '|' + (e.batch || ''), id: 'G' + (1 + FTA.n(SCH.GROUPS, 'G')), prog: e.prog, mentor: e.mentor, batch: e.batch || '', name: progName(e.prog).replace(/ · .*$/, ''), stu: [], per: e.batch ? 2 : 4, status: 'Active' }; SCH.GROUPS.push(g); }
     if (!g.stu.includes(e.stu)) { g.stu.push(e.stu); out.added.push((stuOf(e.stu) || {}).name + ' → ' + g.name); }
+  });
+  /* a student a teacher added (older approval) who ended up in none of the teacher's classes: put him back in the class the teacher chose, once */
+  SCH.PEND.filter(p => p.status === 'Approved' && p.stuId && p.gid && !p.healed).forEach(p => {
+    const g = SCH.GROUPS.find(x => x.id === p.gid && x.mentor === p.by && x.status !== 'Closed'); p.healed = true;
+    if (!g || SCH.GROUPS.some(x => x.mentor === p.by && x.stu.includes(p.stuId)) || ENROL.some(e => e.stu === p.stuId && e.mentor === p.by)) return;
+    g.stu.push(p.stuId); out.added.push(((stuOf(p.stuId) || {}).name || p.stuId) + ' → ' + g.name);
   });
   V9W.last = out; return out;
 };

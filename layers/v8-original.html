@@ -6344,6 +6344,7 @@ SCH.gLabel = g => g.name + ' · ' + SCH.gCls(g).map(c => c.replace('Grade ', 'G'
 SCH.grp = id => SCH.GROUPS.find(g => g.id === id);
 SCH.mName = id => (MENTORS.find(m => m.id === id) || { name: '—' }).name;
 SCH.myGroups = () => SCH.GROUPS.filter(g => g.mentor === SCH.mentor() && g.status === 'Active');
+SCH.myStuIds = () => { const me = SCH.mentor(); return uniq(SCH.myGroups().flatMap(g => g.stu).concat(ENROL.filter(e => e.mentor === me && e.stu && (!e.end || e.end.slice(0, 7) >= CUR)).map(e => e.stu), SCH.PEND.filter(p => p.by === me && p.status === 'Approved' && p.stuId).map(p => p.stuId))); };
 
 /* week and periods */
 SCH.DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
@@ -6690,7 +6691,7 @@ PAGES['tp-home'] = () => {
   const toTake = today.filter(x => x.gs.some(id => !SCH.ATT[id + '|' + TODAY])).length;
   const hwOpen = SCH.HW.filter(h => G.some(g => g.id === h.gid) && h.status === 'Open');
   const mkLeft = G.filter(g => ['Not started', 'Draft'].includes(SCH.mk(ex.id, g.id).status)).length;
-  const stuN = uniq(G.flatMap(g => g.stu)).length;
+  const stuN = SCH.myStuIds().length;
   SCH.page(SCH.btn('Take attendance', "go('tp-att')", { cls: 'p', icon: 'clip' }), '', `
   <div class="kpis">${SCH.kpi({ basis: 'Today', label: 'Classes today', icon: 'cal', value: dg(today.length), sub: today.length ? 'First at ' + today[0].p[1] : 'No classes today', go: "go('tp-routine')", lead: true, tone: 'info' })}${SCH.kpi({ label: 'Attendance to take', icon: 'clip', value: dg(toTake), sub: toTake ? 'Mark it within 10 minutes of class' : 'All marked for today', go: "go('tp-att')", tone: toTake ? 'warn' : 'ok' })}${SCH.kpi({ label: 'Homework open', icon: 'book', value: dg(hwOpen.length), sub: dg(sum(hwOpen, h => SCH.grp(h.gid).stu.length - h.checked)) + ' still to check', go: "go('tp-hw')", tone: '' })}${SCH.kpi({ label: 'Mid-term marks to send', icon: 'award', value: dg(mkLeft) + ' of ' + dg(G.length), sub: 'Due ' + SCH.fmtD(ex.due), go: "go('tp-marks')", tone: mkLeft ? 'bad' : 'ok' })}</div>
   <div class="sc-grid sc-g2">
@@ -7335,7 +7336,7 @@ PAGES['sp-notes'] = () => {
 
 /* ---------- TEACHER PORTAL additions ---------- */
 PAGES['tp-students'] = () => {
-  const G = SCH.myGroups(), ids = uniq(G.flatMap(g => g.stu)), mine = SCH.PEND.filter(p => p.by === SCH.mentor());
+  const G = SCH.myGroups(), ids = SCH.myStuIds(), mine = SCH.PEND.filter(p => p.by === SCH.mentor());
   SCH.page(`${SCH.can('newstu', 'a') || SCH.adminMode() ? SCH.btn('Add new student', 'SCH.newStuForm()', { cls: 'p', icon: 'plus' }) : ''}`, '', `${SCH.tpNote()}<div style="height:12px"></div>
   ${table([{ h: 'Student', c: 'ttl', f: id => person(stuOf(id).name, id + ' · ' + stuOf(id).cls) }, { h: 'Subjects with you', f: id => esc(G.filter(g => g.stu.includes(id)).map(g => g.name).join(', ')) }, { h: 'Attendance', r: 1, f: id => { const p = SCH.prog(id).rate; return p == null ? '—' : `<span style="color:var(--${SCH.tone(p)})">${p}%</span>`; } },
     { h: 'Student Portal', f: id => { const p = SCH.portal(id); return p ? pill(p.status === 'Pending' ? 'Waiting for approval' : p.status, { Active: 'p-ok', Pending: 'p-warn', Disabled: 'p-bad' }[p.status]) : '<span class="sc-muted">No portal</span>'; } },
@@ -10085,7 +10086,7 @@ PAGES['ac-cal'] = () => {
 V8.HOW = [['Excellent work', 'Did excellent work today and understood every part of the lesson.'], ['Good progress', 'Made good progress today and followed the lesson well.'], ['Steady', 'Worked steadily; a little more practice will make it secure.'], ['Needs practice', 'Found parts of today’s topic tricky and needs more practice at home.'], ['Found it hard', 'Struggled with today’s topic. We will revisit it next class.'], ['Was absent', 'Was absent today. Please catch up on the topic below before the next class.']];
 V8.WA = { auto: false };
 V8.CN = {};
-V8.myStudents = () => uniq(SCH.myGroups().flatMap(g => g.stu)).map(stuOf).sort((a, b) => a.name.localeCompare(b.name));
+V8.myStudents = () => SCH.myStuIds().map(stuOf).sort((a, b) => a.name.localeCompare(b.name));
 SCH._noteFormV8 = SCH.noteForm;
 SCH.noteForm = (id, pre) => {
   const n = id ? SCH.CNOTES.find(x => x.id === id) : null;
@@ -11169,7 +11170,7 @@ V8.sync = sids => {
   });
   SCH.GROUPS.forEach(g => sids.forEach(sid => {
     const has = ENROL.some(e => e.stu === sid && e.prog === g.prog && e.mentor === g.mentor && (e.batch || '') === (g.batch || '') && want(e));
-    const i = g.stu.indexOf(sid); if (has && i < 0) g.stu.push(sid); if (!has && i > -1) g.stu.splice(i, 1);
+    const i = g.stu.indexOf(sid); if (has && i < 0) g.stu.push(sid); if (!has && i > -1 && g.prog && ENROL.some(e => e.stu === sid && e.prog === g.prog)) g.stu.splice(i, 1);   /* a student with no enrolment at all for this subject (a class made by hand, an older approval) stays where the teacher put him */
   }));
   if (V8.OX) V8.OX.filter(o => !['Published', 'Archived', 'Cancelled'].includes(o.status)).forEach(o => o.gids.forEach(gid => { const g = V8.grp(gid); g.stu.forEach(s => { if (sids.includes(s) && (!o.examiners[s] || !g.stu.includes(s))) o.examiners[s] = o.examiners[s] || g.mentor; }); }));
   const months = uniq(INVOICES.filter(i => i.status === 'Draft').map(i => i.month).concat(nextM(CUR))).filter(m => m > CUR);
