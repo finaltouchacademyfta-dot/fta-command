@@ -6269,7 +6269,7 @@ render = function () { _render3(); sideExtras(); };
   const b = document.createElement('button'); b.id = 'totop'; b.type = 'button'; b.title = 'উপরে যান'; b.setAttribute('aria-label', 'উপরে যান'); b.innerHTML = ic('up'); b.hidden = true;
   b.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   document.body.appendChild(b);
-  window.addEventListener('scroll', () => { b.hidden = window.scrollY < 500; }, { passive: true });
+  let tt = 0; window.addEventListener('scroll', () => { if (tt) return; tt = requestAnimationFrame(() => { tt = 0; const h = window.scrollY < 500; if (b.hidden !== h) b.hidden = h; }); }, { passive: true });
 })();
 applyTheme();
 setTimeout(() => { try { sideExtras(); } catch (e) { } }, 400);
@@ -21606,7 +21606,7 @@ html:root:root:root:root:root body:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):
 }
 
 /* fixed-size app on phones: no double-tap zoom, no text-size jumps, fields stay 16px so iOS never zooms on focus */
-html:root:root{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:root:root{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (pointer:coarse){
   html:root:root:root:root:root body:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8) input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),html:root:root:root:root:root body:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8) select,html:root:root:root:root:root body:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6):not(#n7):not(#n8) textarea{font-size:16px!important}
 }
@@ -25031,7 +25031,7 @@ td.qty{width:80px}td.rate{width:120px}
 (function () {
   'use strict';
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
-  document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  /* no touchmove listener: a non-passive one makes every scroll wait for the main thread. Pinch-zoom is blocked with CSS touch-action instead. */
 })();
 
 </script>
@@ -25045,18 +25045,14 @@ td.qty{width:80px}td.rate{width:120px}
   function install() {
     if (!narrow()) { close(); return; }
     var top = document.querySelector('#top .top-r') || document.getElementById('top'), side = document.getElementById('side');
-    if (top && !document.getElementById('fta-hamb')) {
-      var b = document.createElement('button'); b.id = 'fta-hamb'; b.type = 'button'; b.setAttribute('aria-label', 'Menu'); b.innerHTML = HAMB;
-      b.addEventListener('click', function (e) { e.stopPropagation(); B.classList.toggle('fta-drawer'); });
-      top.insertBefore(b, top.firstChild);
-    }
+    /* the top-left menu button was retired (the More tab opens the menu); re-adding it here fought with the code that removes it, once per frame */
     if (side && !document.getElementById('fta-drawer-x')) {
       var x = document.createElement('button'); x.id = 'fta-drawer-x'; x.type = 'button'; x.setAttribute('aria-label', 'Close menu'); x.textContent = '×';
       x.addEventListener('click', close); side.appendChild(x);
     }
   }
   var raf = 0, mo = new MutationObserver(function () {
-    if (document.getElementById('fta-hamb') && document.getElementById('fta-drawer-x')) return;
+    if (document.getElementById('fta-drawer-x')) return;
     cancelAnimationFrame(raf); raf = requestAnimationFrame(install);
   });
   mo.observe(B, { childList: true, subtree: true });

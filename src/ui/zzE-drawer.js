@@ -7,18 +7,14 @@
   function install() {
     if (!narrow()) { close(); return; }
     var top = document.querySelector('#top .top-r') || document.getElementById('top'), side = document.getElementById('side');
-    if (top && !document.getElementById('fta-hamb')) {
-      var b = document.createElement('button'); b.id = 'fta-hamb'; b.type = 'button'; b.setAttribute('aria-label', 'Menu'); b.innerHTML = HAMB;
-      b.addEventListener('click', function (e) { e.stopPropagation(); B.classList.toggle('fta-drawer'); });
-      top.insertBefore(b, top.firstChild);
-    }
+    /* the top-left menu button was retired (the More tab opens the menu); re-adding it here fought with the code that removes it, once per frame */
     if (side && !document.getElementById('fta-drawer-x')) {
       var x = document.createElement('button'); x.id = 'fta-drawer-x'; x.type = 'button'; x.setAttribute('aria-label', 'Close menu'); x.textContent = '×';
       x.addEventListener('click', close); side.appendChild(x);
     }
   }
   var raf = 0, mo = new MutationObserver(function () {
-    if (document.getElementById('fta-hamb') && document.getElementById('fta-drawer-x')) return;
+    if (document.getElementById('fta-drawer-x')) return;
     cancelAnimationFrame(raf); raf = requestAnimationFrame(install);
   });
   mo.observe(B, { childList: true, subtree: true });
