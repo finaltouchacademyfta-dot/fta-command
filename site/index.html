@@ -21773,24 +21773,40 @@ html[data-palette="premium"]:root:root:root:root:root:root:root #top,html[data-p
 
 </style>
 <style data-ui="zzJ-hero-art.css">
-/* Hero and slider banners: the full FTA logo as lit artwork, so the empty middle of every banner is not blank. Static image, no animation. */
-html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero){position:relative;overflow:hidden;isolation:isolate}
-html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::before{display:block!important;content:"";position:absolute;z-index:-1;left:46%;top:calc(100% - 120px);right:auto;bottom:auto;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;width:340px;height:230px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(231,199,127,.20),rgba(231,199,127,.07) 55%,transparent 75%);pointer-events:none}
-html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{display:block!important;content:"";position:absolute;z-index:-1;left:46%;top:calc(100% - 120px);right:auto;bottom:auto;border:0!important;border-radius:0!important;box-shadow:none!important;width:190px;height:150px;transform:translate(-50%,-50%);background:url("brand/logo-full.png") center/contain no-repeat;opacity:.28;pointer-events:none}
-html:root:root:root:root[data-theme="light"] body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{opacity:.26}
-/* the owner dashboard hero keeps its own ::before sheen in the premium theme; art sits on ::after only */
-html:root:root:root:root[data-palette="premium"] body:not(#z1):not(#z2):not(#z3):not(#z4) #view .cc-hero::after{z-index:-1}
+/* Slider logo: the FTA logo is a fixed slot inside every highlight slider (a real grid column, not a background wash),
+   so it never floats over the text. One short reveal on load, then a single light sweep across the mark; both stop for reduced motion. */
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs{grid-template-columns:minmax(0,max-content) minmax(110px,1fr) minmax(0,300px);column-gap:18px}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs.one{grid-template-columns:minmax(0,max-content) minmax(110px,1fr)}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs>.rs-stage{grid-column:1;grid-row:1}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs>.rs-side{grid-column:3;grid-row:1;border-left:1px solid rgba(var(--rl-gold-rgb,201,166,92),.28);padding-left:18px}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs::before,
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs::after{content:"";display:block;grid-column:2;grid-row:1;align-self:center;justify-self:center;width:min(100%,170px);aspect-ratio:363/296;max-height:130px;pointer-events:none;position:static;border:0;border-radius:0;box-shadow:none;transform:none;-webkit-mask:none;mask:none}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs::before{background:url("brand/logo-full.png") center/contain no-repeat;opacity:0;animation:rs-mark-in .9s cubic-bezier(.2,.7,.2,1) .15s forwards,rs-float 7s ease-in-out 1.1s infinite}
+/* the sweep is the logo shape filled with a moving highlight, laid exactly on the logo */
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs::after{background:linear-gradient(105deg,transparent 40%,rgba(255,246,214,.95) 50%,transparent 60%) -150% 0/250% 100% no-repeat;-webkit-mask:url("brand/logo-full.png") center/contain no-repeat;mask:url("brand/logo-full.png") center/contain no-repeat;animation:rs-mark-sweep 6s ease-in-out 1.6s infinite,rs-float 7s ease-in-out 1.1s infinite}
+@keyframes rs-mark-in{from{opacity:0;transform:translateY(8px) scale(.94);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rs-mark-sweep{0%{background-position:-150% 0}28%,100%{background-position:250% 0}}
+@keyframes rs-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+/* sidebar and phone header logo: the same slow float and a soft shine every 6s (brightness only, no glow) */
+@keyframes lg-live{0%,100%{translate:0 0;filter:brightness(1)}30%{filter:brightness(1)}38%{filter:brightness(1.28) saturate(1.1)}46%{filter:brightness(1)}50%{translate:0 -3px}}
+html:not([data-slider="off"]) :is(#side .brand .logo,#mlogo) img[data-logo="full"]{animation:lg-live 7s ease-in-out 1.2s infinite}
+/* phone: logo sits beside the text (top right), tabs and arrows go below across the full width */
 @media (max-width:900px){
-  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::before{left:auto;right:-30px;top:auto;bottom:-30px;transform:none;width:230px;height:190px}
-  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{left:auto;right:-12px;top:auto;bottom:-6px;transform:none;width:140px;height:114px;opacity:.15}
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs,
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs.one{grid-template-columns:minmax(0,1fr) clamp(76px,22vw,104px);column-gap:12px;row-gap:12px}
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs>.rs-side{grid-column:1/-1;grid-row:2;border-left:0;padding-left:0}
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs::before,
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs::after{align-self:start;max-height:84px}
 }
-/* the slider panel was an opaque dark box that hid the art: let the hero's own surface show through */
-html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view section.banner :is(.rs,.rs-stage,.rs-s){background:transparent!important;box-shadow:none!important}
-/* shorter owner hero: art sits in the gap between the greeting and the money figure */
-@media (min-width:901px){
-  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) #view section.cc-hero::before{left:57%;top:50%;width:300px;height:210px}
-  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) #view section.cc-hero::after{left:57%;top:50%;width:150px;height:122px}
+@media (prefers-reduced-motion:reduce){
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs::before{animation:none;opacity:1}
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view .rs::after{animation:none;opacity:0}
+  html :is(#side .brand .logo,#mlogo) img[data-logo="full"]{animation:none!important}
 }
+html[data-slider="off"] #view .rs::after{animation:none!important;opacity:0}
+html[data-slider="off"] #view .rs::before{animation:none!important;opacity:1}
+/* the slider's own panel must not hide the page surface behind it */
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #view section.banner :is(.rs,.rs-stage,.rs-s){background:transparent!important;box-shadow:none!important}
 
 </style>
 <script data-ui="portal.js">
