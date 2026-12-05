@@ -78,7 +78,7 @@ const T = (text) => ({ type: 'text', text }); let n = 0; const U = (name, input)
   Q.push(body => [T(/STUDENTS STU-/.test(lastResult(body)) ? 'Ayaan added.' : 'fail ' + lastResult(body).slice(0, 300))]);
   await ask('Ayaan Rahman ke add koro, English, Nusrat er kache'); await p.click('#fa-log .fa-card:last-of-type [data-ok]').catch(() => { }); await idle();
   const st = await E(() => ({ s: STUDENTS.map(s => s.name + '|' + s.phone).join(), e: ENROL.map(e => e.mentor).join(), inv: INVOICES.length }));
-  ok(st.s === 'Ayaan Rahman|01811111111' && st.e === 'MEN-01', 'student saved, linked to the mentor (' + st.s + ' / ' + st.e + ')');
+  ok(st.s === 'Ayaan Rahman|01811-111111' && st.e === 'MEN-01', 'student saved, linked to the mentor (' + st.s + ' / ' + st.e + ')');
   ok(st.inv >= 1, 'billed by the app (' + st.inv + ' invoice)');
   const sid = await E(() => STUDENTS[0].id);
   Q.push([U('fill_form', { summary: 'Ayaan pays 2,500 in cash', form: 'payForm', args: [sid], fields: { 'pf-a': 2500, 'pf-c': 'ACC-CASH' }, button: 'Save & verify' })]);

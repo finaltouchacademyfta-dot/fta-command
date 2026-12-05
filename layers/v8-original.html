@@ -3059,7 +3059,9 @@ S_RAW.forEach((r, i) => {
     ENROL.push(en);
   });
 });
-const stuOf = id => STUDENTS.find(s => s.id === id);
+const stuOf = id => STUDENTS.find(s => s.id === id) || (typeof ST !== 'undefined' && ST.role === 'Mentor' && /^STU-\d+$/.test(id || '') ? FTA_GHOST(id) : undefined);
+/* a teacher's device can hold a class list before the student's own record has arrived: a placeholder keeps every page working, and the device fetches the record again at once */
+const FTA_GHOSTS = {}; const FTA_GHOST = id => { const g = FTA_GHOSTS[id] || (FTA_GHOSTS[id] = { id, name: id + ' (loading…)', cls: '', board: '', phone: '', guardian: '', status: 'Active', beh: 'good', joined: '', notes: [], ghost: true }); try { if (window.FTA && FTA.missing) FTA.missing(id); } catch (e) { } return g; };
 const feeFor = (en, m) => { let f = en.fees[0].fee; en.fees.forEach(x => { if (x.from <= m) f = x.fee; }); return f; };
 const enrActive = (en, m) => {
   if (en.start.slice(0, 7) > m) return false;
@@ -6344,7 +6346,7 @@ SCH.gLabel = g => g.name + ' · ' + SCH.gCls(g).map(c => c.replace('Grade ', 'G'
 SCH.grp = id => SCH.GROUPS.find(g => g.id === id);
 SCH.mName = id => (MENTORS.find(m => m.id === id) || { name: '—' }).name;
 SCH.myGroups = () => SCH.GROUPS.filter(g => g.mentor === SCH.mentor() && g.status === 'Active');
-SCH.myStuIds = () => { const me = SCH.mentor(); return uniq(SCH.myGroups().flatMap(g => g.stu).concat(ENROL.filter(e => e.mentor === me && e.stu && (!e.end || e.end.slice(0, 7) >= CUR)).map(e => e.stu), SCH.PEND.filter(p => p.by === me && p.status === 'Approved' && p.stuId).map(p => p.stuId))); };
+SCH.myStuIds = () => { const me = SCH.mentor(); return uniq(SCH.myGroups().flatMap(g => g.stu).concat(ENROL.filter(e => e.mentor === me && e.stu && (!e.end || e.end.slice(0, 7) >= CUR)).map(e => e.stu), SCH.PEND.filter(p => p.by === me && p.status === 'Approved' && p.stuId).map(p => p.stuId))).filter(id => stuOf(id)); };   /* an id whose record has not reached this device yet is skipped, never allowed to break the page (the device asks again for it) */
 
 /* week and periods */
 SCH.DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
@@ -10086,7 +10088,7 @@ PAGES['ac-cal'] = () => {
 V8.HOW = [['Excellent work', 'Did excellent work today and understood every part of the lesson.'], ['Good progress', 'Made good progress today and followed the lesson well.'], ['Steady', 'Worked steadily; a little more practice will make it secure.'], ['Needs practice', 'Found parts of today’s topic tricky and needs more practice at home.'], ['Found it hard', 'Struggled with today’s topic. We will revisit it next class.'], ['Was absent', 'Was absent today. Please catch up on the topic below before the next class.']];
 V8.WA = { auto: false };
 V8.CN = {};
-V8.myStudents = () => SCH.myStuIds().map(stuOf).sort((a, b) => a.name.localeCompare(b.name));
+V8.myStudents = () => SCH.myStuIds().map(stuOf).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
 SCH._noteFormV8 = SCH.noteForm;
 SCH.noteForm = (id, pre) => {
   const n = id ? SCH.CNOTES.find(x => x.id === id) : null;

@@ -1,0 +1,18 @@
+/* Hero and slider banners: the full FTA logo as lit artwork, so the empty middle of every banner is not blank. Static image, no animation. */
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero){position:relative;overflow:hidden;isolation:isolate}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::before{display:block!important;content:"";position:absolute;z-index:-1;left:46%;top:calc(100% - 120px);right:auto;bottom:auto;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;width:340px;height:230px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(231,199,127,.20),rgba(231,199,127,.07) 55%,transparent 75%);pointer-events:none}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{display:block!important;content:"";position:absolute;z-index:-1;left:46%;top:calc(100% - 120px);right:auto;bottom:auto;border:0!important;border-radius:0!important;box-shadow:none!important;width:190px;height:150px;transform:translate(-50%,-50%);background:url("brand/logo-full.png") center/contain no-repeat;opacity:.28;pointer-events:none}
+html:root:root:root:root[data-theme="light"] body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{opacity:.26}
+/* the owner dashboard hero keeps its own ::before sheen in the premium theme; art sits on ::after only */
+html:root:root:root:root[data-palette="premium"] body:not(#z1):not(#z2):not(#z3):not(#z4) #view .cc-hero::after{z-index:-1}
+@media (max-width:900px){
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::before{left:auto;right:-30px;top:auto;bottom:-30px;transform:none;width:230px;height:190px}
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{left:auto;right:-12px;top:auto;bottom:-6px;transform:none;width:140px;height:114px;opacity:.15}
+}
+/* the slider panel was an opaque dark box that hid the art: let the hero's own surface show through */
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view section.banner :is(.rs,.rs-stage,.rs-s){background:transparent!important;box-shadow:none!important}
+/* shorter owner hero: art sits in the gap between the greeting and the money figure */
+@media (min-width:901px){
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) #view section.cc-hero::before{left:57%;top:50%;width:300px;height:210px}
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) #view section.cc-hero::after{left:57%;top:50%;width:150px;height:122px}
+}

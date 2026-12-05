@@ -3112,7 +3112,9 @@ S_RAW.forEach((r, i) => {
     ENROL.push(en);
   });
 });
-const stuOf = id => STUDENTS.find(s => s.id === id);
+const stuOf = id => STUDENTS.find(s => s.id === id) || (typeof ST !== 'undefined' && ST.role === 'Mentor' && /^STU-\d+$/.test(id || '') ? FTA_GHOST(id) : undefined);
+/* a teacher's device can hold a class list before the student's own record has arrived: a placeholder keeps every page working, and the device fetches the record again at once */
+const FTA_GHOSTS = {}; const FTA_GHOST = id => { const g = FTA_GHOSTS[id] || (FTA_GHOSTS[id] = { id, name: id + ' (loading…)', cls: '', board: '', phone: '', guardian: '', status: 'Active', beh: 'good', joined: '', notes: [], ghost: true }); try { if (window.FTA && FTA.missing) FTA.missing(id); } catch (e) { } return g; };
 const feeFor = (en, m) => { let f = en.fees[0].fee; en.fees.forEach(x => { if (x.from <= m) f = x.fee; }); return f; };
 const enrActive = (en, m) => {
   if (en.start.slice(0, 7) > m) return false;
@@ -6397,7 +6399,7 @@ SCH.gLabel = g => g.name + ' · ' + SCH.gCls(g).map(c => c.replace('Grade ', 'G'
 SCH.grp = id => SCH.GROUPS.find(g => g.id === id);
 SCH.mName = id => (MENTORS.find(m => m.id === id) || { name: '—' }).name;
 SCH.myGroups = () => SCH.GROUPS.filter(g => g.mentor === SCH.mentor() && g.status === 'Active');
-SCH.myStuIds = () => { const me = SCH.mentor(); return uniq(SCH.myGroups().flatMap(g => g.stu).concat(ENROL.filter(e => e.mentor === me && e.stu && (!e.end || e.end.slice(0, 7) >= CUR)).map(e => e.stu), SCH.PEND.filter(p => p.by === me && p.status === 'Approved' && p.stuId).map(p => p.stuId))); };
+SCH.myStuIds = () => { const me = SCH.mentor(); return uniq(SCH.myGroups().flatMap(g => g.stu).concat(ENROL.filter(e => e.mentor === me && e.stu && (!e.end || e.end.slice(0, 7) >= CUR)).map(e => e.stu), SCH.PEND.filter(p => p.by === me && p.status === 'Approved' && p.stuId).map(p => p.stuId))).filter(id => stuOf(id)); };   /* an id whose record has not reached this device yet is skipped, never allowed to break the page (the device asks again for it) */
 
 /* week and periods */
 SCH.DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
@@ -10139,7 +10141,7 @@ PAGES['ac-cal'] = () => {
 V8.HOW = [['Excellent work', 'Did excellent work today and understood every part of the lesson.'], ['Good progress', 'Made good progress today and followed the lesson well.'], ['Steady', 'Worked steadily; a little more practice will make it secure.'], ['Needs practice', 'Found parts of today’s topic tricky and needs more practice at home.'], ['Found it hard', 'Struggled with today’s topic. We will revisit it next class.'], ['Was absent', 'Was absent today. Please catch up on the topic below before the next class.']];
 V8.WA = { auto: false };
 V8.CN = {};
-V8.myStudents = () => SCH.myStuIds().map(stuOf).sort((a, b) => a.name.localeCompare(b.name));
+V8.myStudents = () => SCH.myStuIds().map(stuOf).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
 SCH._noteFormV8 = SCH.noteForm;
 SCH.noteForm = (id, pre) => {
   const n = id ? SCH.CNOTES.find(x => x.id === id) : null;
@@ -16316,6 +16318,9 @@ window.__ftaRun = function (code, v) {
   }
   let MLOADED = Date.now();
   FTA.pull = pullNow;
+  /* a class list can arrive before a student's own record (or the record was never sent to this teacher): ask for a full copy again, at most once a minute, until it is here */
+  let FULL_AT = 0; const MISSING = new Set();
+  FTA.missing = id => { if (id) MISSING.add(id); if (MISSING.size && Date.now() - FULL_AT > 60000 && STARTED) { FULL_AT = Date.now(); setTimeout(() => { CURSOR = ''; pullNow().then(() => { MISSING.forEach(x => { if (G(() => STUDENTS.some(s => s.id === x))) MISSING.delete(x); }); }); }, 400); } };
   FTA.sync = () => new Promise(ok => { schedule(0); const t0 = Date.now(); const done = ok; ok = v => done(v); setTimeout(() => done(STATE), 25000); const w = () => (!INFLIGHT && !collectChanges().length && !HOLD.size && !memberChanges().length) || Date.now() < NEXT_OK ? ok(STATE) : setTimeout(w, 120); setTimeout(w, 60); });
 
   /* ---------- offline: keep unsent changes on this device ---------- */
@@ -21708,6 +21713,85 @@ html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(
 html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(input,select,textarea):focus{border-color:var(--gold)!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.18),0 0 0 3px var(--dp-glow-s),0 0 14px -2px var(--dp-glow)!important}
 @media (prefers-reduced-motion:reduce){html *{transition:none!important}}
 
+/* sidebar menu text: same weight whether active or not (no jump to bold, no soft edges); active is shown by colour, bg and icon ring */
+html:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav .l,
+html:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav.on .l,
+html:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav.on{font-weight:560!important;text-shadow:none!important;-webkit-text-stroke:0!important;transform:none!important;filter:none!important;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+html:root:root:root:root:root:root:root[data-skin="midnight"] body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav.on .l{color:#fff!important}
+html:root:root:root:root:root:root:root[data-skin="midnight"][data-theme="light"] body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav.on .l{color:#F6E7BC!important}
+
+/* sidebar header: the full logo (emblem, FINAL TOUCH, tagline) instead of a tiny cropped tile */
+@media (min-width:761px){
+  html:root:root:root:root:root:root body.side-pin:not(#z1):not(#z2):not(#z3) #side .brand,
+  html:root:root:root:root:root:root body:not(.side-pin):not(#z1):not(#z2):not(#z3) #side:hover .brand{flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:14px 14px 12px!important;min-height:0!important;height:auto!important;flex:none!important;text-align:center}
+  html:root:root:root:root:root:root body.side-pin:not(#z1):not(#z2):not(#z3) #side .brand .logo,
+  html:root:root:root:root:root:root body:not(.side-pin):not(#z1):not(#z2):not(#z3) #side:hover .brand .logo{width:168px!important;height:124px!important;flex:none;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand .logo{display:flex!important;align-items:center;justify-content:center}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand .logo img{width:auto!important;height:100%!important;max-width:100%;min-height:0;object-fit:contain!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand>div:not(.logo){text-align:center;width:100%}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand>div:not(.logo) span{display:none!important}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand>div:not(.logo) b{font-size:12px!important;letter-spacing:.2em!important;text-transform:uppercase}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand .pinb{position:absolute;top:10px;right:10px}
+}
+
+</style>
+<style data-ui="zzI-premium.css">
+/* FTA Premium finish. Scoped to data-palette="premium". Static gradients only (no blur/filter), so scrolling stays smooth. */
+html[data-palette="premium"]{
+  --pm-gold-hi:#F1DDA4;--pm-gold:#D4B36A;--pm-gold-lo:#9C7A34;
+  --pm-sheen:linear-gradient(90deg,transparent,rgba(241,221,164,.55) 22%,rgba(241,221,164,.55) 78%,transparent);
+  --pm-weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 2 42 22 22 42 2 22Z' fill='none' stroke='%23D4B36A' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+}
+/* canvas: warm lamp-light from the top, deep vignette, so surfaces float on something */
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2){
+  background:radial-gradient(900px 460px at 78% -8%,rgba(212,179,106,.17),transparent 70%),radial-gradient(700px 520px at 0% 100%,rgba(212,179,106,.045),transparent 70%),#0A0B0D!important}
+/* sidebar: lit from the top, gold hairline edge, faint weave */
+html[data-palette="premium"]:root:root:root:root:root:root:root #side{background:var(--pm-weave),linear-gradient(180deg,#14161B 0%,#0E1014 38%,#0B0C0F 100%)!important;box-shadow:inset -1px 0 0 rgba(212,179,106,.16),14px 0 30px -20px rgba(0,0,0,.8)!important}
+html[data-palette="premium"]:root:root:root:root:root:root:root #side .nav.on{background:linear-gradient(90deg,rgba(212,179,106,.16),rgba(212,179,106,.03) 70%,transparent)!important;box-shadow:inset 0 0 0 1px rgba(212,179,106,.32),0 6px 16px -8px rgba(212,179,106,.35)!important}
+/* hero: gold sheen line on top, warm glow behind the figure, faint weave */
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .cc-hero{background:radial-gradient(520px 260px at 88% 0%,rgba(212,179,106,.16),transparent 70%),var(--pm-weave),linear-gradient(160deg,#1A1C21,#111317 60%,#0E1014)!important;position:relative;overflow:hidden}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .cc-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--pm-sheen);pointer-events:none}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .cc-hero .num,html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .cc-hero [class*="big"]{background:linear-gradient(180deg,var(--pm-gold-hi),var(--pm-gold) 55%,var(--pm-gold-lo));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* cards and KPI tiles: lit from above, hairline sheen on the top edge */
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(.card,.kpi){background-image:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 38%),linear-gradient(180deg,#191B20,#121418)!important;position:relative}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(.card,.kpi)::after{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:var(--pm-sheen);opacity:.55;pointer-events:none;border-radius:1px}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .kv{font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em;text-wrap:balance}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .kh{letter-spacing:.01em}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .kf{align-items:flex-end;gap:10px}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .kx{min-width:0;flex:1 1 0;font-size:13px;text-wrap:pretty;line-height:1.45}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .spark{flex:none;width:70px;height:26px;overflow:visible;opacity:.95}
+/* type: balanced headings, steadier numbers */
+html[data-palette="premium"]:root:root:root:root:root:root:root :is(h1,h2,h3,.ct,.card h3){text-wrap:balance}
+html[data-palette="premium"]:root:root:root:root:root:root:root :is(.num,td,.amt){font-variant-numeric:tabular-nums}
+html[data-palette="premium"]:root:root:root:root:root:root:root body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* chrome: selection, scrollbar, focus in gold */
+html[data-palette="premium"]:root:root:root:root:root:root:root ::selection{background:rgba(212,179,106,.35);color:#fff}
+html[data-palette="premium"]:root:root:root:root:root:root:root *{scrollbar-color:rgba(212,179,106,.38) transparent}
+html[data-palette="premium"]:root:root:root:root:root:root:root :focus-visible{outline:2px solid rgba(241,221,164,.75)!important;outline-offset:2px}
+/* topbar: a gold hairline under it */
+html[data-palette="premium"]:root:root:root:root:root:root:root #top,html[data-palette="premium"]:root:root:root:root:root:root:root header.top{box-shadow:0 1px 0 rgba(212,179,106,.14),0 10px 24px -18px #000!important}
+
+</style>
+<style data-ui="zzJ-hero-art.css">
+/* Hero and slider banners: the full FTA logo as lit artwork, so the empty middle of every banner is not blank. Static image, no animation. */
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero){position:relative;overflow:hidden;isolation:isolate}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::before{display:block!important;content:"";position:absolute;z-index:-1;left:46%;top:calc(100% - 120px);right:auto;bottom:auto;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;width:340px;height:230px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(231,199,127,.20),rgba(231,199,127,.07) 55%,transparent 75%);pointer-events:none}
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{display:block!important;content:"";position:absolute;z-index:-1;left:46%;top:calc(100% - 120px);right:auto;bottom:auto;border:0!important;border-radius:0!important;box-shadow:none!important;width:190px;height:150px;transform:translate(-50%,-50%);background:url("brand/logo-full.png") center/contain no-repeat;opacity:.28;pointer-events:none}
+html:root:root:root:root[data-theme="light"] body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{opacity:.26}
+/* the owner dashboard hero keeps its own ::before sheen in the premium theme; art sits on ::after only */
+html:root:root:root:root[data-palette="premium"] body:not(#z1):not(#z2):not(#z3):not(#z4) #view .cc-hero::after{z-index:-1}
+@media (max-width:900px){
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::before{left:auto;right:-30px;top:auto;bottom:-30px;transform:none;width:230px;height:190px}
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view :is(section.banner,.cc-hero)::after{left:auto;right:-12px;top:auto;bottom:-6px;transform:none;width:140px;height:114px;opacity:.15}
+}
+/* the slider panel was an opaque dark box that hid the art: let the hero's own surface show through */
+html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) #view section.banner :is(.rs,.rs-stage,.rs-s){background:transparent!important;box-shadow:none!important}
+/* shorter owner hero: art sits in the gap between the greeting and the money figure */
+@media (min-width:901px){
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) #view section.cc-hero::before{left:57%;top:50%;width:300px;height:210px}
+  html:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) #view section.cc-hero::after{left:57%;top:50%;width:150px;height:122px}
+}
+
 </style>
 <script data-ui="portal.js">
 /* =====================================================================
@@ -25084,6 +25168,19 @@ td.qty{width:80px}td.rate{width:120px}
   'use strict';
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
   /* no touchmove listener: a non-passive one makes every scroll wait for the main thread. Pinch-zoom is blocked with CSS touch-action instead. */
+})();
+
+/* sidebar header shows the real full logo (emblem + FINAL TOUCH + tagline); the built-in one is only the 256px emblem. Re-applied whenever the app resets the image. */
+(function () {
+  'use strict';
+  const FULL = 'brand/logo-full.png';
+  const fix = i => { if (!i.src.endsWith(FULL)) i.src = FULL; };
+  let n = 0;
+  const t = setInterval(() => {
+    const i = document.querySelector('#side .brand .logo img');
+    if (i) { clearInterval(t); fix(i); new MutationObserver(() => fix(i)).observe(i, { attributes: true, attributeFilter: ['src'] }); }
+    else if (++n > 240) clearInterval(t);
+  }, 250);
 })();
 
 </script>
