@@ -1,0 +1,34 @@
+/* FTA Premium finish. Scoped to data-palette="premium". Static gradients only (no blur/filter), so scrolling stays smooth. */
+html[data-palette="premium"]{
+  --pm-gold-hi:#F1DDA4;--pm-gold:#D4B36A;--pm-gold-lo:#9C7A34;
+  --pm-sheen:linear-gradient(90deg,transparent,rgba(241,221,164,.55) 22%,rgba(241,221,164,.55) 78%,transparent);
+  --pm-weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 2 42 22 22 42 2 22Z' fill='none' stroke='%23D4B36A' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+}
+/* canvas: warm lamp-light from the top, deep vignette, so surfaces float on something */
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2){
+  background:radial-gradient(900px 460px at 78% -8%,rgba(212,179,106,.17),transparent 70%),radial-gradient(700px 520px at 0% 100%,rgba(212,179,106,.045),transparent 70%),#0A0B0D!important}
+/* sidebar: lit from the top, gold hairline edge, faint weave */
+html[data-palette="premium"]:root:root:root:root:root:root:root #side{background:var(--pm-weave),linear-gradient(180deg,#14161B 0%,#0E1014 38%,#0B0C0F 100%)!important;box-shadow:inset -1px 0 0 rgba(212,179,106,.16),14px 0 30px -20px rgba(0,0,0,.8)!important}
+html[data-palette="premium"]:root:root:root:root:root:root:root #side .nav.on{background:linear-gradient(90deg,rgba(212,179,106,.16),rgba(212,179,106,.03) 70%,transparent)!important;box-shadow:inset 0 0 0 1px rgba(212,179,106,.32),0 6px 16px -8px rgba(212,179,106,.35)!important}
+/* hero: gold sheen line on top, warm glow behind the figure, faint weave */
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .cc-hero{background:radial-gradient(520px 260px at 88% 0%,rgba(212,179,106,.16),transparent 70%),var(--pm-weave),linear-gradient(160deg,#1A1C21,#111317 60%,#0E1014)!important;position:relative;overflow:hidden}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .cc-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--pm-sheen);pointer-events:none}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .cc-hero .num,html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .cc-hero [class*="big"]{background:linear-gradient(180deg,var(--pm-gold-hi),var(--pm-gold) 55%,var(--pm-gold-lo));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* cards and KPI tiles: lit from above, hairline sheen on the top edge */
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(.card,.kpi){background-image:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 38%),linear-gradient(180deg,#191B20,#121418)!important;position:relative}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(.card,.kpi)::after{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:var(--pm-sheen);opacity:.55;pointer-events:none;border-radius:1px}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .kv{font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em;text-wrap:balance}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .kh{letter-spacing:.01em}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .kf{align-items:flex-end;gap:10px}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .kx{min-width:0;flex:1 1 0;font-size:13px;text-wrap:pretty;line-height:1.45}
+html[data-palette="premium"]:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) .kpi .spark{flex:none;width:70px;height:26px;overflow:visible;opacity:.95}
+/* type: balanced headings, steadier numbers */
+html[data-palette="premium"]:root:root:root:root:root:root:root :is(h1,h2,h3,.ct,.card h3){text-wrap:balance}
+html[data-palette="premium"]:root:root:root:root:root:root:root :is(.num,td,.amt){font-variant-numeric:tabular-nums}
+html[data-palette="premium"]:root:root:root:root:root:root:root body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* chrome: selection, scrollbar, focus in gold */
+html[data-palette="premium"]:root:root:root:root:root:root:root ::selection{background:rgba(212,179,106,.35);color:#fff}
+html[data-palette="premium"]:root:root:root:root:root:root:root *{scrollbar-color:rgba(212,179,106,.38) transparent}
+html[data-palette="premium"]:root:root:root:root:root:root:root :focus-visible{outline:2px solid rgba(241,221,164,.75)!important;outline-offset:2px}
+/* topbar: a gold hairline under it */
+html[data-palette="premium"]:root:root:root:root:root:root:root #top,html[data-palette="premium"]:root:root:root:root:root:root:root header.top{box-shadow:0 1px 0 rgba(212,179,106,.14),0 10px 24px -18px #000!important}

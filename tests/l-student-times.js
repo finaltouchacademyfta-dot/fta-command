@@ -99,7 +99,7 @@ const rec = (p, c, id) => p.evaluate(([c, id]) => { const r = FTA.mock.db().reco
   await as(OWNER);
   await p.evaluate(() => { go('students'); studentForm(); }); await p.waitForTimeout(500);
   await p.fill('#nf-n', 'Nabila Karim'); await p.fill('#nf-c', 'Grade 8');
-  await p.click('#v9h-sb'); await p.waitForTimeout(300); await p.locator('#v9h-sbl label:has-text("IGCSE English")').click(); await p.click('#v9h-pop button:has-text("Done")'); await p.waitForTimeout(300);
+  await p.click('#v9h-sb'); await p.waitForTimeout(300); await p.evaluate(() => { [...document.querySelectorAll('#v9h-sbl label')].find(l => /IGCSE English/.test(l.innerText)).querySelector('input').click(); V9H.sbApply(); }); await p.waitForTimeout(300); await p.selectOption('#v9h-sl select', { index: 1 }); await p.waitForTimeout(150);
   await p.evaluate(() => saveStudent()); await p.waitForTimeout(1200);
   ok(await p.evaluate(() => /STUDENT ROUTINE/.test((document.getElementById('sheet') || {}).innerText || '') && /Nabila Karim/.test(document.getElementById('sheet').innerText)), 'after Save the office lands on Nabila\'s class times');
   await p.evaluate(() => { try { closeSheet(); } catch (e) { } SCH.RS.by = 'men'; SCH.RS.men = 'MEN-01'; go('ac-routine'); }); await p.waitForTimeout(600);

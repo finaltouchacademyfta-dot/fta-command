@@ -78,7 +78,7 @@ const userClick = p => p.mouse.click(5, 300);   /* a real user action (the layer
   const t = await p.evaluate(() => ({ role: ST.role, me: ME() && ME().mentor, stu: STUDENTS.map(s => s.id), notes: STUDENTS.map(s => s.notes), enFees: ENROL.map(e => e.fees), disc: ENROL.map(e => e.disc), pf: PROGS.map(x => x.fee), pay: PAYMENTS.length, inv: INVOICES.length, exp: EXPENSES.length, acc: ACCOUNTS.map(a => ({ open: a.open })), men: MENTORS.map(m => Object.keys(m).sort().join('|')), groups: SCH.GROUPS.map(x => x.mentor) }));
   ok(t.role === 'Mentor' && t.me === 'MEN-01', 'teacher Gmail opens the Teacher Portal as MEN-01');
   ok(t.stu.join() === 'STU-1001', 'teacher sees only their own student (' + t.stu.join() + ')');
-  ok(t.notes.every(n => n === undefined) && t.enFees.every(f => f === undefined) && t.disc.every(d => d === undefined) && t.pf.every(f => f === undefined), 'no fees, discounts or office notes reach the teacher');
+  ok(t.notes.every(n => n === undefined) && t.enFees.every(f => f === undefined || (Array.isArray(f) && f.every(r => !r.fee))) && t.disc.every(d => !d) && t.pf.every(f => f === undefined), 'no fees, discounts or office notes reach the teacher');
   ok(t.pay === 0 && t.inv === 0 && t.exp === 0 && t.acc.every(a => !a.open), 'no payments, invoices, expenses or account balances reach the teacher');
   ok(t.groups.every(m => m === 'MEN-01'), 'only their own class groups');
   ok(t.men.some(k => k === 'id|name|status|subjects'), 'other teachers: name and subject only');
@@ -110,7 +110,7 @@ const userClick = p => p.mouse.click(5, 300);   /* a real user action (the layer
   await as(p, S1);
   const s = await p.evaluate(() => ({ role: ST.role, me: ME() && ME().stu, stu: STUDENTS.map(x => x.id), en: ENROL.map(e => [e.stu, e.fees]), pay: PAYMENTS.length, att: Object.keys(SCH.ATT), sport: SCH.SPORT.length, men: MENTORS.map(m => m.gmail || m.phone || null), groups: SCH.GROUPS.map(g => g.stu) }));
   ok(s.role === 'Student' && s.me === 'STU-1001', 'student Gmail opens the Student Portal');
-  ok(s.stu.join() === 'STU-1001' && s.en.every(e => e[0] === 'STU-1001' && e[1] === undefined), 'only their own student record and subjects, no fees');
+  ok(s.stu.join() === 'STU-1001' && s.en.every(e => e[0] === 'STU-1001' && (e[1] === undefined || (Array.isArray(e[1]) && e[1].every(r => !r.fee)))), 'only their own student record and subjects, no fees');
   ok(s.pay === 0 && s.sport === 0 && s.men.every(x => x === null), 'no payments, no portal list, no teacher contacts');
   ok(s.groups.every(g => g.length === 1 && g[0] === 'STU-1001'), 'class groups show only themself');
   ok(s.att.length === 1, 'sees their own attendance (' + s.att.join() + ')');

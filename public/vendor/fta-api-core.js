@@ -36,7 +36,7 @@
     if (!m) return { status: 403, body: { error: 'This Gmail is not on the academy list. Ask the Owner to add it.' } };
     if (a === 'pull') {
       if (!body.since) { /* a full load (sign-in / reload) also repairs class lists that fell out of line with the enrolments */
-        try { const cache = {}, ctx = ctxFor(store, cache); await ctx.pre(); const moved = { stu: new Set(), gid: new Set() }; if (await healGroups(store, ctx, m, moved)) await retag(store, ctx, moved); } catch (e) { /* never block a sign-in */ }
+        try { const cache = {}, ctx = ctxFor(store, cache); await ctx.pre(); const moved = { stu: new Set(), gid: new Set() }; if (await healGroups(store, ctx, m, moved)) await retag(store, ctx, moved); await retagPeople(store, ctx); } catch (e) { /* never block a sign-in */ }
       }
       const rows = body.since ? await store.recordsSince(body.since) : await store.allRecords();
       const D = await loadDyn(store);
@@ -149,6 +149,18 @@
       }
     } catch (e) { /* the lists are corrected again on the next change */ }
     return n;
+  }
+  /* every full load: a student's record, portal and report are visible to the teachers who teach him today. Records written before his class existed (or before a class changed) can carry old tags; this puts them right once, so the teacher's "My students" can never miss a student the class list already holds */
+  async function retagPeople(store, ctx) {
+    const same = (a, b) => JSON.stringify((a || []).slice().sort()) === JSON.stringify((b || []).slice().sort());
+    for (const c of ['students', 'sport', 'prr']) {
+      for (const r of await store.allRecords(c)) {
+        if (r.deleted || !r.data) continue;
+        const tg = P.tags(c, r.id, r.data, ctx);
+        if (same(tg.mentor_ids, r.mentor_ids) && same(tg.student_ids, r.student_ids)) continue;
+        await store.putRecord({ collection: c, id: r.id, data: r.data, deleted: false, mentor_ids: tg.mentor_ids, student_ids: tg.student_ids, updated_by: r.updated_by });
+      }
+    }
   }
   async function retag(store, ctx, moved) {
     const same = (a, b) => JSON.stringify((a || []).slice().sort()) === JSON.stringify((b || []).slice().sort());

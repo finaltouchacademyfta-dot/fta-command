@@ -722,6 +722,9 @@
   }
   let MLOADED = Date.now();
   FTA.pull = pullNow;
+  /* a class list can arrive before a student's own record (or the record was never sent to this teacher): ask for a full copy again, at most once a minute, until it is here */
+  let FULL_AT = 0; const MISSING = new Set();
+  FTA.missing = id => { if (id) MISSING.add(id); if (MISSING.size && Date.now() - FULL_AT > 60000 && STARTED) { FULL_AT = Date.now(); setTimeout(() => { CURSOR = ''; pullNow().then(() => { MISSING.forEach(x => { if (G(() => STUDENTS.some(s => s.id === x))) MISSING.delete(x); }); }); }, 400); } };
   FTA.sync = () => new Promise(ok => { schedule(0); const t0 = Date.now(); const done = ok; ok = v => done(v); setTimeout(() => done(STATE), 25000); const w = () => (!INFLIGHT && !collectChanges().length && !HOLD.size && !memberChanges().length) || Date.now() < NEXT_OK ? ok(STATE) : setTimeout(w, 120); setTimeout(w, 60); });
 
   /* ---------- offline: keep unsent changes on this device ---------- */

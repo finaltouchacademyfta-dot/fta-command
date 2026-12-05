@@ -39,3 +39,24 @@ html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(
 /* focus */
 html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(input,select,textarea):focus{border-color:var(--gold)!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.18),0 0 0 3px var(--dp-glow-s),0 0 14px -2px var(--dp-glow)!important}
 @media (prefers-reduced-motion:reduce){html *{transition:none!important}}
+
+/* sidebar menu text: same weight whether active or not (no jump to bold, no soft edges); active is shown by colour, bg and icon ring */
+html:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav .l,
+html:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav.on .l,
+html:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav.on{font-weight:560!important;text-shadow:none!important;-webkit-text-stroke:0!important;transform:none!important;filter:none!important;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+html:root:root:root:root:root:root:root[data-skin="midnight"] body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav.on .l{color:#fff!important}
+html:root:root:root:root:root:root:root[data-skin="midnight"][data-theme="light"] body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) #side button.nav.on .l{color:#F6E7BC!important}
+
+/* sidebar header: the full logo (emblem, FINAL TOUCH, tagline) instead of a tiny cropped tile */
+@media (min-width:761px){
+  html:root:root:root:root:root:root body.side-pin:not(#z1):not(#z2):not(#z3) #side .brand,
+  html:root:root:root:root:root:root body:not(.side-pin):not(#z1):not(#z2):not(#z3) #side:hover .brand{flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:14px 14px 12px!important;min-height:0!important;height:auto!important;flex:none!important;text-align:center}
+  html:root:root:root:root:root:root body.side-pin:not(#z1):not(#z2):not(#z3) #side .brand .logo,
+  html:root:root:root:root:root:root body:not(.side-pin):not(#z1):not(#z2):not(#z3) #side:hover .brand .logo{width:168px!important;height:124px!important;flex:none;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand .logo{display:flex!important;align-items:center;justify-content:center}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand .logo img{width:auto!important;height:100%!important;max-width:100%;min-height:0;object-fit:contain!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand>div:not(.logo){text-align:center;width:100%}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand>div:not(.logo) span{display:none!important}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand>div:not(.logo) b{font-size:12px!important;letter-spacing:.2em!important;text-transform:uppercase}
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3) #side .brand .pinb{position:absolute;top:10px;right:10px}
+}

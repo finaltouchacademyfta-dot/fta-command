@@ -41,6 +41,7 @@ const gateWatch = () => {   /* records every time the full-screen loading / sign
   console.log('2. First visit: sign in, add data, the device copy is written');
   await p.goto(URL0); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem('fta-snap-on', '1'); }); await p.goto(URL0);
   await p.waitForSelector('#fg-email', { timeout: 30000 });
+  await p.waitForTimeout(1000);   /* splash fades out over ~650ms */
   ok(await p.evaluate(() => !document.getElementById('fta-boot')), 'splash is gone once the sign-in screen is up');
   await p.fill('#fg-email', OWNER); await p.click('#fg-go'); await ready(p);
   ok(await p.evaluate(() => FTA.member.role === 'Owner' && !FTA.openedFromCache), 'owner signed in (normal first open, not from the device copy)');
@@ -121,10 +122,11 @@ const gateWatch = () => {   /* records every time the full-screen loading / sign
 
   console.log('9. "New version ready" banner');
   await p.goto(URL0); await p.waitForSelector('#fg-email', { timeout: 30000 }); await p.fill('#fg-email', OWNER); await p.click('#fg-go'); await ready(p);
+  await p.waitForTimeout(1500);   /* the page registers its listener once the service worker is registered */
   await p.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: { type: 'fta-updated', v: 'x' } })));
   await p.waitForTimeout(200);
   const ban = await p.evaluate(() => { const b = document.getElementById('fta-upd'); return b ? b.innerText : ''; });
-  ok(/new version/i.test(ban) && /Reload/.test(ban), 'banner shows with a Reload button');
+  ok(/update available/i.test(ban) && /Update/.test(ban), 'banner shows with an Update button');
   await p.click('#fta-upd button[aria-label="Later"]');
   ok(await p.evaluate(() => !document.getElementById('fta-upd')), '"×" closes it without reloading');
 

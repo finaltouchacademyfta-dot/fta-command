@@ -27,7 +27,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log(
   ok(await E(() => !!document.getElementById('fx-newmen')), 'Mentors page has "New mentor"');
   await p.click('#fx-newmen'); await p.waitForTimeout(400);
   ok(/Google/.test(await E(() => document.getElementById('sheet').innerText)), 'mentor form says teachers sign in with Google');
-  await p.fill('#mf-n', 'Nusrat Jahan'); await p.fill('#mf-e', 'nusrat.teacher@gmail.com'); await p.fill('#mf-p', '01711111111'); await p.click('#sheet button:has-text("Add")'); await p.waitForTimeout(700);
+  await p.fill('#mf-n', 'Nusrat Jahan'); await p.fill('#mf-e', 'nusrat.teacher@gmail.com'); await p.fill('#mf-p', '01711111111'); await p.click('#sheet button:text-is("Add")'); await p.waitForTimeout(700);
   ok((await E(() => MENTORS.map(m => m.name).join())) === 'Nusrat Jahan', 'mentor added ' + await toast() + ' ' + await E(() => [...document.querySelectorAll('#sheet button')].map(b => b.innerText.trim()).join('/')));
   await E(() => V8.progForm()); await p.waitForTimeout(300); await p.fill('#pf-n', 'IGCSE English'); await p.fill('#pf-sub', 'English'); await p.fill('#pf-f', '5000'); await p.click('#sheet button:has-text("Add programme")'); await p.waitForTimeout(500);
 
@@ -35,8 +35,10 @@ let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log(
   await E(() => { go('students'); studentForm(); }); await p.waitForTimeout(400);
   ok(await E(() => !document.getElementById('fx-noprog')), 'no "No subjects" note once a subject exists');
   await p.fill('#nf-n', 'jubayer hossain'); await p.fill('#nf-p', '01851987261');
-  await p.click('#v9h-sb'); await p.waitForTimeout(250); await E(() => { document.querySelector('#v9h-sbl input[type=checkbox]').click(); V9H.sbApply(); }); await p.waitForTimeout(300);
-  ok(/MENTOR/i.test(await E(() => document.querySelector('#v9h-sl .v9h-sr').innerText)) && (await E(() => { const s = document.querySelector('#v9h-sl select'); return s.options[s.selectedIndex].text; })) === 'Nusrat Jahan', 'subject row shows "Mentor ▾ Nusrat Jahan"');
+  await p.click('#v9h-sb'); await p.waitForTimeout(250); await E(() => { [...document.querySelectorAll('#v9h-sbl label')].find(l => /IGCSE English/.test(l.innerText)).querySelector('input').click(); V9H.sbApply(); }); await p.waitForTimeout(300);
+  ok(/MENTOR/i.test(await E(() => document.querySelector('#v9h-sl .v9h-sr').innerText)) && (await E(() => { const s = document.querySelector('#v9h-sl select'); return s.options[s.selectedIndex].text; })) === 'Choose mentor', 'subject row asks "Mentor" and starts on Choose mentor (no silent pick)');
+  await p.selectOption('#v9h-sl select', 'MEN-01'); await p.waitForTimeout(150);
+  ok((await E(() => { const s = document.querySelector('#v9h-sl select'); return s.options[s.selectedIndex].text; })) === 'Nusrat Jahan', 'subject row shows "Mentor ▾ Nusrat Jahan" after choosing');
   await p.click('#sheet button:has-text("Save")'); await p.click('#sheet button:has-text("Save")', { timeout: 800 }).catch(() => { }); await p.waitForTimeout(1500);
   ok((await E(() => STUDENTS.filter(s => /jubayer/i.test(s.name)).length)) === 1, 'double click on Save → one student');
   ok((await E(() => ENROL.map(e => e.mentor).join())) === 'MEN-01' && (await E(() => INVOICES.filter(i => i.month === TODAY.slice(0, 7)).map(i => invNet(i)).join())) === '5000', 'enrolment with the mentor; this month billed 5,000');
