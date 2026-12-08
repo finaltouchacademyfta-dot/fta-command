@@ -392,15 +392,16 @@
   /* ---------- class lists follow enrolments ----------
      A student belongs to a mentor's class only while an enrolment that is not Completed names that mentor.
      Returns the classes whose student list must change: students with an enrolment for the subject but none with this class's mentor leave,
-     and students with an active enrolment join the open class of that subject and mentor. Manual class assignments (no enrolment) are never touched. */
-  function fixGroups(groups, enrol, names) {
+     and students with an active enrolment join the open class of that subject and mentor. Manual class assignments (no enrolment) are never touched,
+     except a student whose enrolment for this subject and mentor was deleted (`gone`: 'student|subject|mentor' keys): he leaves that class too. */
+  function fixGroups(groups, enrol, names, gone) {
     const live = new Set(), any = new Map();
     (enrol || []).forEach(e => { if (!e || !e.stu) return; const k = e.stu + '|' + e.prog; any.set(k, true); if (e.status !== 'Completed' && e.mentor) live.add(k + '|' + e.mentor); });
     const out = [], by = new Map();
     (groups || []).forEach(g => { if (g && g.prog && g.status !== 'Closed') { const k = g.prog + '|' + g.mentor; (by.get(k) || by.set(k, []).get(k)).push(g); } });
     (groups || []).forEach(g => {
       if (!g || !g.prog || !Array.isArray(g.stu)) return;
-      const keep = g.stu.filter(sid => !any.has(sid + '|' + g.prog) || live.has(sid + '|' + g.prog + '|' + g.mentor));
+      const keep = g.stu.filter(sid => live.has(sid + '|' + g.prog + '|' + g.mentor) || (!any.has(sid + '|' + g.prog) && !(gone && gone.has(sid + '|' + g.prog + '|' + g.mentor))));
       if (keep.length !== g.stu.length) out.push({ id: g.id, data: Object.assign({}, g, { stu: keep }) });
     });
     const patched = new Map(out.map(o => [o.id, o]));

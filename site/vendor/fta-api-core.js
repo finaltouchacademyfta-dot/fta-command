@@ -36,7 +36,7 @@
     if (!m) return { status: 403, body: { error: 'This Gmail is not on the academy list. Ask the Owner to add it.' } };
     if (a === 'pull') {
       if (!body.since) { /* a full load (sign-in / reload) also repairs class lists that fell out of line with the enrolments */
-        try { const cache = {}, ctx = ctxFor(store, cache); await ctx.pre(); const moved = { stu: new Set(), gid: new Set() }; if (await healGroups(store, ctx, m, moved)) await retag(store, ctx, moved); await retagPeople(store, ctx); } catch (e) { /* never block a sign-in */ }
+        try { const cache = {}, ctx = ctxFor(store, cache); await ctx.pre(); const moved = { stu: new Set(), gid: new Set(), del: false }; if (await healGroups(store, ctx, m, moved, true)) await retag(store, ctx, moved); await retagPeople(store, ctx); } catch (e) { /* never block a sign-in */ }
       }
       const rows = body.since ? await store.recordsSince(body.since) : await store.allRecords();
       const D = await loadDyn(store);
@@ -49,7 +49,7 @@
       const FIRST = { groups: 0, enrol: 1, ox: 2 }, rank = c => FIRST[c] !== undefined ? FIRST[c] : 9;
       const list = (body.changes || []).slice(0, MAX_BATCH).map((x, i) => [x, i]).sort((a, b) => rank(a[0].c) - rank(b[0].c) || a[1] - b[1]).map(x => x[0]);
       const cache = {}, ctx = ctxFor(store, cache); await ctx.pre();
-      const res = [], moved = { stu: new Set(), gid: new Set() }, done = [];
+      const res = [], moved = { stu: new Set(), gid: new Set(), del: false }, done = [];
       for (const ch of list) {
         const c = String(ch.c || ''), id = String(ch.id || ''), data = ch.data === undefined ? null : ch.data;
         try {
@@ -65,6 +65,7 @@
           const del = w.data == null, tg = del ? { mentor_ids: (old && old.mentor_ids) || [], student_ids: (old && old.student_ids) || [] } : P.tags(c, id, w.data, ctx);
           const row = await store.putRecord({ collection: c, id, data: del ? (old ? old.data : {}) : w.data, deleted: del, mentor_ids: tg.mentor_ids, student_ids: tg.student_ids, updated_by: m.email });
           if (cache[c]) { const i = cache[c].findIndex(x => x && x.id === id); if (del) { if (i > -1) cache[c].splice(i, 1); } else if (i > -1) cache[c][i] = w.data; else cache[c].push(w.data); }
+          if (c === 'enrol' && del) moved.del = true;
           if (c === 'groups' || c === 'enrol') { [old && old.data, w.data].forEach(d => { if (!d) return; (d.stu ? [].concat(d.stu) : []).forEach(x => moved.stu.add(x)); }); if (c === 'groups') moved.gid.add(id); }
           await store.audit({ email: m.email, role: m.role, action: del ? 'delete' : old && !old.deleted ? 'update' : 'create', collection: c, record_id: id });
           res.push({ c, id, status: 'ok', at: row.updated_at, data: w.merged ? P.read(m, row, ctx.dyn) : undefined });
@@ -72,7 +73,7 @@
         } catch (e) { res.push({ c, id, status: 'error', reason: String(e && e.message || e).slice(0, 200) }); }
       }
       /* class lists follow enrolments (the server corrects them, so every device agrees) */
-      await healGroups(store, ctx, m, moved);
+      await healGroups(store, ctx, m, moved, moved.del);
       if (moved.stu.size || moved.gid.size) { try { await retag(store, ctx, moved); } catch (e) { /* tags are refreshed again on the next change */ } }
       /* notifications: queued for every person concerned, then sent at once (leftovers go out on the next scheduled run) */
       if (N && done.length && store.enqueue) { try { const q = await N.plan(store, m, done, cache); if (q.length) await N.drain(store, 3500); } catch (e) { /* a notification problem must never block a save */ } }
@@ -134,11 +135,13 @@
   }
   /* a class group or enrolment changed: refresh who may see the records that depend on it */
   /* class lists follow enrolments: fix what is out of line (also creates a missing class), return how many were changed */
-  async function healGroups(store, ctx, m, moved) {
+  async function healGroups(store, ctx, m, moved, withGone) {
     let n = 0;
     try {
+      const gone = new Set();
+      if (withGone) { const since = Date.now() - 60 * 864e5; (await store.allRecords('enrol')).forEach(r => { const d = r.data; if (r.deleted && d && d.stu && d.prog && d.mentor && Date.parse(r.updated_at) > since) gone.add(d.stu + '|' + d.prog + '|' + d.mentor); }); }
       const names = {}; (await store.allRecords('progs')).forEach(r => { if (!r.deleted && r.data) names[r.id] = r.data.name; });
-      for (const fx of P.fixGroups(ctx.all('groups'), ctx.all('enrol'), names)) {
+      for (const fx of P.fixGroups(ctx.all('groups'), ctx.all('enrol'), names, gone)) {
         const g0 = await store.getRecord('groups', fx.id); if (g0 && g0.deleted) continue; if (!g0 && !fx.create) continue;
         const tg = P.tags('groups', fx.id, fx.data, ctx);
         await store.putRecord({ collection: 'groups', id: fx.id, data: fx.data, deleted: false, mentor_ids: tg.mentor_ids, student_ids: tg.student_ids, updated_by: m.email });
@@ -164,7 +167,7 @@
   }
   async function retag(store, ctx, moved) {
     const same = (a, b) => JSON.stringify((a || []).slice().sort()) === JSON.stringify((b || []).slice().sort());
-    const jobs = [['students', r => moved.stu.has(r.id)], ['sport', r => moved.stu.has(r.data && r.data.stu)], ['prr', r => moved.stu.has(String(r.id).split('|')[0])]];
+    const jobs = [['groups', r => moved.gid.has(r.id)], ['students', r => moved.stu.has(r.id)], ['sport', r => moved.stu.has(r.data && r.data.stu)], ['prr', r => moved.stu.has(String(r.id).split('|')[0])]];
     if (moved.gid.size) ['att', 'attx', 'marks', 'hw', 'cnotes', 'rt', 'pend', 'ox', 'oxatt'].forEach(c => jobs.push([c, r => { const d = r.data || {}, ids = [].concat(d.gid || [], d.gids || [], String(r.id).split('|')); return ids.some(g => moved.gid.has(g)); }]));
     for (const [c, hit] of jobs) {
       for (const r of await store.allRecords(c)) {
