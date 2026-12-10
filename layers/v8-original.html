@@ -3066,7 +3066,8 @@ const feeFor = (en, m) => { let f = en.fees[0].fee; en.fees.forEach(x => { if (x
 const enrActive = (en, m) => {
   if (en.start.slice(0, 7) > m) return false;
   if (en.end && en.end.slice(0, 7) < m) return false;
-  const st = stuOf(en.stu); if (st.pausedFrom && st.pausedFrom.slice(0, 7) <= m) return false;
+  /* an enrolment whose student was deleted (e.g. the office deleted the student while a teacher's device still sent an enrolment) counts for nobody — it must never blank the Dashboard */
+  const st = stuOf(en.stu); if (!st) return false; if (st.pausedFrom && st.pausedFrom.slice(0, 7) <= m) return false;
   return true;
 };
 
