@@ -1,0 +1,13 @@
+/* FTA · zzM — table headers stay with their table.
+   A sticky header repaints a beat late while the page scrolls (tablets, some laptops): the first row slid
+   under it and the header text sat below its own band (Invoices & Dues, Salary List). Headers now scroll
+   with the table, so there is nothing to lag. */
+html:root:is([data-skin="midnight"],[data-skin="emerald"]) #view .tw table thead th{position:static!important;top:auto!important}
+
+/* The AI assistant opens beside the page and takes ~440px. The summary boxes kept four fixed columns, so each got ~130px
+   and their text broke letter by letter. While the panel is open they now fit as many columns as really have room. */
+html:root body.fa-open #view .kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr))!important}
+body.fa-open #view .kpi{min-width:0}
+body.fa-open #view .kpi *{overflow-wrap:break-word;word-break:normal}
+html:root body.fa-open #view .cc-k{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))!important}
+@media (max-width:1799px){html:root body.fa-open #view :is(.cc-mid,.cc-ch){grid-template-columns:minmax(0,1fr)!important}}

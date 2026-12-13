@@ -5163,7 +5163,7 @@ const DOC_L = {
 
 /* ---------- document settings (Settings → Documents) ---------- */
 const DOC_DEFAULT = {
-  style: { accent: 'gold', head: 'dark', lang: 'en', words: 'en', cur: 'after', digits: 'en', paper: 'A4', qr: true, stamp: true, logo: 'l' },
+  style: { accent: 'gold', head: 'ivory', headV: 2, lang: 'en', words: 'en', cur: 'after', digits: 'en', paper: 'A4', qr: true, stamp: true, logo: 'l' },
   head: { name: 'Final Touch Academy', tag: 'Learning Made Easy', address: 'Head Office : 9/15, Junayed Complex,\nDelta Mor, Rajashon Road,\nSavar-1340, Dhaka', phones: '+880 18055-27905, +880 18055-14067', email: 'finaltouchacademyfta@gmail.com', web: 'finaltouch.academy' },
   texts: {},
   terms: {
@@ -5201,6 +5201,8 @@ function DS() {
   if (s.show) Object.keys(d.show).forEach(k => { if (s.show[k]) Object.assign(d.show[k], s.show[k]); });
   if (typeof s.howpay === 'string') d.howpay = s.howpay;
   if (typeof s.desig === 'string') d.desig = s.desig;
+  /* Ivory & Gold is the academy's standard paper. A letterhead saved before this default existed (no headV) moves to it once; any later pick sticks. */
+  if (!d.style.headV || d.style.headV < 2) { d.style.head = 'ivory'; d.style.headV = 2; }
   if (DOC_VIEWING && DOC_VIEW_LANG) d.style.lang = DOC_VIEW_LANG;
   if (d.style.lang === 'bn') {                /* a Bangla paper: Bangla defaults wherever the owner has not written their own */
     d.style.words = 'bn';
@@ -5346,6 +5348,62 @@ const DOC_CSS = `.fd.fd-lang-bn *{letter-spacing:0!important}
 .fd.edit [data-dt],.fd.edit [data-dh]{outline:1px dashed rgba(184,137,46,.75);outline-offset:2px;border-radius:3px;cursor:text}
 .fd.edit [data-dt]:hover,.fd.edit [data-dh]:hover{background:rgba(236,201,120,.22)}
 .fd.edit [data-dt]:focus,.fd.edit [data-dh]:focus{outline:2px solid var(--fa);background:rgba(236,201,120,.3)}
+/* ===== Ivory & Gold: the academy's standard paper (same look as the Receipt Maker) ===== */
+.fd[data-head="ivory"]{background-color:#FFFDF8;border:2px solid var(--fa);border-radius:12px;padding:0 52px 40px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='none' stroke='%23B8892E' stroke-width='1.6' stroke-linecap='round'><path d='M4 20V6h14'/><path d='M4 12h8'/><path d='M12 4v8'/><circle cx='6' cy='6' r='1.4' fill='%23B8892E'/><path d='M20 6c3 0 6 0 9 2' opacity='.6'/><path d='M6 20c0 3 0 6 2 9' opacity='.6'/></g></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='translate(64,0) scale(-1,1)' fill='none' stroke='%23B8892E' stroke-width='1.6' stroke-linecap='round'><path d='M4 20V6h14'/><path d='M4 12h8'/><path d='M12 4v8'/><circle cx='6' cy='6' r='1.4' fill='%23B8892E'/><path d='M20 6c3 0 6 0 9 2' opacity='.6'/><path d='M6 20c0 3 0 6 2 9' opacity='.6'/></g></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='translate(0,64) scale(1,-1)' fill='none' stroke='%23B8892E' stroke-width='1.6' stroke-linecap='round'><path d='M4 20V6h14'/><path d='M4 12h8'/><path d='M12 4v8'/><circle cx='6' cy='6' r='1.4' fill='%23B8892E'/><path d='M20 6c3 0 6 0 9 2' opacity='.6'/><path d='M6 20c0 3 0 6 2 9' opacity='.6'/></g></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='translate(64,64) scale(-1,-1)' fill='none' stroke='%23B8892E' stroke-width='1.6' stroke-linecap='round'><path d='M4 20V6h14'/><path d='M4 12h8'/><path d='M12 4v8'/><circle cx='6' cy='6' r='1.4' fill='%23B8892E'/><path d='M20 6c3 0 6 0 9 2' opacity='.6'/><path d='M6 20c0 3 0 6 2 9' opacity='.6'/></g></svg>");
+  background-repeat:no-repeat;background-size:64px 64px;background-position:left 14px top 14px,right 14px top 14px,left 14px bottom 14px,right 14px bottom 14px}
+.fd[data-head="ivory"]::after{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--fa) 55%,transparent);border-radius:8px;pointer-events:none}
+.fd[data-head="ivory"] .fd-top{margin:0 0 16px;padding:36px 0 0;background:transparent;border:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.fd[data-head="ivory"] .fd-logo{order:1}.fd[data-head="ivory"] .fd-co{order:2;color:var(--fad);text-align:center}.fd[data-head="ivory"] .fd-meta{order:3}
+.fd[data-head="ivory"] .fd-logo img{height:92px;max-width:200px;-webkit-mask-image:none;mask-image:none;border-radius:0}
+.fd[data-head="ivory"][data-logo="m"] .fd-logo img{height:76px}.fd[data-head="ivory"][data-logo="s"] .fd-logo img{height:60px}
+.fd[data-head="ivory"][data-logo="off"] .fd-top{padding-top:30px}
+.fd[data-head="ivory"] .fd-co .cn{font-size:27px;font-weight:700;letter-spacing:.12em;color:var(--fad);margin-top:6px;line-height:1.1}
+.fd[data-head="ivory"] .fd-co .ct{font:italic 500 13px/1.2 "Cormorant Garamond","Times New Roman",serif;letter-spacing:.14em;text-transform:none;color:var(--fad);margin:5px 0 0}
+.fd[data-head="ivory"] .fd-co .ca{display:none}
+.fd[data-head="ivory"] .fd-co::after{content:"";display:block;width:62%;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--fa) 20%,var(--fa) 80%,transparent)}
+.fd[data-head="ivory"] .fd-meta{width:100%;margin-top:12px;color:var(--fi);text-align:center;display:flex;flex-direction:column;align-items:center}
+.fd[data-head="ivory"] .fd-meta .mr{order:1;justify-content:center;gap:12px}
+.fd[data-head="ivory"] .fd-meta .mr small{font:italic 600 13.5px "Cormorant Garamond",Georgia,serif;color:var(--fad)}
+.fd[data-head="ivory"] .fd-meta .mr b{color:var(--fi)}
+.fd[data-head="ivory"] .fd-meta .ct2{display:none}
+.fd[data-head="ivory"] .fd-meta .tt{order:2;display:flex;align-items:center;justify-content:center;width:100%;margin:16px 0 2px;font-size:18px;font-weight:700;letter-spacing:.32em;color:var(--fad)}
+.fd[data-head="ivory"] .fd-meta .tt::before,.fd[data-head="ivory"] .fd-meta .tt::after{content:"";flex:1;height:1px}
+.fd[data-head="ivory"] .fd-meta .tt::before{background:linear-gradient(90deg,transparent,var(--fa))}
+.fd[data-head="ivory"] .fd-meta .tt::after{background:linear-gradient(90deg,var(--fa),transparent)}
+.fd[data-head="ivory"] .fd-meta .tt>span[data-dt]{padding:9px 34px 9px 38px;border:2px solid var(--fa);background:#FFFDF8;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);margin:0 14px}
+.fd[data-head="ivory"] .fd-meta .tt .fd-bn{display:inline;margin:0 0 0 8px;font-size:12px;letter-spacing:0}
+.fd[data-head="ivory"] .fd-card{background:#FFFDF8;border:1px solid var(--fl);border-radius:8px;padding:0 0 12px}
+.fd[data-head="ivory"] .fd-card h3{margin:0 0 10px;padding:10px 16px;background:transparent;color:var(--fad);border-bottom:1px solid var(--fa);letter-spacing:.24em}
+.fd[data-head="ivory"] .fd-card>:not(h3){margin-left:16px;margin-right:16px}
+.fd[data-head="ivory"] .fd-card .big{font-family:Cinzel,Georgia,serif;font-size:16px;color:var(--fi)}
+.fd[data-head="ivory"] .fd-card .f small{font:italic 600 14px "Cormorant Garamond",Georgia,serif;color:var(--fad)}
+.fd[data-head="ivory"] .fd-card .f i{color:var(--fad)}.fd[data-head="ivory"] .fd-card .f b{color:var(--fi)}
+.fd[data-head="ivory"] thead th{background:var(--fs);color:var(--fad);font-family:Cinzel,Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-top:1.5px solid var(--fa);border-bottom:1.5px solid var(--fa);border-radius:0;padding:11px 12px}
+.fd[data-head="ivory"] tbody td{border-bottom:1px solid var(--fl)}
+.fd[data-head="ivory"] tbody tr:nth-child(even) td{background:transparent}
+.fd[data-head="ivory"] tfoot td{border-top:1.5px solid var(--fa)}
+.fd[data-head="ivory"] .fd-pkg{background:#FFFDF8;color:var(--fi);border:1.5px solid var(--fa)}
+.fd[data-head="ivory"] .fd-pkg .bd{background:var(--fa);color:#FFFDF8}.fd[data-head="ivory"] .fd-pkg .nm,.fd[data-head="ivory"] .fd-pkg .r small,.fd[data-head="ivory"] .fd-pkg .r b{color:var(--fad)}
+.fd[data-head="ivory"] .fd-pkg .ds{color:var(--fm)}.fd[data-head="ivory"] .fd-pkg .r{background:var(--fs);border-left:1px solid var(--fl)}
+.fd[data-head="ivory"] .fd-ver .vt b{color:var(--fad)}
+.fd[data-head="ivory"] .fd-t.tot{border-top:1px solid var(--fl);color:var(--fad)}
+.fd[data-head="ivory"] .fd-t.bar{background:transparent;color:var(--fad);border:1.5px solid var(--fa);border-radius:8px 8px 0 0}
+.fd[data-head="ivory"] .fd-t.bar.solo{border-radius:8px}.fd[data-head="ivory"] .fd-t.bar span:last-child{color:var(--fad)}
+.fd[data-head="ivory"] .fd-t.due{background:transparent;color:var(--fbad);border:0;border-top:1px dashed var(--fl);border-radius:0}
+.fd[data-head="ivory"] .fd-t.due.adv{color:var(--fok)}.fd[data-head="ivory"] .fd-t.due.sep{border-radius:0}
+.fd[data-head="ivory"] .fd-words{background:var(--fs);border:1px solid var(--fl);font:italic 500 14px "Cormorant Garamond",Georgia,serif}
+.fd[data-head="ivory"] .fd-words b{font:700 12.5px Inter,sans-serif;font-style:normal;color:var(--fad)}
+.fd[data-head="ivory"] .fd-box{background:#FFFDF8;border-color:var(--fl);border-left-color:var(--fa)}
+.fd[data-head="ivory"] .fd-bottom{border-top:1px dashed var(--fl)}
+.fd[data-head="ivory"] .fd-pol{border-left-width:2px}
+.fd[data-head="ivory"] .fd-sign .th{font:italic 600 15px "Cormorant Garamond",Georgia,serif;color:var(--fad)}
+.fd[data-head="ivory"] .fd-sign .sl2{border-top:1px solid var(--fa)}
+.fd[data-head="ivory"] .fd-signs div::before{border-top:1px solid var(--fa)}
+.fd[data-head="ivory"] .fd-foot{border-top:1px solid var(--fl);color:var(--fad);font:italic 500 12px "Cormorant Garamond",Georgia,serif}
+.fd[data-head="ivory"] .fd-rh{border-bottom:1.5px solid var(--fa)}
+.fd[data-head="ivory"].rep .fd-top{padding-top:30px}.fd[data-head="ivory"].rep .fd-logo img{height:74px}
+.fd[data-head="ivory"] .fd-kp div{background:#FFFDF8}
 `;
 /* the paper lives in a shadow root, so the app's own styles never leak in (preview = print = image) */
 function mountPaper(host, html) {
@@ -5974,7 +6032,7 @@ function setDocs() {
   const colors = `<div class="dz-sw">${Object.keys(ACCENTS).map(a => `<button type="button" title="${esc(ACCENTS[a][0])}" class="${S.style.accent === a ? 'on' : ''}" ${ro} onclick="dzStyle('accent','${a}')" style="--a:${ACCENTS[a][1]};--k:${ACCENTS[a][6]}"><i></i><span>${esc(ACCENTS[a][0])}</span></button>`).join('')}</div>`;
   const style = `<details class="dz-g" open><summary>${ic('settings')}ডিজাইন ও ভাষা</summary>
     ${fld('রঙ', colors)}
-    <div class="grid g2">${fld('Letterhead', segRow('head', [['dark', 'কালো (FTA)'], ['light', 'সাদা']]))}${fld('লোগো', segRow('logo', [['l', 'বড়'], ['m', 'মাঝারি'], ['s', 'ছোট'], ['off', 'নেই']]))}
+    <div class="grid g2">${fld('Letterhead', segRow('head', [['ivory', 'Ivory & Gold'], ['dark', 'কালো (FTA)'], ['light', 'সাদা']]))}${fld('লোগো', segRow('logo', [['l', 'বড়'], ['m', 'মাঝারি'], ['s', 'ছোট'], ['off', 'নেই']]))}
     ${fld('লেখার ভাষা', segRow('lang', [['en', 'English'], ['bn', 'বাংলা'], ['both', 'দুটো']]))}${fld('কথায় টাকা', segRow('words', [['en', 'English'], ['bn', 'বাংলা'], ['both', 'দুটো']]))}
     ${fld('টাকা দেখানো', segRow('cur', [['after', '3,500 BDT'], ['sym', '৳ 3,500'], ['tk', 'Tk 3,500']]))}${fld('সংখ্যা', segRow('digits', [['en', '123'], ['bn', '১২৩']]))}
     ${fld('কাগজ', segRow('paper', [['A4', 'A4'], ['A5', 'A5 (ছোট)'], ['Letter', 'Letter']]))}${fld('নিরাপত্তা', `<div class="seg sm">${sw(S.style.qr, 'QR verify', `dzStyle('qr',${!S.style.qr})`)}${sw(S.style.stamp, 'PAID stamp', `dzStyle('stamp',${!S.style.stamp})`)}</div>`)}</div></details>`;
@@ -6020,7 +6078,7 @@ function dzMount() {
 const S_lang = () => DS().style.lang;
 const dzCopy = () => { const s = JSON.parse(JSON.stringify(DOCSET || {})); ['style', 'head', 'texts', 'terms', 'notes', 'show', 'sign'].forEach(k => { s[k] = s[k] || {}; }); return s; };
 function dzCommit(s, msg, keep) { if (!isOwner()) { toast('শুধু Owner বদলাতে পারেন'); return; } docSaveSettings(s); if (ST.page === 'settings' && !keep) { const y = window.scrollY; render(); window.scrollTo(0, y); } if (msg) toast(msg); }
-function dzStyle(k, v) { const s = dzCopy(); s.style[k] = v; dzCommit(s); }
+function dzStyle(k, v) { const s = dzCopy(); s.style[k] = v; if (k === 'head') s.style.headV = 2; dzCommit(s); }
 function dzHead(k, v, keep) { const s = dzCopy(); s.head[k] = String(v || '').slice(0, k === 'address' ? 400 : 160); dzCommit(s, 'Save হয়েছে', keep); }
 function dzShow(kind, k, on) { const s = dzCopy(); s.show[kind] = Object.assign({}, DS().show[kind], s.show[kind], { [k]: on ? 1 : 0 }); dzCommit(s); }
 function dzSet(k, v) { const s = dzCopy(); s[k] = String(v || '').slice(0, 400); dzCommit(s, 'Save হয়েছে'); }
@@ -7622,8 +7680,9 @@ PAGES['mn-salary'] = () => {
   const cur = PAYROLL[CUR] || { items: [], status: '—' };
   const rows = MENTORS.map(m => { const it = cur.items.find(i => i.mentor === m.id), net = sum(Object.keys(PAYROLL), k => (PAYROLL[k].items.find(i => i.mentor === m.id) || { net: 0 }).net), paid = sum(PRPAY.filter(p => p.mentor === m.id && !p.void), p => p.amt), last = PRPAY.filter(p => p.mentor === m.id && !p.void).sort((a, b) => a.date < b.date ? 1 : -1)[0]; return { m, cur: it ? it.net : 0, net, paid, due: Math.max(0, net - paid), last }; });
   const L = PRPAY.filter(p => SCH.SL.men === 'All' || p.mentor === SCH.SL.men).sort((a, b) => a.date < b.date ? 1 : -1), ed = SCH.can('salary', 'e') || ST.role === 'Owner';
-  SCH.page(ed ? SCH.btn('Record a salary payment', 'SCH.salForm()', { cls: 'p', icon: 'plus' }) : '', '', `<div class="kpis">${SCH.kpi({ basis: 'Period', label: mlab(CUR) + ' salaries', icon: 'payroll', value: money(sum(rows, r => r.cur)), sub: 'Payroll status: ' + cur.status, lead: true })}${SCH.kpi({ basis: 'All time', label: 'Paid to mentors', icon: 'check', value: money(sum(rows, r => r.paid)), tone: 'ok' })}${SCH.kpi({ basis: 'As of', label: 'Still due', icon: 'alert', value: money(sum(rows, r => r.due)), tone: 'bad' })}${SCH.kpi({ label: 'Mentors', icon: 'mentors', value: dg(MENTORS.filter(m => m.status !== 'Inactive').length), tone: 'info' })}</div>
-  ${table([{ h: 'Mentor', c: 'ttl', f: r => person(r.m.name, MODELS[r.m.model] || '') }, { h: mlab(CUR), r: 1, f: r => money(r.cur) }, { h: 'Earned (all months)', r: 1, f: r => money(r.net) }, { h: 'Paid', r: 1, f: r => money(r.paid) }, { h: 'Due', r: 1, f: r => r.due ? `<b style="color:var(--bad)">${money(r.due)}</b>` : money(0) }, { h: 'Last paid', f: r => r.last ? fdate(r.last.date) + `<br><small class="sub">${money(r.last.amt)} · ${esc(accName(r.last.acct))}</small>` : '—' }, { h: 'Note', f: r => esc(r.m.notes || '') }], rows, { click: r => `SCH.SL.men='${r.m.id}';PAGES['mn-salary']()` })}
+  const cert = typeof V9Z !== 'undefined' && V9Z.ok();
+  SCH.page((cert ? SCH.btn('Salary certificate', 'V9Z.open()', { icon: 'award' }) : '') + (ed ? SCH.btn('Record a salary payment', 'SCH.salForm()', { cls: 'p', icon: 'plus' }) : ''), '', `<div class="kpis">${SCH.kpi({ basis: 'Period', label: mlab(CUR) + ' salaries', icon: 'payroll', value: money(sum(rows, r => r.cur)), sub: 'Payroll status: ' + cur.status, lead: true })}${SCH.kpi({ basis: 'All time', label: 'Paid to mentors', icon: 'check', value: money(sum(rows, r => r.paid)), tone: 'ok' })}${SCH.kpi({ basis: 'As of', label: 'Still due', icon: 'alert', value: money(sum(rows, r => r.due)), tone: 'bad' })}${SCH.kpi({ label: 'Mentors', icon: 'mentors', value: dg(MENTORS.filter(m => m.status !== 'Inactive').length), tone: 'info' })}</div>
+  ${table([{ h: 'Mentor', c: 'ttl', f: r => person(r.m.name, MODELS[r.m.model] || '') }, { h: mlab(CUR), r: 1, f: r => money(r.cur) }, { h: 'Earned (all months)', r: 1, f: r => money(r.net) }, { h: 'Paid', r: 1, f: r => money(r.paid) }, { h: 'Due', r: 1, f: r => r.due ? `<b style="color:var(--bad)">${money(r.due)}</b>` : money(0) }, { h: 'Last paid', f: r => r.last ? fdate(r.last.date) + `<br><small class="sub">${money(r.last.amt)} · ${esc(accName(r.last.acct))}</small>` : '—' }, { h: 'Note', f: r => esc(r.m.notes || '') }].concat(cert ? [{ h: '', c: 'act', f: r => `<div class="row" style="justify-content:flex-end">${SCH.btn('Certificate', `event.stopPropagation();V9Z.open('${r.m.id}')`, { cls: 's', icon: 'award' })}</div>` }] : []), rows, { click: r => `SCH.SL.men='${r.m.id}';PAGES['mn-salary']()` })}
   ${SCH.card('Salary payments', (SCH.SL.men === 'All' ? 'All mentors' : SCH.mName(SCH.SL.men)) + ' · ' + L.length + ' entries', `<div class="fbar" style="margin-bottom:10px">${fld('Mentor', `<select onchange="SCH.SL.men=this.value;PAGES['mn-salary']()">${opts([['All', 'All mentors']].concat(MENTORS.map(m => [m.id, m.name])), SCH.SL.men)}</select>`)}</div>${table([{ h: 'Date', f: p => fdate(p.date) }, { h: 'Mentor', c: 'ttl', f: p => `<b>${esc(menName(p.mentor))}</b><br><small class="sub">for ${mlab(p.month)}</small>` }, { h: 'Amount', r: 1, f: p => p.void ? `<s>${money(p.orig)}</s>` : `<b>${money(p.amt)}</b>` }, { h: 'Account', f: p => esc(accName(p.acct)) }, { h: 'Note', f: p => esc(p.note || '') + (p.void ? `<br>${pill('Reversed', 'p-n')}` : '') }, { h: '', c: 'act', f: p => ed && !p.void ? `<div class="row" style="gap:6px;justify-content:flex-end">${SCH.btn('Edit', `SCH.salForm('${p.id}')`, { cls: 's', icon: 'edit' })}${SCH.btn('Reverse', `SCH.salRev('${p.id}')`, { cls: 's bad' })}</div>` : '' }], L, { empty: 'No payments yet.' })}`)}`);
 };
 SCH.salForm = id => {
@@ -8354,7 +8413,7 @@ SCH.ccDash = () => {
   const stS = ['Active', 'Paused', 'Completed', 'Withdrawn'].concat(Object.keys(stc).filter(k => !stCol[k])).map(k => [k, stc[k] || 0, stCol[k] || 'var(--amethyst)', dg(stc[k] || 0)]);
   const row = document.createElement('div'); row.className = 'cc-an';
   row.innerHTML = `
-    <div class="card xcard"><div class="ch"><div><h2>Income vs expenses</h2><p>Billed income against fees, salaries and costs · last ${ms.length} months</p></div><button class="cc-link" type="button" onclick="go('reports')">Reports →</button></div>${XC.put(ie, 330)}${XC.legend(ie)}</div>
+    <div class="card xcard"><div class="ch"><div><h2>Income vs expenses</h2><p>Billed income against fees, salaries and costs · last ${ms.length} month${ms.length === 1 ? '' : 's'}</p></div><button class="cc-link" type="button" onclick="go('reports')">Reports →</button></div>${XC.put(ie, 330)}${XC.legend(ie)}</div>
     <div class="card xcard"><div class="ch"><div><h2>${esc(mlab(CUR))} collection</h2><p>How much of this month’s billing has come in</p></div><button class="cc-link" type="button" onclick="go('payments')">Payments →</button></div>
       <div class="xrate">${XC.gauge(rate, 'collected', rate >= 75 ? 'var(--emerald)' : rate >= 45 ? 'var(--d-accent)' : 'var(--ruby)')}
       <div class="xrate-f"><div class="xprog"><div><span>Collected</span><b class="num">${money(S.collection)}</b></div><div class="xbar"><i style="width:${Math.min(100, rate).toFixed(1)}%"></i></div><small>of ${money(S.revenue)} billed</small></div></div></div>
@@ -14974,6 +15033,134 @@ V9W.run = () => {
   const g0 = PAGES['ac-portals'];
   if (g0) PAGES['ac-portals'] = function () { const o = g0.apply(this, arguments), b = V9W.last.blocked; if (b && b.length) { const pg = document.querySelector('#view .page'); if (pg) pg.insertAdjacentHTML('afterbegin', note('<b>Needs a look:</b> ' + b.map(esc).join(' · ') + '. Withdraw the extra one from the student profile.', 'warn')); } return o; };
 })();
+
+;
+/* =====================================================================
+   FTA · v9z — Mentor salary certificate
+   Salary List → "Salary certificate" (top) or "Certificate" on a mentor's row.
+   · Pick the mentor and the months; the certificate lists what the academy
+     really paid (from the salary payments already recorded), month by month,
+     with the total and the monthly average.
+   · Same Ivory & Gold paper as every other FTA document (Settings → Documents
+     decides the look), so it prints, saves as PDF and as a picture the same way.
+   · Documents only: nothing in Accounts, Payroll or the Salary List changes.
+   · Only people who may record salary payments can make one.
+   ===================================================================== */
+const V9Z = window.V9Z = { D: null };
+
+V9Z.ok = () => ST.role === 'Owner' || (typeof SCH !== 'undefined' && SCH.can && (SCH.can('salary', 'e') || SCH.can('mn-salary', 'e')));
+V9Z.months = () => Object.keys(PAYROLL).sort();
+V9Z.num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+V9Z.itemNet = it => it ? (it.net != null ? V9Z.num(it.net) : V9Z.num(it.gross) + V9Z.num(it.bonus) - V9Z.num(it.deduct)) : 0;
+V9Z.fdate = iso => { try { return fdate(iso); } catch (e) { return iso || ''; } };
+
+/* month-by-month figures for one mentor between two months (inclusive) */
+V9Z.calc = (men, from, to) => {
+  const ms = V9Z.months().filter(m => m >= from && m <= to);
+  const live = (typeof PRPAY !== 'undefined' ? PRPAY : []).filter(p => p.mentor === men && !p.void);
+  const rows = ms.map(m => {
+    const run = PAYROLL[m], it = run && run.items.find(i => i.mentor === men);
+    const pays = live.filter(p => p.month === m);
+    return { m, payable: V9Z.itemNet(it), paid: pays.reduce((a, p) => a + V9Z.num(p.amt), 0), accts: pays.map(p => p.acct), status: run ? run.status : '' };
+  }).filter(r => r.payable > 0 || r.paid > 0);
+  const paidRows = rows.filter(r => r.paid > 0);
+  const total = rows.reduce((a, r) => a + r.paid, 0), payable = rows.reduce((a, r) => a + r.payable, 0);
+  const accts = [...new Set(rows.flatMap(r => r.accts).filter(Boolean))].map(a => { try { return accName(a); } catch (e) { return a; } });
+  return { rows, total, payable, avg: paidRows.length ? Math.round(total / paidRows.length) : 0, n: paidRows.length, accts };
+};
+
+/* first form state for a mentor */
+V9Z.start = men => {
+  const ms = V9Z.months(), m = MENTORS.find(x => x.id === men) || MENTORS[0] || {}, S = DS();
+  const paidMonths = ms.filter(k => (typeof PRPAY !== 'undefined' ? PRPAY : []).some(p => p.mentor === m.id && p.month === k && !p.void));
+  const to = paidMonths.length ? paidMonths[paidMonths.length - 1] : (ms[ms.length - 1] || '');
+  const at = Math.max(0, ms.indexOf(to) - 5), from = ms[at] || to;
+  return { men: m.id, from, to, desig: S.desig || 'Mentor', join: m.join || '', purpose: '', date: TODAY };
+};
+
+V9Z.paper = () => {
+  const D = V9Z.D, S = DS(), A = ACCENTS[S.style.accent] || ACCENTS.gold, m = MENTORS.find(x => x.id === D.men) || { id: D.men, name: menName(D.men) };
+  const vars = `--fa:${A[1]};--fad:${A[2]};--fal:${A[3]};--fs:${A[4]};--fl:${A[5]};--fk:${A[6]}`;
+  const C = V9Z.calc(D.men, D.from, D.to), per = D.from === D.to ? mlab(D.from) : mlab(D.from) + ' to ' + mlab(D.to);
+  const no = 'FTA-SC-' + String(D.date || TODAY).slice(0, 4) + '-' + String(m.id).replace(/[^A-Za-z0-9]/g, '') + '-' + String(D.date || TODAY).slice(5).replace('-', '');
+  const head = fdHead({ title: 'SALARY CERTIFICATE', noL: 'Ref No', no, date: D.date || TODAY }, S);
+  const active = m.status !== 'Inactive';
+  const since = D.join ? ` since <b>${esc(V9Z.fdate(D.join))}</b>` : '';
+  const subj = m.subjects ? `, teaching <b>${esc(m.subjects)}</b>` : '';
+  const how = C.accts.length ? ` through ${esc(C.accts.join(', '))}` : '';
+  const rowsHtml = C.rows.map((r, i) => `<tr><td class="sl">${i + 1}</td><td>${esc(mlab(r.m))}</td><td class="r">${DM(r.payable)}</td><td class="r"><b>${DM(r.paid)}</b></td></tr>`).join('')
+    || '<tr><td colspan="4" style="color:#9A9286;text-align:center">No salary recorded for these months</td></tr>';
+  const img = S.sign.img === 'default' ? SIG_DEFAULT : S.sign.img;
+  const sign = `<div class="fd-sign"><div class="si">${img && /^data:image\/(png|webp|jpeg);base64,/.test(img) ? `<img src="${esc(img)}" alt="signature">` : ''}</div><div class="sl2"></div><b class="fd-serif">${esc(S.sign.title)}</b><small>${esc(S.sign.name || S.head.name)}</small></div>`;
+  const foot = `<div class="fd-foot"><span>${DL('gen')}</span><span>${esc(S.head.name)} · ${esc(S.head.web || S.head.email || '')}</span></div>`;
+  const why = D.purpose.trim() ? ` for <b>${esc(D.purpose.trim())}</b>` : '';
+  return `<div class="fd" data-kind="cert" data-head="${S.style.head}" data-logo="${S.style.logo}" style="${vars}"><style>
+.v9w-b{margin-top:4px;font-size:13.5px;line-height:1.8;color:var(--fi)}.v9w-b p{margin:0 0 12px}.v9w-b b{font-weight:700}
+.v9w-to{font:700 12px Cinzel,Georgia,serif;letter-spacing:.22em;color:var(--fad);margin:6px 0 12px!important}
+.v9w-key{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px}.v9w-key div{border:1px solid var(--fl);border-top:3px solid var(--fa);border-radius:8px;padding:9px 12px;background:var(--fs)}
+.v9w-key small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fm)}.v9w-key b{display:block;font-size:16px;margin-top:3px;font-variant-numeric:tabular-nums}
+.v9w-end{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:22px}.v9w-end .iss{font-size:12px;color:var(--fm);line-height:1.7}.v9w-end .iss b{color:var(--fi)}
+</style>${head}<div class="v9w-b">
+<p class="v9w-to">TO WHOM IT MAY CONCERN</p>
+<p>This is to certify that <b>${esc(m.name)}</b> (Mentor ID ${esc(m.id)}) ${active ? 'has been working' : 'worked'} with <b>${esc(S.head.name)}</b> as <b>${esc(D.desig.trim() || 'Mentor')}</b>${since}${subj}.</p>
+<p>For <b>${esc(per)}</b>, the academy paid ${esc(m.name)} a total salary of <b>${DM(C.total)}</b> (${esc(docWords(C.total))})${how}${C.n > 1 ? `, an average of <b>${DM(C.avg)}</b> per month over ${C.n} months` : ''}. The month-by-month record is below.</p>
+<div class="v9w-key"><div><small>Months paid</small><b>${C.n}</b></div><div><small>Total paid</small><b>${DM(C.total)}</b></div><div><small>Average per month</small><b>${DM(C.avg)}</b></div></div>
+<table><thead><tr><th style="width:38px">SL</th><th>Month</th><th class="r">Salary payable</th><th class="r">Paid</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr><td></td><td>Total</td><td class="r">${DM(C.payable)}</td><td class="r">${DM(C.total)}</td></tr></tfoot></table>
+<p style="margin-top:16px">This certificate is issued at the request of the mentor${why} and is based on the academy’s payroll and payment records on <b>${esc(V9Z.fdate(D.date || TODAY))}</b>.</p>
+<div class="v9w-end"><div class="iss">Issued by <b>${esc(S.head.name)}</b><br>${esc((S.head.address || '').split('\n').join(', '))}${S.head.phones ? '<br>' + esc(String(S.head.phones).split(',').map(x => x.trim()).filter(Boolean).join(', ')) : ''}</div>${sign}</div>
+</div><div class="fd-sp"></div>${foot}</div>`;
+};
+
+V9Z.draw = () => {
+  const host = $('#fd-live'); if (!host || !V9Z.D) return;
+  mountPaper(host, V9Z.paper()); docFit();
+  const C = V9Z.calc(V9Z.D.men, V9Z.D.from, V9Z.D.to), b = $('#v9w-pr'), n = $('#v9w-no');
+  if (n) n.textContent = C.n ? C.n + ' month' + (C.n === 1 ? '' : 's') + ' paid · ' + money(C.total) + ' in total' : 'No salary was paid in these months. Pick other months.';
+  ['v9w-pr', 'v9w-png'].forEach(id => { const x = $('#' + id); if (x) x.disabled = !C.n; });
+};
+
+V9Z.set = (k, v) => {
+  const D = V9Z.D; if (!D) return;
+  if (k === 'men') { const keep = { from: D.from, to: D.to, date: D.date, purpose: D.purpose }; V9Z.D = Object.assign(V9Z.start(v), keep); const j = $('#v9w-j'), d = $('#v9w-d'); if (j) j.value = V9Z.D.join || ''; if (d) d.value = V9Z.D.desig; }
+  else D[k] = v;
+  if ((k === 'from' && D.from > D.to) || (k === 'to' && D.to < D.from)) { if (k === 'from') D.to = v; else D.from = v; const f = $('#v9w-f'), t = $('#v9w-t'); if (f) f.value = D.from; if (t) t.value = D.to; }
+  V9Z.draw();
+};
+
+V9Z.open = men => {
+  if (!V9Z.ok()) { toast('You do not have permission to make a salary certificate.'); return; }
+  if (!MENTORS.length || !V9Z.months().length) { toast('Add a mentor and run payroll first.'); return; }
+  const first = men && MENTORS.find(m => m.id === men) ? men : (typeof SCH !== 'undefined' && SCH.SL && SCH.SL.men !== 'All' && MENTORS.find(m => m.id === SCH.SL.men) ? SCH.SL.men : MENTORS.map(m => m.id)[0]);
+  V9Z.D = V9Z.start(first);
+  const ms = V9Z.months(), D = V9Z.D, mo = v => opts(ms.map(m => [m, mlab(m)]), v);
+  const form = `<div class="card"><h3 style="margin:0 0 10px;font-size:16px">Certificate details</h3><div class="grid g2">
+    ${fld('Mentor', `<select id="v9w-m" onchange="V9Z.set('men',this.value)">${opts(MENTORS.map(m => [m.id, m.name]), D.men)}</select>`)}
+    ${fld('Designation', `<input id="v9w-d" maxlength="60" value="${esc(D.desig)}" oninput="V9Z.set('desig',this.value)">`)}
+    ${fld('From month', `<select id="v9w-f" onchange="V9Z.set('from',this.value)">${mo(D.from)}</select>`)}
+    ${fld('To month', `<select id="v9w-t" onchange="V9Z.set('to',this.value)">${mo(D.to)}</select>`)}
+    ${fld('Working since', `<input id="v9w-j" type="date" value="${esc(D.join || '')}" onchange="V9Z.set('join',this.value)">`)}
+    ${fld('Issue date', `<input id="v9w-i" type="date" value="${esc(D.date)}" onchange="V9Z.set('date',this.value||TODAY)">`)}</div>
+    <div style="margin-top:10px">${fld('Purpose (optional)', `<input id="v9w-p" maxlength="90" placeholder="e.g. bank loan, visa, rent agreement" oninput="V9Z.set('purpose',this.value)">`, 'Shown in the last line of the certificate.')}</div>
+    <p class="sub" id="v9w-no" style="margin:10px 0 0"></p></div>
+    <div class="card dtools"><div class="dt-row"><button class="btn p" id="v9w-pr" type="button" onclick="V9Z.print()">${ic('download')}Print / PDF</button><button class="btn" id="v9w-png" type="button" onclick="V9Z.png()">${ic('download')}Picture (PNG)</button></div>
+    ${canDocDesign() ? `<div class="dt-row dt-opts"><span class="sub">Look</span><button class="btn s" type="button" onclick="ST.setTab='docs';ST.docKind='sal';closeSheet();go('settings')">${ic('settings')}Design</button></div>` : ''}</div>`;
+  sheet('SALARY CERTIFICATE', 'Mentor salary certificate', `<div class="dsplit"><div class="optc">${form}</div><div class="fd-wrap"><div id="fd-live" class="fd-scale"></div></div></div>`, true);
+  V9Z.draw();
+};
+
+V9Z.logIt = what => { const D = V9Z.D; try { log('Salary certificate ' + what, menName(D.men) + ' · ' + mlab(D.from) + (D.from === D.to ? '' : ' to ' + mlab(D.to)), 'Documents only · no accounts changed'); } catch (e) { } };
+V9Z.print = () => {
+  if (!V9Z.ok() || !V9Z.D) return; if (!V9Z.calc(V9Z.D.men, V9Z.D.from, V9Z.D.to).n) { toast('No salary was paid in these months.'); return; }
+  V9Z.logIt('printed'); docPrint(V9Z.paper(), 'Salary certificate · ' + menName(V9Z.D.men));
+};
+V9Z.png = () => {
+  if (!V9Z.ok() || !V9Z.D) return; if (!V9Z.calc(V9Z.D.men, V9Z.D.from, V9Z.D.to).n) { toast('No salary was paid in these months.'); return; }
+  const el = paperOf($('#fd-live')); if (!el) return;
+  toast('Making the picture…');
+  docCanvas(el, 2).then(c => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png')))
+    .then(b => { V9Z.logIt('saved as picture'); const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = 'Salary-certificate-' + V9Z.D.men + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); })
+    .catch(() => toast('This browser cannot make the picture. Use Print / PDF.'));
+};
 
 </script>
 <script>document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('pm-paused',document.hidden)});</script>
@@ -21855,6 +22042,22 @@ html[data-palette="premium"][data-theme="light"]:root:root:root:root:root:root:r
 html[data-palette="premium"][data-theme="light"]:root:root:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12) #view .cck .sc-ic svg.i{background:none!important;border:0!important;box-shadow:none!important;filter:none!important}
 
 </style>
+<style data-ui="zzM-fixes.css">
+/* FTA · zzM — table headers stay with their table.
+   A sticky header repaints a beat late while the page scrolls (tablets, some laptops): the first row slid
+   under it and the header text sat below its own band (Invoices & Dues, Salary List). Headers now scroll
+   with the table, so there is nothing to lag. */
+html:root:is([data-skin="midnight"],[data-skin="emerald"]) #view .tw table thead th{position:static!important;top:auto!important}
+
+/* The AI assistant opens beside the page and takes ~440px. The summary boxes kept four fixed columns, so each got ~130px
+   and their text broke letter by letter. While the panel is open they now fit as many columns as really have room. */
+html:root body.fa-open #view .kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr))!important}
+body.fa-open #view .kpi{min-width:0}
+body.fa-open #view .kpi *{overflow-wrap:break-word;word-break:normal}
+html:root body.fa-open #view .cc-k{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))!important}
+@media (max-width:1799px){html:root body.fa-open #view :is(.cc-mid,.cc-ch){grid-template-columns:minmax(0,1fr)!important}}
+
+</style>
 <script data-ui="portal.js">
 /* =====================================================================
    FTA · PORTAL LAYER (live app)
@@ -23105,7 +23308,7 @@ html[data-palette="premium"][data-theme="light"]:root:root:root:root:root:root:r
   }
 
   /* ---------------------------------------------------------------- storage (demo: this browser · live: Supabase "receipts" table with RLS) */
-  const LOOK0 = () => ({ theme: 'onyx', paper: 'A4', showLogo: true, showTerms: true, showSig: true, prefix: { receipt: 'FTA', salary: 'FTA-SAL' } });
+  const LOOK0 = () => ({ theme: 'ivory', themeV: 2, paper: 'A4', showLogo: true, showTerms: true, showSig: true, prefix: { receipt: 'FTA', salary: 'FTA-SAL' } });
   let DB = { seq: {}, list: [], tpls: [], look: null, texts: { receipt: {}, salary: {} }, sig: '' };
   const SETREC = () => FTA.RCSET.find(x => x && x.id === 'main') || null;
   const listOf = doc => doc === 'salary' ? FTA.RCSAL : FTA.RCPT;
@@ -23115,6 +23318,8 @@ html[data-palette="premium"][data-theme="light"]:root:root:root:root:root:root:r
     const v = SETREC() || {};
     DB.seq = Object.assign({}, v.seq || {}); DB.tpls = Array.isArray(v.tpls) ? v.tpls.slice() : []; DB.sig = v.sig || '';
     DB.look = Object.assign(LOOK0(), JSON.parse(JSON.stringify(v.look || {}))); DB.look.prefix = Object.assign(LOOK0().prefix, DB.look.prefix || {});
+    /* Ivory & Gold is the academy's standard paper. A look saved before this default existed (no themeV) moves to it once; any later pick sticks. */
+    if (!DB.look.themeV) { DB.look.theme = 'ivory'; DB.look.themeV = 2; }
     DB.texts = Object.assign({ receipt: {}, salary: {} }, JSON.parse(JSON.stringify(v.texts || {})));
     DB.list = FTA.RCPT.concat(FTA.RCSAL).filter(r => r && r.no && r.d).sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   }
@@ -23166,7 +23371,7 @@ html[data-palette="premium"][data-theme="light"]:root:root:root:root:root:root:r
   /* ---------------------------------------------------------------- editable texts (owner's idea): defaults per document */
   const TX = {
     receipt: { title: 'PAYMENT RECEIPT', l_no: 'Receipt No', l_date: 'Date', h_info: 'Student Information', h_pay: 'Payment Details', l_grade: 'Grade / Class', l_guardian: 'Guardian', l_phone: 'Phone', l_id: 'ID', l_period: 'Billing month', l_time: 'Billing time', l_method: 'Method', l_txn: 'Transaction ID', l_by: 'Received by', th_sl: 'SL', th_desc: 'Course Description / Subjects', th_months: 'Months', th_rate: 'Rate', th_amt: 'Amount', l_sub: 'Subtotal', l_total: 'Total payable', l_paid: 'AMOUNT PAID', l_due: 'BALANCE DUE', l_adv: 'ADVANCE', l_words: 'In words:', h_notes: 'Notes', h_terms: 'Terms & Conditions', t1: 'Fees are due in advance by the 7th of each month.', t2: 'Sessions may pause if fees are unpaid after the 7th.', t3: 'Paid fees are non-refundable and non-transferable.', t4: 'Sessions cancelled with notice are rescheduled within the month.', t5: 'Please join on time; sessions end as scheduled.', t6: 'Keep this receipt as proof of payment.', thanks: 'Thank you for learning with us', sig_title: 'Authorised Signature', sig_org: 'Final Touch Academy' },
-    salary: { title: 'SALARY RECEIPT', l_no: 'Slip No', l_date: 'Date', h_info: 'Teacher Information', h_pay: 'Payment Details', l_id: 'Teacher ID', l_desig: 'Designation', l_subj: 'Subject(s)', l_phone: 'Phone', l_period: 'Salary month', l_time: 'Payment time', l_method: 'Method', l_txn: 'Transaction ID', l_acct: 'Account / Wallet', h_pkg: 'Fixed Salary Package', l_pkgamt: 'Monthly Package Amount', th_sl: 'SL', th_stu: 'Student', th_grade: 'Grade', th_subj: 'Subject', th_share: 'Amount', l_gross: 'Gross salary', l_total: 'Net payable', l_paid: 'AMOUNT PAID', l_due: 'BALANCE DUE', l_adv: 'ADVANCE', l_words: 'In words:', h_cert: 'Certification', h_notes: 'Notes', h_terms: 'Remarks', t1: 'This is a computer-generated salary document of Final Touch Academy.', t2: 'Salary details are confidential between the academy and the teacher.', t3: 'Please report any discrepancy within 7 days of receiving this slip.', t4: '', t5: '', t6: '', thanks: '', sig_title: 'Accounts Head', sig_org: 'Final Touch Academy' }
+    salary: { title: 'SALARY RECEIPT', l_no: 'Slip No', l_date: 'Date', h_info: 'Mentor Information', h_pay: 'Payment Details', l_id: 'Mentor ID', l_desig: 'Designation', l_subj: 'Subject(s)', l_phone: 'Phone', l_period: 'Salary month', l_time: 'Payment time', l_method: 'Method', l_txn: 'Transaction ID', l_acct: 'Account / Wallet', h_pkg: 'Fixed Salary Package', l_pkgamt: 'Monthly Package Amount', th_sl: 'SL', th_stu: 'Student', th_grade: 'Grade', th_subj: 'Subject', th_share: 'Amount', l_gross: 'Gross salary', l_total: 'Net payable', l_paid: 'AMOUNT PAID', l_due: 'BALANCE DUE', l_adv: 'ADVANCE', l_words: 'In words:', h_cert: 'Certification', h_notes: 'Notes', h_terms: 'Remarks', t1: 'This is a computer-generated salary document of Final Touch Academy.', t2: 'Salary details are confidential between the academy and the mentor.', t3: 'Please report any discrepancy within 7 days of receiving this slip.', t4: '', t5: '', t6: '', thanks: '', sig_title: 'Accounts Head', sig_org: 'Final Touch Academy' }
   };
   const tx = (doc, k, texts) => { const T = texts || DB.texts[doc] || {}; return T[k] != null ? T[k] : (TX[doc][k] != null ? TX[doc][k] : ''); };
 
@@ -23528,8 +23733,8 @@ td.qty{width:80px}td.rate{width:120px}
 <div class="web">${E(ORGV.email || 'finaltouchacademyfta@gmail.com')}<br/>${E(ORGV.web || 'finaltouch.academy')}</div></div></div>
 <div class="body"><div class="wm" aria-hidden="true">${logo ? `<img src="${logo}" alt=""/>` : ''}</div><div class="ribbon"><span class="tag">${E((doc === 'salary' ? 'SALARY SLIP' : (T('title', 'span', 'rt').replace(/<[^>]+>/g, '').trim() || 'PAYMENT RECEIPT')).toUpperCase())}</span></div><div class="cards"><div class="card">${T('h_info', 'h3')}`;
     /* who */
-    h += `<div class="big">${ed ? V('name', d.name, { ph: doc === 'salary' ? 'Teacher name' : (d.kind === 'guardian' ? 'Guardian name' : d.kind === 'other' ? 'Name / organisation' : 'Student name'), al: 'Name' }) : E(d.name)}</div>`;
-    if (doc === 'salary') h += F('l_id', 'idno', d.idno, { ph: 'Optional' }) + F('l_desig', 'designation', d.designation, { ph: 'e.g. Subject Teacher' }) + F('l_subj', 'subjects', d.subjects, { ph: 'Optional' }) + F('l_phone', 'phone', d.phone, { ph: 'Optional', al: 'Phone' });
+    h += `<div class="big">${ed ? V('name', d.name, { ph: doc === 'salary' ? 'Mentor name' : (d.kind === 'guardian' ? 'Guardian name' : d.kind === 'other' ? 'Name / organisation' : 'Student name'), al: 'Name' }) : E(d.name)}</div>`;
+    if (doc === 'salary') h += F('l_id', 'idno', d.idno, { ph: 'Optional' }) + F('l_desig', 'designation', d.designation, { ph: 'e.g. Subject Mentor' }) + F('l_subj', 'subjects', d.subjects, { ph: 'Optional' }) + F('l_phone', 'phone', d.phone, { ph: 'Optional', al: 'Phone' });
     else h += F('l_grade', 'grade', d.grade, { ph: d.kind === 'mentor' ? 'Subjects' : 'e.g. Grade 7' }) + (d.kind === 'other' ? '' : F('l_id', 'idno', d.idno, { ph: 'Optional' })) + (d.kind === 'mentor' || d.kind === 'other' ? '' : F('l_guardian', 'guardian', d.guardian, { ph: d.kind === 'guardian' ? 'Student name' : 'Optional' })) + F('l_phone', 'phone', d.phone, { ph: 'Optional', al: 'Phone' });
     h += `</div><div class="card">${T('h_pay', 'h3')}`;
     h += `<div class="f">${T('l_period', 'span', 'lb')}<span class="cl">:</span>${ed ? `<span class="period"><select data-f="pFrom" aria-label="From month">${periodOptions(d.pFrom)}</select><span>to</span><select data-f="pTo" aria-label="To month">${periodOptions(d.pTo, true)}</select></span>` : `<span class="v">${E(periodText(d))}</span>`}</div>`;
@@ -23539,7 +23744,7 @@ td.qty{width:80px}td.rate{width:120px}
     h += `</div></div>`;
     /* lines */
     if (doc === 'salary' && d.mode === 'fixed') {
-      h += `<div class="pkg"><div class="l">${T('h_pkg', 'span', 'tag')}<div class="pn">${ed ? V('pkg.name', d.pkg.name, { ph: 'Package name, e.g. Senior Teacher Monthly Package' }) : E(d.pkg.name || 'Monthly Fixed Salary Package')}</div><div class="pd">${ed ? V('pkg.desc', d.pkg.desc, { ph: 'What it covers, e.g. all assigned one-to-one sessions' }) : E(d.pkg.desc)}</div></div><div class="r">${T('l_pkgamt', 'small')}<b>${ed ? V('pkg.amt', d.pkg.amt, { type: 'number', ph: '0', al: 'Package amount' }) : E(plain(k.sub, c))} <span style="font-size:13px">${E(c)}</span></b></div></div>`;
+      h += `<div class="pkg"><div class="l">${T('h_pkg', 'span', 'tag')}<div class="pn">${ed ? V('pkg.name', d.pkg.name, { ph: 'Package name, e.g. Senior Mentor Monthly Package' }) : E(d.pkg.name || 'Monthly Fixed Salary Package')}</div><div class="pd">${ed ? V('pkg.desc', d.pkg.desc, { ph: 'What it covers, e.g. all assigned one-to-one sessions' }) : E(d.pkg.desc)}</div></div><div class="r">${T('l_pkgamt', 'small')}<b>${ed ? V('pkg.amt', d.pkg.amt, { type: 'number', ph: '0', al: 'Package amount' }) : E(plain(k.sub, c))} <span style="font-size:13px">${E(c)}</span></b></div></div>`;
     } else if (doc === 'salary') {
       h += `<table><thead><tr><th>${T('th_sl')}</th><th>${T('th_stu')}</th><th>${T('th_grade')}</th><th>${T('th_subj')}</th><th class="r">${T('th_share')} (${E(c)})</th>${ed ? '<th class="rm"></th>' : ''}</tr></thead><tbody>`;
       const rows = ed ? d.students : d.students.filter(s => s.name || Number(s.share));
@@ -23597,7 +23802,7 @@ td.qty{width:80px}td.rate{width:120px}
   /* ---------------------------------------------------------------- validation */
   function validate(d) {
     const e = {}, k = calc(d), num = v => Number(String(v == null ? '' : v).replace(/,/g, ''));
-    if (!(d.name || '').trim()) e.name = 'Write ' + (d.doc === 'salary' ? 'the teacher\'s name' : 'who this receipt is for');
+    if (!(d.name || '').trim()) e.name = 'Write ' + (d.doc === 'salary' ? 'the mentor\'s name' : 'who this receipt is for');
     if (!d.date) e.date = 'Choose a date';
     if (d.pTo && d.pTo < d.pFrom) e.pTo = '"To" month is before "from" month';
     if (k.total <= 0) e.amount = d.doc === 'salary' ? 'Enter the salary amount' : 'Enter an amount';
@@ -23633,7 +23838,7 @@ td.qty{width:80px}td.rate{width:120px}
     const due = d.pid && doc === 'receipt' && d.kind !== 'mentor' ? G(() => studentDue(d.pid)) : null;
     const stu = d.kind === 'mentor' ? 'mentor' : 'student';
     return `<aside class="rm-side">
-      <section class="card rm-box"><h4>${doc === 'salary' ? 'Teacher' : 'Receipt for'}</h4>
+      <section class="card rm-box"><h4>${doc === 'salary' ? 'Mentor' : 'Receipt for'}</h4>
         ${doc === 'receipt' ? `<div class="rm-seg" role="tablist">${KINDS.map(k => `<button type="button" role="tab" aria-selected="${d.kind === k[0]}" class="${d.kind === k[0] ? 'on' : ''}" onclick="FTA_RECEIPT.kind('${k[0]}')">${k[1]}</button>`).join('')}</div>` : ''}
         ${list.length ? `<label class="rm-l">Find ${stu}<input list="rm-people" placeholder="Name or ID…" value="${E(d.pid ? d.pid + ' · ' + ((list.find(p => p.id === d.pid) || {}).name || '') : '')}" onchange="FTA_RECEIPT.pick(this.value)"><datalist id="rm-people">${list.map(p => `<option value="${E(p.id + ' · ' + p.name)}">${E((p.grade || '') + (p.st && p.st !== 'Active' ? ' · ' + p.st : ''))}</option>`).join('')}</datalist></label>` : `<p class="rm-hint">Type the name and details straight on the receipt.</p>`}
         ${d.pid && doc === 'receipt' && d.kind !== 'mentor' ? `<button type="button" class="btn s" onclick="FTA_RECEIPT.fillEnrol()">${icon('programmes')}Fill subjects &amp; fees from enrolments</button>${due != null ? `<p class="rm-hint">Current due in the app: <b>${E(money(Math.round(due * 100), 'BDT'))}</b></p>` : ''}` : ''}
@@ -23690,7 +23895,7 @@ td.qty{width:80px}td.rate{width:120px}
     const mine = DB.tpls.filter(t => can(modOf(t.doc), 'v'));
     return `<div class="card rm-tpl"><header><div><h3>Templates</h3><p>Save the current layout, lines, look and texts, then start from it in one click.</p></div>${can(modOf(RM.doc), 'e') ? `<button type="button" class="btn p" onclick="FTA_RECEIPT.tplSave()">${icon('plus')}Save current as template</button>` : ''}</header>
     ${mine.length ? `<div class="rm-tgrid">${mine.map(t => { const i = DB.tpls.indexOf(t), th = THEMES[t.look.theme] || THEMES.onyx; return `<article><i style="background:linear-gradient(135deg,${th[2]},${th[1]});border-color:${th[3]}"></i><div><b>${E(t.name)}</b><small>${t.doc === 'salary' ? 'Salary slip' : 'Receipt'} · ${E(th[0])} · ${E(t.d.cur)}</small></div><div class="rm-ra"><button type="button" class="btn s" onclick="FTA_RECEIPT.tplUse(${i})">Use</button>${can(modOf(t.doc), 'e') ? `<button type="button" class="btn s" onclick="FTA_RECEIPT.tplDel(${i})">Delete</button>` : ''}</div></article>`; }).join('')}</div>`
-      : `<div class="rm-empty">${icon('doc')}<b>No templates yet</b><p>Example: "Admission · 3 subjects" or "Senior teacher package".</p></div>`}</div>`;
+      : `<div class="rm-empty">${icon('doc')}<b>No templates yet</b><p>Example: "Admission · 3 subjects" or "Senior mentor package".</p></div>`}</div>`;
   }
   function pageHTML() {
     const n = DB.list.filter(r => can(modOf(r.d.doc), 'v')).length;
@@ -23845,7 +24050,7 @@ td.qty{width:80px}td.rate{width:120px}
     },
     packApply() { const d = D(), v = $id('rm-packv'), c = d.cur, total = toMinor(v ? v.value : '', c), n = d.items.length; if (total <= 0) { msg('Enter the package price per month.', true); return; } const share = Math.floor(total / n); d.items.forEach((it, i) => { const m = i === n - 1 ? total - share * (n - 1) : share; it.rate = String(m / unit(c)); if (!Number(it.qty)) it.qty = '1'; }); RM.pack = ''; msg('Package applied: ' + money(total, c) + ' per month shared across ' + n + ' line' + (n > 1 ? 's' : '') + '.'); redraw(); },
     packCancel() { RM.pack = ''; redraw(); },
-    look(k, v) { if (!guard(RM.doc, 'e', 'change the look')) return; DB.look[k] = v; save(); redraw(); },
+    look(k, v) { if (!guard(RM.doc, 'e', 'change the look')) return; DB.look[k] = v; if (k === 'theme') DB.look.themeV = 2; save(); redraw(); },
     sigOn(v) { D().sigOn = !!v; redraw(); },
     setNext(v) {
       if (!guard(RM.doc, 'e', 'change numbering')) return; const doc = RM.doc, y = (D().date || todayISO()).slice(0, 4), m = String(v).trim().toUpperCase().match(/^([A-Z0-9-]+?)-(\d{4})-(\d{1,6})$/);
@@ -26810,6 +27015,31 @@ FTA_BNX.add({
   "Choose mentor": "মেন্টর বাছুন",
   "Choose a mentor for each subject": "প্রতিটি বিষয়ের জন্য মেন্টর বাছুন"
 });
+
+</script>
+<script data-ui="zzM-fixes.js">
+/* FTA · zzM — one word for one thing: the academy says "Mentor", never "Teacher".
+   Every screen, popup, toast, tooltip and placeholder passes through the translator; in English mode the
+   word is switched there, so no page has to be edited and nothing stored changes (codes such as FTA-T04,
+   saved data, permissions and Bangla mode are untouched). Text the owner has retyped in Settings → Text is left as written. */
+(function () {
+  'use strict';
+  if (typeof tr !== 'function') return;
+  const MAP = [[/\bTEACHERS\b/g, 'MENTORS'], [/\bTEACHER\b/g, 'MENTOR'], [/\bTeachers\b/g, 'Mentors'], [/\bTeacher\b/g, 'Mentor'], [/\bteachers\b/g, 'mentors'], [/\bteacher\b/g, 'mentor']];
+  const mentorize = t => /teacher/i.test(t) ? MAP.reduce((o, m) => o.replace(m[0], m[1]), t) : t;
+  const base = tr;
+  tr = function (t) {
+    const o = base.apply(this, arguments);
+    if (typeof o !== 'string' || typeof LANG === 'undefined' || LANG !== 'en') return o;
+    try { if (typeof OVR !== 'undefined' && OVR.t && OVR.t[t] != null) return o; } catch (e) { }
+    return mentorize(o);
+  };
+  window.FTA = window.FTA || {}; window.FTA.mentorize = mentorize;
+  try { if (typeof txAll === 'function') txAll(); } catch (e) { }
+
+  /* "last 1 month" (singular) needs its own Bangla line, the dictionary only knew "last # months" */
+  try { if (window.FTA_BNX) FTA_BNX.add({ 'Billed income against fees, salaries and costs · last # month': 'ফি, বেতন ও খরচের বিপরীতে বিল করা আয় · গত # মাস' }); } catch (e) { }
+})();
 
 </script>
 </body></html>

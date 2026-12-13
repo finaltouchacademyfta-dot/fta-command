@@ -5110,7 +5110,7 @@ const DOC_L = {
 
 /* ---------- document settings (Settings → Documents) ---------- */
 const DOC_DEFAULT = {
-  style: { accent: 'gold', head: 'dark', lang: 'en', words: 'en', cur: 'after', digits: 'en', paper: 'A4', qr: true, stamp: true, logo: 'l' },
+  style: { accent: 'gold', head: 'ivory', headV: 2, lang: 'en', words: 'en', cur: 'after', digits: 'en', paper: 'A4', qr: true, stamp: true, logo: 'l' },
   head: { name: 'Final Touch Academy', tag: 'Learning Made Easy', address: 'Head Office : 9/15, Junayed Complex,\nDelta Mor, Rajashon Road,\nSavar-1340, Dhaka', phones: '+880 18055-27905, +880 18055-14067', email: 'finaltouchacademyfta@gmail.com', web: 'finaltouch.academy' },
   texts: {},
   terms: {
@@ -5148,6 +5148,8 @@ function DS() {
   if (s.show) Object.keys(d.show).forEach(k => { if (s.show[k]) Object.assign(d.show[k], s.show[k]); });
   if (typeof s.howpay === 'string') d.howpay = s.howpay;
   if (typeof s.desig === 'string') d.desig = s.desig;
+  /* Ivory & Gold is the academy's standard paper. A letterhead saved before this default existed (no headV) moves to it once; any later pick sticks. */
+  if (!d.style.headV || d.style.headV < 2) { d.style.head = 'ivory'; d.style.headV = 2; }
   if (DOC_VIEWING && DOC_VIEW_LANG) d.style.lang = DOC_VIEW_LANG;
   if (d.style.lang === 'bn') {                /* a Bangla paper: Bangla defaults wherever the owner has not written their own */
     d.style.words = 'bn';
@@ -5293,6 +5295,62 @@ const DOC_CSS = `.fd.fd-lang-bn *{letter-spacing:0!important}
 .fd.edit [data-dt],.fd.edit [data-dh]{outline:1px dashed rgba(184,137,46,.75);outline-offset:2px;border-radius:3px;cursor:text}
 .fd.edit [data-dt]:hover,.fd.edit [data-dh]:hover{background:rgba(236,201,120,.22)}
 .fd.edit [data-dt]:focus,.fd.edit [data-dh]:focus{outline:2px solid var(--fa);background:rgba(236,201,120,.3)}
+/* ===== Ivory & Gold: the academy's standard paper (same look as the Receipt Maker) ===== */
+.fd[data-head="ivory"]{background-color:#FFFDF8;border:2px solid var(--fa);border-radius:12px;padding:0 52px 40px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='none' stroke='%23B8892E' stroke-width='1.6' stroke-linecap='round'><path d='M4 20V6h14'/><path d='M4 12h8'/><path d='M12 4v8'/><circle cx='6' cy='6' r='1.4' fill='%23B8892E'/><path d='M20 6c3 0 6 0 9 2' opacity='.6'/><path d='M6 20c0 3 0 6 2 9' opacity='.6'/></g></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='translate(64,0) scale(-1,1)' fill='none' stroke='%23B8892E' stroke-width='1.6' stroke-linecap='round'><path d='M4 20V6h14'/><path d='M4 12h8'/><path d='M12 4v8'/><circle cx='6' cy='6' r='1.4' fill='%23B8892E'/><path d='M20 6c3 0 6 0 9 2' opacity='.6'/><path d='M6 20c0 3 0 6 2 9' opacity='.6'/></g></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='translate(0,64) scale(1,-1)' fill='none' stroke='%23B8892E' stroke-width='1.6' stroke-linecap='round'><path d='M4 20V6h14'/><path d='M4 12h8'/><path d='M12 4v8'/><circle cx='6' cy='6' r='1.4' fill='%23B8892E'/><path d='M20 6c3 0 6 0 9 2' opacity='.6'/><path d='M6 20c0 3 0 6 2 9' opacity='.6'/></g></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='translate(64,64) scale(-1,-1)' fill='none' stroke='%23B8892E' stroke-width='1.6' stroke-linecap='round'><path d='M4 20V6h14'/><path d='M4 12h8'/><path d='M12 4v8'/><circle cx='6' cy='6' r='1.4' fill='%23B8892E'/><path d='M20 6c3 0 6 0 9 2' opacity='.6'/><path d='M6 20c0 3 0 6 2 9' opacity='.6'/></g></svg>");
+  background-repeat:no-repeat;background-size:64px 64px;background-position:left 14px top 14px,right 14px top 14px,left 14px bottom 14px,right 14px bottom 14px}
+.fd[data-head="ivory"]::after{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--fa) 55%,transparent);border-radius:8px;pointer-events:none}
+.fd[data-head="ivory"] .fd-top{margin:0 0 16px;padding:36px 0 0;background:transparent;border:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.fd[data-head="ivory"] .fd-logo{order:1}.fd[data-head="ivory"] .fd-co{order:2;color:var(--fad);text-align:center}.fd[data-head="ivory"] .fd-meta{order:3}
+.fd[data-head="ivory"] .fd-logo img{height:92px;max-width:200px;-webkit-mask-image:none;mask-image:none;border-radius:0}
+.fd[data-head="ivory"][data-logo="m"] .fd-logo img{height:76px}.fd[data-head="ivory"][data-logo="s"] .fd-logo img{height:60px}
+.fd[data-head="ivory"][data-logo="off"] .fd-top{padding-top:30px}
+.fd[data-head="ivory"] .fd-co .cn{font-size:27px;font-weight:700;letter-spacing:.12em;color:var(--fad);margin-top:6px;line-height:1.1}
+.fd[data-head="ivory"] .fd-co .ct{font:italic 500 13px/1.2 "Cormorant Garamond","Times New Roman",serif;letter-spacing:.14em;text-transform:none;color:var(--fad);margin:5px 0 0}
+.fd[data-head="ivory"] .fd-co .ca{display:none}
+.fd[data-head="ivory"] .fd-co::after{content:"";display:block;width:62%;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--fa) 20%,var(--fa) 80%,transparent)}
+.fd[data-head="ivory"] .fd-meta{width:100%;margin-top:12px;color:var(--fi);text-align:center;display:flex;flex-direction:column;align-items:center}
+.fd[data-head="ivory"] .fd-meta .mr{order:1;justify-content:center;gap:12px}
+.fd[data-head="ivory"] .fd-meta .mr small{font:italic 600 13.5px "Cormorant Garamond",Georgia,serif;color:var(--fad)}
+.fd[data-head="ivory"] .fd-meta .mr b{color:var(--fi)}
+.fd[data-head="ivory"] .fd-meta .ct2{display:none}
+.fd[data-head="ivory"] .fd-meta .tt{order:2;display:flex;align-items:center;justify-content:center;width:100%;margin:16px 0 2px;font-size:18px;font-weight:700;letter-spacing:.32em;color:var(--fad)}
+.fd[data-head="ivory"] .fd-meta .tt::before,.fd[data-head="ivory"] .fd-meta .tt::after{content:"";flex:1;height:1px}
+.fd[data-head="ivory"] .fd-meta .tt::before{background:linear-gradient(90deg,transparent,var(--fa))}
+.fd[data-head="ivory"] .fd-meta .tt::after{background:linear-gradient(90deg,var(--fa),transparent)}
+.fd[data-head="ivory"] .fd-meta .tt>span[data-dt]{padding:9px 34px 9px 38px;border:2px solid var(--fa);background:#FFFDF8;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);margin:0 14px}
+.fd[data-head="ivory"] .fd-meta .tt .fd-bn{display:inline;margin:0 0 0 8px;font-size:12px;letter-spacing:0}
+.fd[data-head="ivory"] .fd-card{background:#FFFDF8;border:1px solid var(--fl);border-radius:8px;padding:0 0 12px}
+.fd[data-head="ivory"] .fd-card h3{margin:0 0 10px;padding:10px 16px;background:transparent;color:var(--fad);border-bottom:1px solid var(--fa);letter-spacing:.24em}
+.fd[data-head="ivory"] .fd-card>:not(h3){margin-left:16px;margin-right:16px}
+.fd[data-head="ivory"] .fd-card .big{font-family:Cinzel,Georgia,serif;font-size:16px;color:var(--fi)}
+.fd[data-head="ivory"] .fd-card .f small{font:italic 600 14px "Cormorant Garamond",Georgia,serif;color:var(--fad)}
+.fd[data-head="ivory"] .fd-card .f i{color:var(--fad)}.fd[data-head="ivory"] .fd-card .f b{color:var(--fi)}
+.fd[data-head="ivory"] thead th{background:var(--fs);color:var(--fad);font-family:Cinzel,Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-top:1.5px solid var(--fa);border-bottom:1.5px solid var(--fa);border-radius:0;padding:11px 12px}
+.fd[data-head="ivory"] tbody td{border-bottom:1px solid var(--fl)}
+.fd[data-head="ivory"] tbody tr:nth-child(even) td{background:transparent}
+.fd[data-head="ivory"] tfoot td{border-top:1.5px solid var(--fa)}
+.fd[data-head="ivory"] .fd-pkg{background:#FFFDF8;color:var(--fi);border:1.5px solid var(--fa)}
+.fd[data-head="ivory"] .fd-pkg .bd{background:var(--fa);color:#FFFDF8}.fd[data-head="ivory"] .fd-pkg .nm,.fd[data-head="ivory"] .fd-pkg .r small,.fd[data-head="ivory"] .fd-pkg .r b{color:var(--fad)}
+.fd[data-head="ivory"] .fd-pkg .ds{color:var(--fm)}.fd[data-head="ivory"] .fd-pkg .r{background:var(--fs);border-left:1px solid var(--fl)}
+.fd[data-head="ivory"] .fd-ver .vt b{color:var(--fad)}
+.fd[data-head="ivory"] .fd-t.tot{border-top:1px solid var(--fl);color:var(--fad)}
+.fd[data-head="ivory"] .fd-t.bar{background:transparent;color:var(--fad);border:1.5px solid var(--fa);border-radius:8px 8px 0 0}
+.fd[data-head="ivory"] .fd-t.bar.solo{border-radius:8px}.fd[data-head="ivory"] .fd-t.bar span:last-child{color:var(--fad)}
+.fd[data-head="ivory"] .fd-t.due{background:transparent;color:var(--fbad);border:0;border-top:1px dashed var(--fl);border-radius:0}
+.fd[data-head="ivory"] .fd-t.due.adv{color:var(--fok)}.fd[data-head="ivory"] .fd-t.due.sep{border-radius:0}
+.fd[data-head="ivory"] .fd-words{background:var(--fs);border:1px solid var(--fl);font:italic 500 14px "Cormorant Garamond",Georgia,serif}
+.fd[data-head="ivory"] .fd-words b{font:700 12.5px Inter,sans-serif;font-style:normal;color:var(--fad)}
+.fd[data-head="ivory"] .fd-box{background:#FFFDF8;border-color:var(--fl);border-left-color:var(--fa)}
+.fd[data-head="ivory"] .fd-bottom{border-top:1px dashed var(--fl)}
+.fd[data-head="ivory"] .fd-pol{border-left-width:2px}
+.fd[data-head="ivory"] .fd-sign .th{font:italic 600 15px "Cormorant Garamond",Georgia,serif;color:var(--fad)}
+.fd[data-head="ivory"] .fd-sign .sl2{border-top:1px solid var(--fa)}
+.fd[data-head="ivory"] .fd-signs div::before{border-top:1px solid var(--fa)}
+.fd[data-head="ivory"] .fd-foot{border-top:1px solid var(--fl);color:var(--fad);font:italic 500 12px "Cormorant Garamond",Georgia,serif}
+.fd[data-head="ivory"] .fd-rh{border-bottom:1.5px solid var(--fa)}
+.fd[data-head="ivory"].rep .fd-top{padding-top:30px}.fd[data-head="ivory"].rep .fd-logo img{height:74px}
+.fd[data-head="ivory"] .fd-kp div{background:#FFFDF8}
 `;
 /* the paper lives in a shadow root, so the app's own styles never leak in (preview = print = image) */
 function mountPaper(host, html) {
@@ -5921,7 +5979,7 @@ function setDocs() {
   const colors = `<div class="dz-sw">${Object.keys(ACCENTS).map(a => `<button type="button" title="${esc(ACCENTS[a][0])}" class="${S.style.accent === a ? 'on' : ''}" ${ro} onclick="dzStyle('accent','${a}')" style="--a:${ACCENTS[a][1]};--k:${ACCENTS[a][6]}"><i></i><span>${esc(ACCENTS[a][0])}</span></button>`).join('')}</div>`;
   const style = `<details class="dz-g" open><summary>${ic('settings')}ডিজাইন ও ভাষা</summary>
     ${fld('রঙ', colors)}
-    <div class="grid g2">${fld('Letterhead', segRow('head', [['dark', 'কালো (FTA)'], ['light', 'সাদা']]))}${fld('লোগো', segRow('logo', [['l', 'বড়'], ['m', 'মাঝারি'], ['s', 'ছোট'], ['off', 'নেই']]))}
+    <div class="grid g2">${fld('Letterhead', segRow('head', [['ivory', 'Ivory & Gold'], ['dark', 'কালো (FTA)'], ['light', 'সাদা']]))}${fld('লোগো', segRow('logo', [['l', 'বড়'], ['m', 'মাঝারি'], ['s', 'ছোট'], ['off', 'নেই']]))}
     ${fld('লেখার ভাষা', segRow('lang', [['en', 'English'], ['bn', 'বাংলা'], ['both', 'দুটো']]))}${fld('কথায় টাকা', segRow('words', [['en', 'English'], ['bn', 'বাংলা'], ['both', 'দুটো']]))}
     ${fld('টাকা দেখানো', segRow('cur', [['after', '3,500 BDT'], ['sym', '৳ 3,500'], ['tk', 'Tk 3,500']]))}${fld('সংখ্যা', segRow('digits', [['en', '123'], ['bn', '১২৩']]))}
     ${fld('কাগজ', segRow('paper', [['A4', 'A4'], ['A5', 'A5 (ছোট)'], ['Letter', 'Letter']]))}${fld('নিরাপত্তা', `<div class="seg sm">${sw(S.style.qr, 'QR verify', `dzStyle('qr',${!S.style.qr})`)}${sw(S.style.stamp, 'PAID stamp', `dzStyle('stamp',${!S.style.stamp})`)}</div>`)}</div></details>`;
@@ -5967,7 +6025,7 @@ function dzMount() {
 const S_lang = () => DS().style.lang;
 const dzCopy = () => { const s = JSON.parse(JSON.stringify(DOCSET || {})); ['style', 'head', 'texts', 'terms', 'notes', 'show', 'sign'].forEach(k => { s[k] = s[k] || {}; }); return s; };
 function dzCommit(s, msg, keep) { if (!isOwner()) { toast('শুধু Owner বদলাতে পারেন'); return; } docSaveSettings(s); if (ST.page === 'settings' && !keep) { const y = window.scrollY; render(); window.scrollTo(0, y); } if (msg) toast(msg); }
-function dzStyle(k, v) { const s = dzCopy(); s.style[k] = v; dzCommit(s); }
+function dzStyle(k, v) { const s = dzCopy(); s.style[k] = v; if (k === 'head') s.style.headV = 2; dzCommit(s); }
 function dzHead(k, v, keep) { const s = dzCopy(); s.head[k] = String(v || '').slice(0, k === 'address' ? 400 : 160); dzCommit(s, 'Save হয়েছে', keep); }
 function dzShow(kind, k, on) { const s = dzCopy(); s.show[kind] = Object.assign({}, DS().show[kind], s.show[kind], { [k]: on ? 1 : 0 }); dzCommit(s); }
 function dzSet(k, v) { const s = dzCopy(); s[k] = String(v || '').slice(0, 400); dzCommit(s, 'Save হয়েছে'); }
@@ -7569,8 +7627,9 @@ PAGES['mn-salary'] = () => {
   const cur = PAYROLL[CUR] || { items: [], status: '—' };
   const rows = MENTORS.map(m => { const it = cur.items.find(i => i.mentor === m.id), net = sum(Object.keys(PAYROLL), k => (PAYROLL[k].items.find(i => i.mentor === m.id) || { net: 0 }).net), paid = sum(PRPAY.filter(p => p.mentor === m.id && !p.void), p => p.amt), last = PRPAY.filter(p => p.mentor === m.id && !p.void).sort((a, b) => a.date < b.date ? 1 : -1)[0]; return { m, cur: it ? it.net : 0, net, paid, due: Math.max(0, net - paid), last }; });
   const L = PRPAY.filter(p => SCH.SL.men === 'All' || p.mentor === SCH.SL.men).sort((a, b) => a.date < b.date ? 1 : -1), ed = SCH.can('salary', 'e') || ST.role === 'Owner';
-  SCH.page(ed ? SCH.btn('Record a salary payment', 'SCH.salForm()', { cls: 'p', icon: 'plus' }) : '', '', `<div class="kpis">${SCH.kpi({ basis: 'Period', label: mlab(CUR) + ' salaries', icon: 'payroll', value: money(sum(rows, r => r.cur)), sub: 'Payroll status: ' + cur.status, lead: true })}${SCH.kpi({ basis: 'All time', label: 'Paid to mentors', icon: 'check', value: money(sum(rows, r => r.paid)), tone: 'ok' })}${SCH.kpi({ basis: 'As of', label: 'Still due', icon: 'alert', value: money(sum(rows, r => r.due)), tone: 'bad' })}${SCH.kpi({ label: 'Mentors', icon: 'mentors', value: dg(MENTORS.filter(m => m.status !== 'Inactive').length), tone: 'info' })}</div>
-  ${table([{ h: 'Mentor', c: 'ttl', f: r => person(r.m.name, MODELS[r.m.model] || '') }, { h: mlab(CUR), r: 1, f: r => money(r.cur) }, { h: 'Earned (all months)', r: 1, f: r => money(r.net) }, { h: 'Paid', r: 1, f: r => money(r.paid) }, { h: 'Due', r: 1, f: r => r.due ? `<b style="color:var(--bad)">${money(r.due)}</b>` : money(0) }, { h: 'Last paid', f: r => r.last ? fdate(r.last.date) + `<br><small class="sub">${money(r.last.amt)} · ${esc(accName(r.last.acct))}</small>` : '—' }, { h: 'Note', f: r => esc(r.m.notes || '') }], rows, { click: r => `SCH.SL.men='${r.m.id}';PAGES['mn-salary']()` })}
+  const cert = typeof V9Z !== 'undefined' && V9Z.ok();
+  SCH.page((cert ? SCH.btn('Salary certificate', 'V9Z.open()', { icon: 'award' }) : '') + (ed ? SCH.btn('Record a salary payment', 'SCH.salForm()', { cls: 'p', icon: 'plus' }) : ''), '', `<div class="kpis">${SCH.kpi({ basis: 'Period', label: mlab(CUR) + ' salaries', icon: 'payroll', value: money(sum(rows, r => r.cur)), sub: 'Payroll status: ' + cur.status, lead: true })}${SCH.kpi({ basis: 'All time', label: 'Paid to mentors', icon: 'check', value: money(sum(rows, r => r.paid)), tone: 'ok' })}${SCH.kpi({ basis: 'As of', label: 'Still due', icon: 'alert', value: money(sum(rows, r => r.due)), tone: 'bad' })}${SCH.kpi({ label: 'Mentors', icon: 'mentors', value: dg(MENTORS.filter(m => m.status !== 'Inactive').length), tone: 'info' })}</div>
+  ${table([{ h: 'Mentor', c: 'ttl', f: r => person(r.m.name, MODELS[r.m.model] || '') }, { h: mlab(CUR), r: 1, f: r => money(r.cur) }, { h: 'Earned (all months)', r: 1, f: r => money(r.net) }, { h: 'Paid', r: 1, f: r => money(r.paid) }, { h: 'Due', r: 1, f: r => r.due ? `<b style="color:var(--bad)">${money(r.due)}</b>` : money(0) }, { h: 'Last paid', f: r => r.last ? fdate(r.last.date) + `<br><small class="sub">${money(r.last.amt)} · ${esc(accName(r.last.acct))}</small>` : '—' }, { h: 'Note', f: r => esc(r.m.notes || '') }].concat(cert ? [{ h: '', c: 'act', f: r => `<div class="row" style="justify-content:flex-end">${SCH.btn('Certificate', `event.stopPropagation();V9Z.open('${r.m.id}')`, { cls: 's', icon: 'award' })}</div>` }] : []), rows, { click: r => `SCH.SL.men='${r.m.id}';PAGES['mn-salary']()` })}
   ${SCH.card('Salary payments', (SCH.SL.men === 'All' ? 'All mentors' : SCH.mName(SCH.SL.men)) + ' · ' + L.length + ' entries', `<div class="fbar" style="margin-bottom:10px">${fld('Mentor', `<select onchange="SCH.SL.men=this.value;PAGES['mn-salary']()">${opts([['All', 'All mentors']].concat(MENTORS.map(m => [m.id, m.name])), SCH.SL.men)}</select>`)}</div>${table([{ h: 'Date', f: p => fdate(p.date) }, { h: 'Mentor', c: 'ttl', f: p => `<b>${esc(menName(p.mentor))}</b><br><small class="sub">for ${mlab(p.month)}</small>` }, { h: 'Amount', r: 1, f: p => p.void ? `<s>${money(p.orig)}</s>` : `<b>${money(p.amt)}</b>` }, { h: 'Account', f: p => esc(accName(p.acct)) }, { h: 'Note', f: p => esc(p.note || '') + (p.void ? `<br>${pill('Reversed', 'p-n')}` : '') }, { h: '', c: 'act', f: p => ed && !p.void ? `<div class="row" style="gap:6px;justify-content:flex-end">${SCH.btn('Edit', `SCH.salForm('${p.id}')`, { cls: 's', icon: 'edit' })}${SCH.btn('Reverse', `SCH.salRev('${p.id}')`, { cls: 's bad' })}</div>` : '' }], L, { empty: 'No payments yet.' })}`)}`);
 };
 SCH.salForm = id => {
@@ -8301,7 +8360,7 @@ SCH.ccDash = () => {
   const stS = ['Active', 'Paused', 'Completed', 'Withdrawn'].concat(Object.keys(stc).filter(k => !stCol[k])).map(k => [k, stc[k] || 0, stCol[k] || 'var(--amethyst)', dg(stc[k] || 0)]);
   const row = document.createElement('div'); row.className = 'cc-an';
   row.innerHTML = `
-    <div class="card xcard"><div class="ch"><div><h2>Income vs expenses</h2><p>Billed income against fees, salaries and costs · last ${ms.length} months</p></div><button class="cc-link" type="button" onclick="go('reports')">Reports →</button></div>${XC.put(ie, 330)}${XC.legend(ie)}</div>
+    <div class="card xcard"><div class="ch"><div><h2>Income vs expenses</h2><p>Billed income against fees, salaries and costs · last ${ms.length} month${ms.length === 1 ? '' : 's'}</p></div><button class="cc-link" type="button" onclick="go('reports')">Reports →</button></div>${XC.put(ie, 330)}${XC.legend(ie)}</div>
     <div class="card xcard"><div class="ch"><div><h2>${esc(mlab(CUR))} collection</h2><p>How much of this month’s billing has come in</p></div><button class="cc-link" type="button" onclick="go('payments')">Payments →</button></div>
       <div class="xrate">${XC.gauge(rate, 'collected', rate >= 75 ? 'var(--emerald)' : rate >= 45 ? 'var(--d-accent)' : 'var(--ruby)')}
       <div class="xrate-f"><div class="xprog"><div><span>Collected</span><b class="num">${money(S.collection)}</b></div><div class="xbar"><i style="width:${Math.min(100, rate).toFixed(1)}%"></i></div><small>of ${money(S.revenue)} billed</small></div></div></div>
