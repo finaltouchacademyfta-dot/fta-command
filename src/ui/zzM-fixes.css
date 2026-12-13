@@ -11,3 +11,13 @@ body.fa-open #view .kpi{min-width:0}
 body.fa-open #view .kpi *{overflow-wrap:break-word;word-break:normal}
 html:root body.fa-open #view .cc-k{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))!important}
 @media (max-width:1799px){html:root body.fa-open #view :is(.cc-mid,.cc-ch){grid-template-columns:minmax(0,1fr)!important}}
+
+/* Big surfaces (tables, wide cards, banners) must not lift or scale on hover: the whole table jumped 5px and grew,
+   the rows moved under the mouse, and the edge flickered in and out of hover. They keep the gold edge only. Small tiles keep the lift. */
+@media (hover:hover) and (pointer:fine){
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(.tw,.card,.banner,.ph-card,.rs):hover{
+    transform:none!important;
+    box-shadow:inset 0 1px 0 var(--dp-hi),0 0 0 1px var(--dp-glow)!important;z-index:auto}
+}
+/* a click on a table row must not select the words in it */
+#view .tw tbody tr[onclick]{-webkit-user-select:none;user-select:none}

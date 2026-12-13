@@ -92,7 +92,7 @@
     DB.seq = Object.assign({}, v.seq || {}); DB.tpls = Array.isArray(v.tpls) ? v.tpls.slice() : []; DB.sig = v.sig || '';
     DB.look = Object.assign(LOOK0(), JSON.parse(JSON.stringify(v.look || {}))); DB.look.prefix = Object.assign(LOOK0().prefix, DB.look.prefix || {});
     /* Ivory & Gold is the academy's standard paper. A look saved before this default existed (no themeV) moves to it once; any later pick sticks. */
-    if (!DB.look.themeV) { DB.look.theme = 'ivory'; DB.look.themeV = 2; }
+    if (!((v.look || {}).themeV >= 2)) { DB.look.theme = 'ivory'; DB.look.themeV = 2; }   /* judged on the SAVED value */
     DB.texts = Object.assign({ receipt: {}, salary: {} }, JSON.parse(JSON.stringify(v.texts || {})));
     DB.list = FTA.RCPT.concat(FTA.RCSAL).filter(r => r && r.no && r.d).sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   }

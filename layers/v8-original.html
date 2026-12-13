@@ -5149,7 +5149,7 @@ function DS() {
   if (typeof s.howpay === 'string') d.howpay = s.howpay;
   if (typeof s.desig === 'string') d.desig = s.desig;
   /* Ivory & Gold is the academy's standard paper. A letterhead saved before this default existed (no headV) moves to it once; any later pick sticks. */
-  if (!d.style.headV || d.style.headV < 2) { d.style.head = 'ivory'; d.style.headV = 2; }
+  if (!(s.style && s.style.headV >= 2)) { d.style.head = 'ivory'; d.style.headV = 2; }   /* judged on the SAVED value: the default itself already says 2 */
   if (DOC_VIEWING && DOC_VIEW_LANG) d.style.lang = DOC_VIEW_LANG;
   if (d.style.lang === 'bn') {                /* a Bangla paper: Bangla defaults wherever the owner has not written their own */
     d.style.words = 'bn';
