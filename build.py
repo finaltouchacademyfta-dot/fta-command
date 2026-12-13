@@ -11,7 +11,7 @@ def load(p):
     spec = importlib.util.spec_from_file_location('m' + hashlib.md5(p.encode()).hexdigest()[:6], p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.PATCHES
 src = open(V8 + 'v8-original.html', encoding='utf8').read()
 cssL = ['v9.css', 'money1.css', 'money2.css', 'fix.css', 'v9s.css', 'v9f.css', 'v9g.css', 'v9h.css', 'v9i.css', 'v9j.css', 'v9k.css', 'v9l.css', 'v9m.css', 'v9p.css', 'v9a.css', 'v9t.css', 'v9u.css', 'v9q.css', 'v9v.css']
-jsL = ['v9.js', 'money1.js', 'money2.js', 'fix.js', 'v9s.js', 'v9f.js', 'v9g.js', 'v9h.js', 'v9i.js', 'v9j.js', 'v9k.js', 'v9l.js', 'v9m.js', 'v9p.js', 'v9a.js', 'v9r.js', 'v9t.js', 'v9u.js', 'v9q.js', 'v9v.js']
+jsL = ['v9.js', 'money1.js', 'money2.js', 'fix.js', 'v9s.js', 'v9f.js', 'v9g.js', 'v9h.js', 'v9i.js', 'v9j.js', 'v9k.js', 'v9l.js', 'v9m.js', 'v9p.js', 'v9a.js', 'v9r.js', 'v9t.js', 'v9u.js', 'v9q.js', 'v9v.js', 'v9z.js']
 css = '\n'.join(open(V8 + f, encoding='utf8').read() for f in cssL).replace('$M', M)
 js = '\n;\n'.join(open(V8 + f, encoding='utf8').read() for f in jsL)
 tail = "<script>document.addEventListener('visibilitychange'"
@@ -103,10 +103,11 @@ if MODE != 'demo': end += '<script>\n' + rd('prod-data.js') + '\n</script>\n<sty
 # same files and order as the owner-approved preview (9 Nov 2026); Class status + Messages are classroom.js (no paid video service); Watch / Recordings are not included
 UI = os.path.join(ROOT, 'src', 'ui')
 UI_CSS = ['portal.css', 'profile-tree.css', 'ui-luxe.css', 'zz1-visual.css', 'zz2-light.css', 'zz3-connect.css', 'zz4-royal-light.css', 'zz5-clear-ink.css',
-          'zz6-restore-slider.css', 'zz7-onyx-gold.css', 'zz8-a-finance.css', 'zz8-b-academics.css', 'zz8-c-connect.css', 'receipt-maker.css', 'classroom.css', 'student-times.css', 'zz9-fit.css', 'zzB-lang.css', 'zzC-fixes.css','zzE-drawer.css','zzG-gold-box.css', 'zzH-depth.css', 'zzI-premium.css', 'zzJ-hero-art.css', 'zzK-light-fix.css', 'zzL-light-premium.css']
+          'zz6-restore-slider.css', 'zz7-onyx-gold.css', 'zz8-a-finance.css', 'zz8-b-academics.css', 'zz8-c-connect.css', 'receipt-maker.css', 'classroom.css', 'student-times.css', 'zz9-fit.css', 'zzB-lang.css', 'zzC-fixes.css','zzE-drawer.css','zzG-gold-box.css', 'zzH-depth.css', 'zzI-premium.css', 'zzJ-hero-art.css', 'zzK-light-fix.css', 'zzL-light-premium.css', 'zzM-fixes.css']
 UI_JS = ['portal.js', 'profile-tree.js', 'ui-luxe.js', 'zz1-visual.js', 'zz2-light.js', 'receipt-maker.js', 'classroom.js', 'student-times.js', 'zz9-english.js', 'zz9-fit.js', 'zzB-lang.js', 'zzD-fixes.js','zzE-drawer.js']
 import glob
 UI_JS += sorted(os.path.basename(x) for x in glob.glob(os.path.join(UI, 'zzB-bn-*.js')))
+UI_JS += ['zzM-fixes.js']   # last: it wraps the finished translator
 ui_rd = lambda f: open(os.path.join(UI, f), encoding='utf8').read()
 end += ''.join(f'<style data-ui="{f}">\n{ui_rd(f)}\n</style>\n' for f in UI_CSS)
 end += ''.join(f'<script data-ui="{f}">\n{ui_rd(f).replace("</script", "<\\/script")}\n</script>\n' for f in UI_JS)

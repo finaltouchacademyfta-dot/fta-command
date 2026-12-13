@@ -81,7 +81,7 @@
   }
 
   /* ---------------------------------------------------------------- storage (demo: this browser · live: Supabase "receipts" table with RLS) */
-  const LOOK0 = () => ({ theme: 'onyx', paper: 'A4', showLogo: true, showTerms: true, showSig: true, prefix: { receipt: 'FTA', salary: 'FTA-SAL' } });
+  const LOOK0 = () => ({ theme: 'ivory', themeV: 2, paper: 'A4', showLogo: true, showTerms: true, showSig: true, prefix: { receipt: 'FTA', salary: 'FTA-SAL' } });
   let DB = { seq: {}, list: [], tpls: [], look: null, texts: { receipt: {}, salary: {} }, sig: '' };
   const SETREC = () => FTA.RCSET.find(x => x && x.id === 'main') || null;
   const listOf = doc => doc === 'salary' ? FTA.RCSAL : FTA.RCPT;
@@ -91,6 +91,8 @@
     const v = SETREC() || {};
     DB.seq = Object.assign({}, v.seq || {}); DB.tpls = Array.isArray(v.tpls) ? v.tpls.slice() : []; DB.sig = v.sig || '';
     DB.look = Object.assign(LOOK0(), JSON.parse(JSON.stringify(v.look || {}))); DB.look.prefix = Object.assign(LOOK0().prefix, DB.look.prefix || {});
+    /* Ivory & Gold is the academy's standard paper. A look saved before this default existed (no themeV) moves to it once; any later pick sticks. */
+    if (!DB.look.themeV) { DB.look.theme = 'ivory'; DB.look.themeV = 2; }
     DB.texts = Object.assign({ receipt: {}, salary: {} }, JSON.parse(JSON.stringify(v.texts || {})));
     DB.list = FTA.RCPT.concat(FTA.RCSAL).filter(r => r && r.no && r.d).sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   }
@@ -142,7 +144,7 @@
   /* ---------------------------------------------------------------- editable texts (owner's idea): defaults per document */
   const TX = {
     receipt: { title: 'PAYMENT RECEIPT', l_no: 'Receipt No', l_date: 'Date', h_info: 'Student Information', h_pay: 'Payment Details', l_grade: 'Grade / Class', l_guardian: 'Guardian', l_phone: 'Phone', l_id: 'ID', l_period: 'Billing month', l_time: 'Billing time', l_method: 'Method', l_txn: 'Transaction ID', l_by: 'Received by', th_sl: 'SL', th_desc: 'Course Description / Subjects', th_months: 'Months', th_rate: 'Rate', th_amt: 'Amount', l_sub: 'Subtotal', l_total: 'Total payable', l_paid: 'AMOUNT PAID', l_due: 'BALANCE DUE', l_adv: 'ADVANCE', l_words: 'In words:', h_notes: 'Notes', h_terms: 'Terms & Conditions', t1: 'Fees are due in advance by the 7th of each month.', t2: 'Sessions may pause if fees are unpaid after the 7th.', t3: 'Paid fees are non-refundable and non-transferable.', t4: 'Sessions cancelled with notice are rescheduled within the month.', t5: 'Please join on time; sessions end as scheduled.', t6: 'Keep this receipt as proof of payment.', thanks: 'Thank you for learning with us', sig_title: 'Authorised Signature', sig_org: 'Final Touch Academy' },
-    salary: { title: 'SALARY RECEIPT', l_no: 'Slip No', l_date: 'Date', h_info: 'Teacher Information', h_pay: 'Payment Details', l_id: 'Teacher ID', l_desig: 'Designation', l_subj: 'Subject(s)', l_phone: 'Phone', l_period: 'Salary month', l_time: 'Payment time', l_method: 'Method', l_txn: 'Transaction ID', l_acct: 'Account / Wallet', h_pkg: 'Fixed Salary Package', l_pkgamt: 'Monthly Package Amount', th_sl: 'SL', th_stu: 'Student', th_grade: 'Grade', th_subj: 'Subject', th_share: 'Amount', l_gross: 'Gross salary', l_total: 'Net payable', l_paid: 'AMOUNT PAID', l_due: 'BALANCE DUE', l_adv: 'ADVANCE', l_words: 'In words:', h_cert: 'Certification', h_notes: 'Notes', h_terms: 'Remarks', t1: 'This is a computer-generated salary document of Final Touch Academy.', t2: 'Salary details are confidential between the academy and the teacher.', t3: 'Please report any discrepancy within 7 days of receiving this slip.', t4: '', t5: '', t6: '', thanks: '', sig_title: 'Accounts Head', sig_org: 'Final Touch Academy' }
+    salary: { title: 'SALARY RECEIPT', l_no: 'Slip No', l_date: 'Date', h_info: 'Mentor Information', h_pay: 'Payment Details', l_id: 'Mentor ID', l_desig: 'Designation', l_subj: 'Subject(s)', l_phone: 'Phone', l_period: 'Salary month', l_time: 'Payment time', l_method: 'Method', l_txn: 'Transaction ID', l_acct: 'Account / Wallet', h_pkg: 'Fixed Salary Package', l_pkgamt: 'Monthly Package Amount', th_sl: 'SL', th_stu: 'Student', th_grade: 'Grade', th_subj: 'Subject', th_share: 'Amount', l_gross: 'Gross salary', l_total: 'Net payable', l_paid: 'AMOUNT PAID', l_due: 'BALANCE DUE', l_adv: 'ADVANCE', l_words: 'In words:', h_cert: 'Certification', h_notes: 'Notes', h_terms: 'Remarks', t1: 'This is a computer-generated salary document of Final Touch Academy.', t2: 'Salary details are confidential between the academy and the mentor.', t3: 'Please report any discrepancy within 7 days of receiving this slip.', t4: '', t5: '', t6: '', thanks: '', sig_title: 'Accounts Head', sig_org: 'Final Touch Academy' }
   };
   const tx = (doc, k, texts) => { const T = texts || DB.texts[doc] || {}; return T[k] != null ? T[k] : (TX[doc][k] != null ? TX[doc][k] : ''); };
 
@@ -504,8 +506,8 @@ td.qty{width:80px}td.rate{width:120px}
 <div class="web">${E(ORGV.email || 'finaltouchacademyfta@gmail.com')}<br/>${E(ORGV.web || 'finaltouch.academy')}</div></div></div>
 <div class="body"><div class="wm" aria-hidden="true">${logo ? `<img src="${logo}" alt=""/>` : ''}</div><div class="ribbon"><span class="tag">${E((doc === 'salary' ? 'SALARY SLIP' : (T('title', 'span', 'rt').replace(/<[^>]+>/g, '').trim() || 'PAYMENT RECEIPT')).toUpperCase())}</span></div><div class="cards"><div class="card">${T('h_info', 'h3')}`;
     /* who */
-    h += `<div class="big">${ed ? V('name', d.name, { ph: doc === 'salary' ? 'Teacher name' : (d.kind === 'guardian' ? 'Guardian name' : d.kind === 'other' ? 'Name / organisation' : 'Student name'), al: 'Name' }) : E(d.name)}</div>`;
-    if (doc === 'salary') h += F('l_id', 'idno', d.idno, { ph: 'Optional' }) + F('l_desig', 'designation', d.designation, { ph: 'e.g. Subject Teacher' }) + F('l_subj', 'subjects', d.subjects, { ph: 'Optional' }) + F('l_phone', 'phone', d.phone, { ph: 'Optional', al: 'Phone' });
+    h += `<div class="big">${ed ? V('name', d.name, { ph: doc === 'salary' ? 'Mentor name' : (d.kind === 'guardian' ? 'Guardian name' : d.kind === 'other' ? 'Name / organisation' : 'Student name'), al: 'Name' }) : E(d.name)}</div>`;
+    if (doc === 'salary') h += F('l_id', 'idno', d.idno, { ph: 'Optional' }) + F('l_desig', 'designation', d.designation, { ph: 'e.g. Subject Mentor' }) + F('l_subj', 'subjects', d.subjects, { ph: 'Optional' }) + F('l_phone', 'phone', d.phone, { ph: 'Optional', al: 'Phone' });
     else h += F('l_grade', 'grade', d.grade, { ph: d.kind === 'mentor' ? 'Subjects' : 'e.g. Grade 7' }) + (d.kind === 'other' ? '' : F('l_id', 'idno', d.idno, { ph: 'Optional' })) + (d.kind === 'mentor' || d.kind === 'other' ? '' : F('l_guardian', 'guardian', d.guardian, { ph: d.kind === 'guardian' ? 'Student name' : 'Optional' })) + F('l_phone', 'phone', d.phone, { ph: 'Optional', al: 'Phone' });
     h += `</div><div class="card">${T('h_pay', 'h3')}`;
     h += `<div class="f">${T('l_period', 'span', 'lb')}<span class="cl">:</span>${ed ? `<span class="period"><select data-f="pFrom" aria-label="From month">${periodOptions(d.pFrom)}</select><span>to</span><select data-f="pTo" aria-label="To month">${periodOptions(d.pTo, true)}</select></span>` : `<span class="v">${E(periodText(d))}</span>`}</div>`;
@@ -515,7 +517,7 @@ td.qty{width:80px}td.rate{width:120px}
     h += `</div></div>`;
     /* lines */
     if (doc === 'salary' && d.mode === 'fixed') {
-      h += `<div class="pkg"><div class="l">${T('h_pkg', 'span', 'tag')}<div class="pn">${ed ? V('pkg.name', d.pkg.name, { ph: 'Package name, e.g. Senior Teacher Monthly Package' }) : E(d.pkg.name || 'Monthly Fixed Salary Package')}</div><div class="pd">${ed ? V('pkg.desc', d.pkg.desc, { ph: 'What it covers, e.g. all assigned one-to-one sessions' }) : E(d.pkg.desc)}</div></div><div class="r">${T('l_pkgamt', 'small')}<b>${ed ? V('pkg.amt', d.pkg.amt, { type: 'number', ph: '0', al: 'Package amount' }) : E(plain(k.sub, c))} <span style="font-size:13px">${E(c)}</span></b></div></div>`;
+      h += `<div class="pkg"><div class="l">${T('h_pkg', 'span', 'tag')}<div class="pn">${ed ? V('pkg.name', d.pkg.name, { ph: 'Package name, e.g. Senior Mentor Monthly Package' }) : E(d.pkg.name || 'Monthly Fixed Salary Package')}</div><div class="pd">${ed ? V('pkg.desc', d.pkg.desc, { ph: 'What it covers, e.g. all assigned one-to-one sessions' }) : E(d.pkg.desc)}</div></div><div class="r">${T('l_pkgamt', 'small')}<b>${ed ? V('pkg.amt', d.pkg.amt, { type: 'number', ph: '0', al: 'Package amount' }) : E(plain(k.sub, c))} <span style="font-size:13px">${E(c)}</span></b></div></div>`;
     } else if (doc === 'salary') {
       h += `<table><thead><tr><th>${T('th_sl')}</th><th>${T('th_stu')}</th><th>${T('th_grade')}</th><th>${T('th_subj')}</th><th class="r">${T('th_share')} (${E(c)})</th>${ed ? '<th class="rm"></th>' : ''}</tr></thead><tbody>`;
       const rows = ed ? d.students : d.students.filter(s => s.name || Number(s.share));
@@ -573,7 +575,7 @@ td.qty{width:80px}td.rate{width:120px}
   /* ---------------------------------------------------------------- validation */
   function validate(d) {
     const e = {}, k = calc(d), num = v => Number(String(v == null ? '' : v).replace(/,/g, ''));
-    if (!(d.name || '').trim()) e.name = 'Write ' + (d.doc === 'salary' ? 'the teacher\'s name' : 'who this receipt is for');
+    if (!(d.name || '').trim()) e.name = 'Write ' + (d.doc === 'salary' ? 'the mentor\'s name' : 'who this receipt is for');
     if (!d.date) e.date = 'Choose a date';
     if (d.pTo && d.pTo < d.pFrom) e.pTo = '"To" month is before "from" month';
     if (k.total <= 0) e.amount = d.doc === 'salary' ? 'Enter the salary amount' : 'Enter an amount';
@@ -609,7 +611,7 @@ td.qty{width:80px}td.rate{width:120px}
     const due = d.pid && doc === 'receipt' && d.kind !== 'mentor' ? G(() => studentDue(d.pid)) : null;
     const stu = d.kind === 'mentor' ? 'mentor' : 'student';
     return `<aside class="rm-side">
-      <section class="card rm-box"><h4>${doc === 'salary' ? 'Teacher' : 'Receipt for'}</h4>
+      <section class="card rm-box"><h4>${doc === 'salary' ? 'Mentor' : 'Receipt for'}</h4>
         ${doc === 'receipt' ? `<div class="rm-seg" role="tablist">${KINDS.map(k => `<button type="button" role="tab" aria-selected="${d.kind === k[0]}" class="${d.kind === k[0] ? 'on' : ''}" onclick="FTA_RECEIPT.kind('${k[0]}')">${k[1]}</button>`).join('')}</div>` : ''}
         ${list.length ? `<label class="rm-l">Find ${stu}<input list="rm-people" placeholder="Name or ID…" value="${E(d.pid ? d.pid + ' · ' + ((list.find(p => p.id === d.pid) || {}).name || '') : '')}" onchange="FTA_RECEIPT.pick(this.value)"><datalist id="rm-people">${list.map(p => `<option value="${E(p.id + ' · ' + p.name)}">${E((p.grade || '') + (p.st && p.st !== 'Active' ? ' · ' + p.st : ''))}</option>`).join('')}</datalist></label>` : `<p class="rm-hint">Type the name and details straight on the receipt.</p>`}
         ${d.pid && doc === 'receipt' && d.kind !== 'mentor' ? `<button type="button" class="btn s" onclick="FTA_RECEIPT.fillEnrol()">${icon('programmes')}Fill subjects &amp; fees from enrolments</button>${due != null ? `<p class="rm-hint">Current due in the app: <b>${E(money(Math.round(due * 100), 'BDT'))}</b></p>` : ''}` : ''}
@@ -666,7 +668,7 @@ td.qty{width:80px}td.rate{width:120px}
     const mine = DB.tpls.filter(t => can(modOf(t.doc), 'v'));
     return `<div class="card rm-tpl"><header><div><h3>Templates</h3><p>Save the current layout, lines, look and texts, then start from it in one click.</p></div>${can(modOf(RM.doc), 'e') ? `<button type="button" class="btn p" onclick="FTA_RECEIPT.tplSave()">${icon('plus')}Save current as template</button>` : ''}</header>
     ${mine.length ? `<div class="rm-tgrid">${mine.map(t => { const i = DB.tpls.indexOf(t), th = THEMES[t.look.theme] || THEMES.onyx; return `<article><i style="background:linear-gradient(135deg,${th[2]},${th[1]});border-color:${th[3]}"></i><div><b>${E(t.name)}</b><small>${t.doc === 'salary' ? 'Salary slip' : 'Receipt'} · ${E(th[0])} · ${E(t.d.cur)}</small></div><div class="rm-ra"><button type="button" class="btn s" onclick="FTA_RECEIPT.tplUse(${i})">Use</button>${can(modOf(t.doc), 'e') ? `<button type="button" class="btn s" onclick="FTA_RECEIPT.tplDel(${i})">Delete</button>` : ''}</div></article>`; }).join('')}</div>`
-      : `<div class="rm-empty">${icon('doc')}<b>No templates yet</b><p>Example: "Admission · 3 subjects" or "Senior teacher package".</p></div>`}</div>`;
+      : `<div class="rm-empty">${icon('doc')}<b>No templates yet</b><p>Example: "Admission · 3 subjects" or "Senior mentor package".</p></div>`}</div>`;
   }
   function pageHTML() {
     const n = DB.list.filter(r => can(modOf(r.d.doc), 'v')).length;
@@ -821,7 +823,7 @@ td.qty{width:80px}td.rate{width:120px}
     },
     packApply() { const d = D(), v = $id('rm-packv'), c = d.cur, total = toMinor(v ? v.value : '', c), n = d.items.length; if (total <= 0) { msg('Enter the package price per month.', true); return; } const share = Math.floor(total / n); d.items.forEach((it, i) => { const m = i === n - 1 ? total - share * (n - 1) : share; it.rate = String(m / unit(c)); if (!Number(it.qty)) it.qty = '1'; }); RM.pack = ''; msg('Package applied: ' + money(total, c) + ' per month shared across ' + n + ' line' + (n > 1 ? 's' : '') + '.'); redraw(); },
     packCancel() { RM.pack = ''; redraw(); },
-    look(k, v) { if (!guard(RM.doc, 'e', 'change the look')) return; DB.look[k] = v; save(); redraw(); },
+    look(k, v) { if (!guard(RM.doc, 'e', 'change the look')) return; DB.look[k] = v; if (k === 'theme') DB.look.themeV = 2; save(); redraw(); },
     sigOn(v) { D().sigOn = !!v; redraw(); },
     setNext(v) {
       if (!guard(RM.doc, 'e', 'change numbering')) return; const doc = RM.doc, y = (D().date || todayISO()).slice(0, 4), m = String(v).trim().toUpperCase().match(/^([A-Z0-9-]+?)-(\d{4})-(\d{1,6})$/);
