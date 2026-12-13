@@ -5202,7 +5202,7 @@ function DS() {
   if (typeof s.howpay === 'string') d.howpay = s.howpay;
   if (typeof s.desig === 'string') d.desig = s.desig;
   /* Ivory & Gold is the academy's standard paper. A letterhead saved before this default existed (no headV) moves to it once; any later pick sticks. */
-  if (!d.style.headV || d.style.headV < 2) { d.style.head = 'ivory'; d.style.headV = 2; }
+  if (!(s.style && s.style.headV >= 2)) { d.style.head = 'ivory'; d.style.headV = 2; }   /* judged on the SAVED value: the default itself already says 2 */
   if (DOC_VIEWING && DOC_VIEW_LANG) d.style.lang = DOC_VIEW_LANG;
   if (d.style.lang === 'bn') {                /* a Bangla paper: Bangla defaults wherever the owner has not written their own */
     d.style.words = 'bn';
@@ -22057,6 +22057,16 @@ body.fa-open #view .kpi *{overflow-wrap:break-word;word-break:normal}
 html:root body.fa-open #view .cc-k{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))!important}
 @media (max-width:1799px){html:root body.fa-open #view :is(.cc-mid,.cc-ch){grid-template-columns:minmax(0,1fr)!important}}
 
+/* Big surfaces (tables, wide cards, banners) must not lift or scale on hover: the whole table jumped 5px and grew,
+   the rows moved under the mouse, and the edge flickered in and out of hover. They keep the gold edge only. Small tiles keep the lift. */
+@media (hover:hover) and (pointer:fine){
+  html:root:root:root:root:root:root body:not(#z1):not(#z2):not(#z3):not(#z4) :is(.tw,.card,.banner,.ph-card,.rs):hover{
+    transform:none!important;
+    box-shadow:inset 0 1px 0 var(--dp-hi),0 0 0 1px var(--dp-glow)!important;z-index:auto}
+}
+/* a click on a table row must not select the words in it */
+#view .tw tbody tr[onclick]{-webkit-user-select:none;user-select:none}
+
 </style>
 <script data-ui="portal.js">
 /* =====================================================================
@@ -23319,7 +23329,7 @@ html:root body.fa-open #view .cc-k{grid-template-columns:repeat(auto-fit,minmax(
     DB.seq = Object.assign({}, v.seq || {}); DB.tpls = Array.isArray(v.tpls) ? v.tpls.slice() : []; DB.sig = v.sig || '';
     DB.look = Object.assign(LOOK0(), JSON.parse(JSON.stringify(v.look || {}))); DB.look.prefix = Object.assign(LOOK0().prefix, DB.look.prefix || {});
     /* Ivory & Gold is the academy's standard paper. A look saved before this default existed (no themeV) moves to it once; any later pick sticks. */
-    if (!DB.look.themeV) { DB.look.theme = 'ivory'; DB.look.themeV = 2; }
+    if (!((v.look || {}).themeV >= 2)) { DB.look.theme = 'ivory'; DB.look.themeV = 2; }   /* judged on the SAVED value */
     DB.texts = Object.assign({ receipt: {}, salary: {} }, JSON.parse(JSON.stringify(v.texts || {})));
     DB.list = FTA.RCPT.concat(FTA.RCSAL).filter(r => r && r.no && r.d).sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   }
