@@ -18,6 +18,7 @@ const NAME = /^[a-z0-9][a-z0-9._-]{0,120}\.(?:jpe?g|png|webp)$/;
 const DOCS = new Map(seedData.docs.map(d => [d.id, d]));
 const ACTIONS = ['webLoad', 'webSave', 'webPublish', 'webHistory', 'webRestore', 'webDiscard'];
 export const isWebsiteAction = a => ACTIONS.indexOf(a) > -1;
+export const HOOK_RE = /^https:\/\/api\.netlify\.com\/build_hooks\/[A-Za-z0-9]+/;
 
 async function permTable(store) {
   const D = {};
@@ -43,7 +44,7 @@ const row = (id, data, email) => ({ collection: 'web', id, data, deleted: false,
 
 async function triggerBuild(env) {
   const hook = String(env.WEBSITE_BUILD_HOOK || '').trim();
-  if (!/^https:\/\/api\.netlify\.com\/build_hooks\/[A-Za-z0-9]+/.test(hook)) return hook ? 'bad_hook' : 'not_configured';
+  if (!HOOK_RE.test(hook)) return hook ? 'bad_hook' : 'not_configured';
   try {
     const r = await fetch(hook + (hook.includes('?') ? '&' : '?') + 'trigger_title=' + encodeURIComponent('Published from the Owner Portal'), { method: 'POST', body: '{}', signal: AbortSignal.timeout(10000) });
     return r.ok ? 'started' : 'failed';

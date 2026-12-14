@@ -208,8 +208,10 @@ git push -u origin main
 1. ওয়েবসাইটের Netlify project → Project configuration → Build & deploy → **Build hooks** → Add build hook (নাম: Owner Portal, branch: main) → URL কপি করুন।
 2. এই Command Centre-এর Netlify project → Environment variables:
    `WEBSITE_BUILD_HOOK` = ওই URL; `WEBSITE_CONTENT_TOKEN` = ৪০+ অক্ষরের একটি এলোমেলো লেখা (secret)। তারপর Deploys → Trigger deploy।
+   যাচাই: `https://my.finaltouch.academy/api` খুলুন; শেষে "Website publishing" দুটো লাইনে ✔ দেখাবে (মান কখনো দেখায় না)।
 3. ওয়েবসাইটের Netlify project → Environment variables:
    `SITE_CONTENT_URL` = `https://my.finaltouch.academy/api/website-content`; `SITE_CONTENT_KEY` = ঠিক একই `WEBSITE_CONTENT_TOKEN`-এর লেখা (secret)। তারপর Trigger deploy।
+   বিল্ড না মিললে (ভুল key বা পোর্টাল বন্ধ) Netlify-র বিল্ড থেমে যায় আর লাইভ সাইট আগের মতোই থাকে; Deploy log-এ কারণ লেখা থাকে।
 
 ওয়েবসাইটের কোডে নতুন লেখা যোগ হলে: ওয়েবসাইটের রেপোতে `npm run portal-seed` চালিয়ে `portal-seed.json` এখানে `server/website-seed.json` হিসেবে রাখুন।
 

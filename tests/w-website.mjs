@@ -36,6 +36,7 @@ const api = (await import('../netlify/functions/api.mjs')).default;
 const content = (await import('../netlify/functions/website-content.mjs')).default;
 let fails = 0;
 const ok = (c, msg, x) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${msg}${!c && x !== undefined ? '  -> ' + JSON.stringify(x).slice(0, 260) : ''}`); if (!c) fails++; };
+const setupPage = async () => (await api(new Request('https://my.finaltouch.academy/api', { method: 'GET' }))).text();
 const call = async (tok, body) => { const r = await api(new Request('https://my.finaltouch.academy/api', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })); return Object.assign({ status: r.status }, await r.json()); };
 const get = async (tok, mode = 'published') => { const r = await content(new Request('https://my.finaltouch.academy/api/website-content?mode=' + mode, { headers: tok ? { Authorization: 'Bearer ' + tok } : {} })); return Object.assign({ status: r.status }, await r.json()); };
 const setPerm = (D) => { T.records = T.records.filter(r => r.collection !== 'perm'); Object.entries(D).forEach(([id, data]) => T.records.push({ collection: 'perm', id, data, deleted: false, updated_at: stamp() })); };
@@ -77,6 +78,7 @@ ok(pull.records && !pull.records.some(r => r.c === 'web' || r.c === 'webv'), 'th
 const p1 = await call('tok-owner', { action: 'webPublish', ids: ['copy', 'theme', 'leadership', 'pricing'] });
 ok(p1.ok && p1.published.map(x => x.id + '@' + x.version).join() === 'copy@1,theme@1,leadership@1' && p1.build === 'not_configured', 'publishing: three files, version 1 each; untouched files skipped', p1);
 process.env.WEBSITE_BUILD_HOOK = 'https://api.netlify.com/build_hooks/abc123def';
+{ const t = await setupPage(); ok(/Website publishing: build hook is set/.test(t) && /Website publishing: content key is set/.test(t) && !t.includes('abc123def') && !t.includes('content-token-0123456789'), 'setup check page says both website settings are set, without showing them', t.slice(-600)); }
 await call('tok-owner', { action: 'webSave', id: 'copy', content: { 'hero-slider.book-a-demo-class': 'Book your free demo' } });
 const p2 = await call('tok-admin', { action: 'webPublish', ids: ['copy'] });
 ok(p2.published[0].version === 2 && p2.build === 'started' && hooks.length === 1 && hooks[0].startsWith('/build_hooks/abc123def'), 'publishing asks Netlify to rebuild the website', { p2, hooks });

@@ -10,7 +10,7 @@
 // =====================================================================
 import core from '../../public/vendor/fta-api-core.js';
 import P from '../../public/vendor/fta-policy.js';
-import { handleWebsite, isWebsiteAction } from '../../server/website.mjs';
+import { handleWebsite, isWebsiteAction, HOOK_RE } from '../../server/website.mjs';
 
 import { makeStore, keyInfo, keyHeaders, cleanUrl } from '../../server/store.mjs';
 
@@ -81,6 +81,12 @@ async function diagnose() {
   add(!!ow && /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(ow), ow ? 'OWNER_EMAIL is set' + (ow !== ow.toLowerCase() ? ' (capital letters are fine; it is compared in lower case)' : '') + '.' : 'OWNER_EMAIL is missing in Netlify.', ow ? '' : 'Netlify-তে OWNER_EMAIL = আপনার Gmail দিন।');
   /* 5. the AI assistant (optional) */
   add(process.env.ANTHROPIC_API_KEY ? true : null, process.env.ANTHROPIC_API_KEY ? 'FTA Assistant (AI): key is set.' : 'FTA Assistant (AI) is off: add ANTHROPIC_API_KEY in Netlify to turn it on (optional).');
+  /* 6. publishing finaltouch.academy from the Website page (optional; values are never shown) */
+  const hook = String(process.env.WEBSITE_BUILD_HOOK || '').trim(), tok = String(process.env.WEBSITE_CONTENT_TOKEN || '').trim();
+  if (!hook) add(null, 'Website publishing: WEBSITE_BUILD_HOOK is not set, so Publish saves the new version but finaltouch.academy is not rebuilt (optional).');
+  else add(HOOK_RE.test(hook), HOOK_RE.test(hook) ? 'Website publishing: build hook is set.' : 'WEBSITE_BUILD_HOOK is not a Netlify build hook address (https://api.netlify.com/build_hooks/…).', HOOK_RE.test(hook) ? '' : 'ওয়েবসাইটের Netlify → Build hooks থেকে পুরো লিংকটা কপি করে বসান।');
+  if (!tok) add(null, 'Website publishing: WEBSITE_CONTENT_TOKEN is not set, so finaltouch.academy cannot read published content (optional).');
+  else add(tok.length >= 24, tok.length >= 24 ? 'Website publishing: content key is set (use the same value as SITE_CONTENT_KEY on the website).' : 'WEBSITE_CONTENT_TOKEN is too short: use at least 24 characters.', tok.length >= 24 ? '' : 'WEBSITE_CONTENT_TOKEN কমপক্ষে ২৪ অক্ষরের হতে হবে।');
   const bad = L.filter(x => x.startsWith('✖')).length;
   const text = 'FTA Command Centre · server setup check\n' + (bad ? '✖ ' + bad + ' thing(s) to fix — after fixing, Netlify → Deploys → Trigger deploy, then open this page again.\n  ' + bad + 'টা জিনিস ঠিক করতে হবে। ঠিক করে Trigger deploy দিন, তারপর এই পেজ আবার খুলুন।' : '✔ Everything looks right. / সব ঠিক আছে।') + '\n\n' + L.join('\n') + '\n';
   LAST = { t: Date.now(), text }; return text;
