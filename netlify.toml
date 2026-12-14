@@ -14,7 +14,7 @@
 [functions]
   node_bundler = "esbuild"
   # the API function imports the shared access policy from public/vendor
-  included_files = ["public/vendor/fta-api-core.js", "public/vendor/fta-policy.js", "public/vendor/fta-notify.js", "server/*.mjs"]
+  included_files = ["public/vendor/fta-api-core.js", "public/vendor/fta-policy.js", "public/vendor/fta-notify.js", "server/*.mjs", "server/*.json"]
 
 # ---------- security headers (every response) ----------
 # The Content-Security-Policy is written to site/_headers by tools/make-config.mjs,

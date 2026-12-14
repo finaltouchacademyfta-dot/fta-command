@@ -196,6 +196,27 @@ git push -u origin main
 - Watch Together আর Recordings নেই (Owner-এর সিদ্ধান্ত: কোনো paid সার্ভিস নয়)।
 - নতুন কোনো Supabase টেবিল লাগে না: সব `records` টেবিলেই থাকে (`rcpt`, `rcsal`, `rcset`, `slotreq`, `clslive`, `msg`)।
 
+## ওয়েবসাইট (finaltouch.academy) পরিচালনা — শুধু Owner আর Admin
+
+ঠিকানা: **my.finaltouch.academy/website/** (বা মেনুর Control → Website)। একই Gmail দিয়ে ঢুকবেন। শিক্ষক, মেন্টর, শিক্ষার্থী আর বাকি স্টাফ এটা দেখতে পায় না; Owner চাইলে Roles & Permissions-এ "Website · finaltouch.academy" থেকে Admin-দের বন্ধ করতে পারেন (শুধু দেখা, বা প্রকাশ ছাড়া বদলানো)।
+
+এখান থেকে বদলানো যায়: সাইটের সব লেখা (৪১৩টি), রং, লেখার আকার, কোণ, পেজের প্রস্থ, প্রতিটি মোশন, হোমপেজের সেকশনের ক্রম আর লুকানো, দাম ও মুদ্রা, যোগাযোগের নম্বর (যেকোনো দেশ), প্রতিষ্ঠাতার ছবি ও বার্তা, প্রোগ্রাম, বিষয়, FAQ, মেন্টর, নীতির পেজ।
+
+কাজের ধারা: বদলান → **খসড়া সেভ** (লাইভ সাইট বদলায় না) → **প্রকাশ করুন** → ওয়েবসাইট নিজে নতুন করে তৈরি হয়, কয়েক মিনিটে লাইভ। প্রতিটি প্রকাশিত ভার্সন **ইতিহাস**-এ থাকে; যেকোনো আগের ভার্সন খসড়ায় এনে আবার প্রকাশ করা যায়। ভুল কিছু (যেমন ভুল নম্বর বা রং) সেভের আগেই আটকায়, আর ওয়েবসাইটের বিল্ডও আবার যাচাই করে; ভুল থাকলে লাইভ সাইট আগের মতোই থাকে।
+
+**প্রথমবার চালু করা (একবারই):**
+1. ওয়েবসাইটের Netlify project → Project configuration → Build & deploy → **Build hooks** → Add build hook (নাম: Owner Portal, branch: main) → URL কপি করুন।
+2. এই Command Centre-এর Netlify project → Environment variables:
+   `WEBSITE_BUILD_HOOK` = ওই URL; `WEBSITE_CONTENT_TOKEN` = ৪০+ অক্ষরের একটি এলোমেলো লেখা (secret)। তারপর Deploys → Trigger deploy।
+   যাচাই: `https://my.finaltouch.academy/api` খুলুন; শেষে "Website publishing" দুটো লাইনে ✔ দেখাবে (মান কখনো দেখায় না)।
+3. ওয়েবসাইটের Netlify project → Environment variables:
+   `SITE_CONTENT_URL` = `https://my.finaltouch.academy/api/website-content`; `SITE_CONTENT_KEY` = ঠিক একই `WEBSITE_CONTENT_TOKEN`-এর লেখা (secret)। তারপর Trigger deploy।
+   বিল্ড না মিললে (ভুল key বা পোর্টাল বন্ধ) Netlify-র বিল্ড থেমে যায় আর লাইভ সাইট আগের মতোই থাকে; Deploy log-এ কারণ লেখা থাকে।
+
+ওয়েবসাইটের কোডে নতুন লেখা যোগ হলে: ওয়েবসাইটের রেপোতে `npm run portal-seed` চালিয়ে `portal-seed.json` এখানে `server/website-seed.json` হিসেবে রাখুন।
+
+পরীক্ষা: `node tests/w-website.mjs` (সার্ভার, কে কী পারে, প্রকাশ, ইতিহাস) আর `node tests/w-website-page.js` (ব্রাউজারে পুরো পেজ; আগে `python3 build.py`)।
+
 ## দ্রুত খোলা
 
 - দ্বিতীয়বার থেকে অ্যাপ এই ডিভাইসে রাখা শেষ কপি থেকে সাথে সাথে খোলে, তারপর চুপচাপ সার্ভারের সাথে মিলিয়ে নেয় (নতুন/মোছা রেকর্ড, role বদল, Gmail বাদ পড়া — সব ধরা পড়ে)। Sign out করলে কপি মুছে যায়।
@@ -268,6 +289,9 @@ public/sw.js            অ্যাপের background worker: notification �
 public/manifest.webmanifest, public/icons/  অ্যাপের নাম, FTA লোগোর আইকন
 public/vendor/          supabase.js, html2canvas, অনুমতির নিয়ম (fta-policy.js), কে কোন notification পাবে (fta-notify.js)
 supabase/schema.sql     ডাটাবেস টেবিল আর নিরাপত্তা
+public/website/         ওয়েবসাইট (finaltouch.academy) পরিচালনার পেজ (/website/)
+server/website.mjs      ওয়েবসাইটের খসড়া, প্রকাশ, ইতিহাস (শুধু Owner/Admin); server/website-seed.json = সাইটের শুরুর লেখা
+netlify/functions/website-content.mjs  ওয়েবসাইটের বিল্ড এখান থেকে প্রকাশিত লেখা নেয় (গোপন key দিয়ে)
 tools/make-config.mjs   deploy-এর সময় config.js আর নিরাপত্তা হেডার তৈরি করে
 tools/make-icons.py     লোগো থেকে অ্যাপ আইকন (লোগো বদলালে আবার চালান)
 layers/                 আপনার v8 ডেমো (অপরিবর্তিত) + v9 লেয়ারগুলো
