@@ -107,6 +107,7 @@ UI_CSS = ['portal.css', 'profile-tree.css', 'ui-luxe.css', 'zz1-visual.css', 'zz
 UI_JS = ['portal.js', 'profile-tree.js', 'ui-luxe.js', 'zz1-visual.js', 'zz2-light.js', 'receipt-maker.js', 'classroom.js', 'student-times.js', 'zz9-english.js', 'zz9-fit.js', 'zzB-lang.js', 'zzD-fixes.js','zzE-drawer.js']
 import glob
 UI_JS += sorted(os.path.basename(x) for x in glob.glob(os.path.join(UI, 'zzB-bn-*.js')))
+UI_JS += ['zzN-website.js']   # the Website entry (finaltouch.academy) for the Owner and Admins
 UI_JS += ['zzM-fixes.js']   # last: it wraps the finished translator
 ui_rd = lambda f: open(os.path.join(UI, f), encoding='utf8').read()
 end += ''.join(f'<style data-ui="{f}">\n{ui_rd(f)}\n</style>\n' for f in UI_CSS)

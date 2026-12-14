@@ -45,7 +45,8 @@
     students: 'stu', pend: 'stu', sport: 'stu', enrol: 'prog', progs: 'prog', batches: 'prog', invoices: 'fees', payments: 'pay', mentors: 'tea',
     payroll: 'payroll', prpay: 'payroll', bonus: 'payroll', deduct: 'payroll', shares: 'payroll', mst: 'payroll', mstatus: 'payroll',
     expenses: 'exp', expcats: 'exp', accounts: 'acc', others: 'acc', transfers: 'acc', recon: 'acc', groups: 'cls', classes: 'cls', topics: 'cls', subf: 'cls',
-    att: 'att', attx: 'att', hw: 'hw', exams: 'exam', marks: 'exam', ox: 'exam', qb: 'exam', oxatt: 'exam', rt: 'rout', rout: 'rout', notes: 'notes', bin: 'safety'
+    att: 'att', attx: 'att', hw: 'hw', exams: 'exam', marks: 'exam', ox: 'exam', qb: 'exam', oxatt: 'exam', rt: 'rout', rout: 'rout', notes: 'notes', bin: 'safety',
+    web: 'web', webv: 'web'
   };
   function dyn(R, c, act, D) {
     if (!D || R === 'Owner') return null;
@@ -115,8 +116,20 @@
   }
 
   /* ---------- reads ---------- */
+  /* ---------- the public website (finaltouch.academy) ----------
+     Its content ("web": one record per file, "webv": every published version) is managed on the Website page
+     (/website/) by the Owner, and by Admins unless the Owner switches Admins off for "web" in Roles & Permissions.
+     Nobody else can see it. It never travels through pull / push, so the app's own data load is unchanged. */
+  const WEB = ['web', 'webv'];
+  function canWeb(me, act, D) {
+    if (!me || !me.active) return false;
+    if (me.role === 'Owner') return true;
+    if (me.role !== 'Admin') return false;
+    return dyn('Admin', 'web', act || 'v', D) !== false;
+  }
   function canSee(me, c, D) {
     if (!me || !me.active) return false; const R = me.role;
+    if (has(WEB, c)) return false;                 /* website content: only through the Website page's own actions */
     if (c === 'agentmem') return R === 'Owner';   /* the AI assistant's memory: Owner only */
     if (c === 'msg') return has(MSG_OFFICE, R) || R === 'Mentor' || R === 'Student';
     { const o = dyn(R, c, 'v', D); if (o === false) return false; if (o === true && R !== 'Mentor' && R !== 'Student' && !has(OFFICE_ONLY, c) && c !== 'audit') return true; }
@@ -160,6 +173,7 @@
     if (!del && JSON.stringify(data).length > 1500000) return NO('Too large');
     if (!del) { const bad = shape(c, data); if (bad) return NO(bad); }
     if (c === 'agentmem' && R !== 'Owner') return NO('Only the Owner can change this');
+    if (has(WEB, c)) return NO('Website content is changed on the Website page');
     if (has(APPEND, c)) { if (del || prev) return R === 'Owner' ? YES(data) : IGNORE; return YES(data); }
     if (R === 'Viewer' && dyn(R, c, del ? 'd' : prev ? 'e' : 'a', ctx && ctx.dyn) !== true) return NO('Viewers cannot change anything');
     if (has(RECEIPTS, c)) return writeReceipt(me, c, id, data, prev, now);
@@ -426,5 +440,5 @@
     made.forEach(g => patched.set(g.id, g));
     return Array.from(patched.values());
   }
-  return { MENTOR_WRITE, STUDENT_WRITE, RECEIPTS, SELF, ROLES, OFFICE, MONEY, PEOPLE, TEACH, COMMS, SETTINGS, tags, read, write, canSee, memberWrite, canListMembers, shape, fixGroups };
+  return { MENTOR_WRITE, STUDENT_WRITE, RECEIPTS, SELF, ROLES, OFFICE, MONEY, PEOPLE, TEACH, COMMS, SETTINGS, WEB, tags, read, write, canSee, canWeb, memberWrite, canListMembers, shape, fixGroups };
 });

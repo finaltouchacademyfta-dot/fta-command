@@ -9,6 +9,8 @@
 // Also: notifications to phones and laptops (Web Push, server/webpush.mjs); keys made automatically.
 // =====================================================================
 import core from '../../public/vendor/fta-api-core.js';
+import P from '../../public/vendor/fta-policy.js';
+import { handleWebsite, isWebsiteAction } from '../../server/website.mjs';
 
 import { makeStore, keyInfo, keyHeaders, cleanUrl } from '../../server/store.mjs';
 
@@ -99,6 +101,13 @@ export default async (req) => {
     if (who.bad === 'setup') { console.error('setup: ' + who.msg); return reply(500, { error: who.msg + ' Open ' + (process.env.URL || '') + '/api in the browser to see what to fix.', setup: true }, origin); }
     if (!who.email) return reply(401, { error: 'Please sign in again' }, origin);
     const email = who.email;
+    /* the public website (finaltouch.academy): its own actions and rules (server/website.mjs) */
+    if (isWebsiteAction(body && body.action)) {
+      const m = await core.me(store, email, { OWNER_EMAIL: await ownerEmail() });
+      if (!m) return reply(403, { error: 'This Gmail is not on the academy list. Ask the Owner to add it.' }, origin);
+      const w = await handleWebsite(store, m, body, process.env, P);
+      return reply(w.status, w.body, origin);
+    }
     const r = await core.handle(store, email, body, { OWNER_EMAIL: await ownerEmail() });
     return reply(r.status, r.body, origin);
   } catch (e) {
