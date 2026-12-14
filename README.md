@@ -213,9 +213,11 @@ git push -u origin main
    `SITE_CONTENT_URL` = `https://my.finaltouch.academy/api/website-content`; `SITE_CONTENT_KEY` = ঠিক একই `WEBSITE_CONTENT_TOKEN`-এর লেখা (secret)। তারপর Trigger deploy।
    বিল্ড না মিললে (ভুল key বা পোর্টাল বন্ধ) Netlify-র বিল্ড থেমে যায় আর লাইভ সাইট আগের মতোই থাকে; Deploy log-এ কারণ লেখা থাকে।
 
+Website পেজ Command Centre-এর ভাষা মেনে চলে: শুরুতে English, আর Settings → Language বা পেজের উপরের EN / Bangla সুইচে বাংলা বাছলে বাংলায় দেখায় (দুই জায়গায় একই সেটিং)।
+
 ওয়েবসাইটের কোডে নতুন লেখা যোগ হলে: ওয়েবসাইটের রেপোতে `npm run portal-seed` চালিয়ে `portal-seed.json` এখানে `server/website-seed.json` হিসেবে রাখুন।
 
-পরীক্ষা: `node tests/w-website.mjs` (সার্ভার, কে কী পারে, প্রকাশ, ইতিহাস) আর `node tests/w-website-page.js` (ব্রাউজারে পুরো পেজ; আগে `python3 build.py`)।
+পরীক্ষা: `node tests/w-website.mjs` (সার্ভার, কে কী পারে, প্রকাশ, ইতিহাস), `node tests/w-website-page.js` (ব্রাউজারে পুরো পেজ, English আর বাংলা; আগে `python3 build.py`) আর `node tests/w-website-entry.js` (Control → Website কার্ড, দুই ভাষায়; আগে `MODE=mock python3 build.py`)।
 
 ## দ্রুত খোলা
 

@@ -52,17 +52,17 @@ let fails = 0; const ok = (c, msg, x) => { console.log(`${c ? 'PASS' : 'FAIL'}  
   }).listen(PORT);
   const browser = await chromium.launch();
   const errors = [];
-  const pageAs = async (tok, viewport = { width: 1280, height: 900 }) => {
+  const pageAs = async (tok, viewport = { width: 1280, height: 900 }, lang) => {
     const ctx = await browser.newContext({ viewport }); const page = await ctx.newPage();
     page.on('pageerror', e => errors.push(String(e))); page.on('dialog', d => d.accept());
-    await page.addInitScript(t => { localStorage.setItem('test-token', t); }, tok);
+    await page.addInitScript(([t, l]) => { localStorage.setItem('test-token', t); if (l) localStorage.setItem('fta-lang', l); }, [tok, lang]);
     await page.goto(BASE + '/website/'); await page.waitForSelector('.w-nav button, .w-center h2', { timeout: 15000 });
     return page;
   };
   const badge = (p, id) => p.$eval(`.w-nav [data-doc="${id}"] .w-badge`, e => e.textContent);
   try {
-    /* the Owner edits */
-    const p = await pageAs('tok-owner');
+    /* the Owner edits (in Bangla here; English is checked further down) */
+    const p = await pageAs('tok-owner', undefined, 'bn');
     ok((await p.$$('.w-nav button')).length === 18, 'Owner sees the 18 website files');
     ok(await p.$eval('#w-main h2', e => e.textContent) === 'সব লেখা', 'opens on all the wording');
     await p.fill('.w-search', 'Book a Demo Class');
@@ -121,14 +121,32 @@ let fails = 0; const ok = (c, msg, x) => { console.log(`${c ? 'PASS' : 'FAIL'}  
     ok(await badge(p, 'copy') === 'খসড়া' && await badge(p, 'theme') === 'প্রকাশিত v1', 'after reload, drafts and versions are still there');
     /* Admins and other roles */
     T.records.push({ collection: 'perm', id: 'Admin', data: { web: 'v' }, deleted: false, updated_at: stamp() }, { collection: 'perm', id: '_set', data: { 'Admin|web|e': 1, 'Admin|web|p': 1 }, deleted: false, updated_at: stamp() });
-    const a = await pageAs('tok-admin'); await a.click('.w-nav [data-doc="copy"]');
+    const a = await pageAs('tok-admin', undefined, 'bn'); await a.click('.w-nav [data-doc="copy"]');
     ok(/বদলানোর অনুমতি নেই/.test(await a.textContent('#w-main')) && await a.$eval('#w-body textarea', e => e.disabled) && await a.$eval('#w-publish', e => e.disabled), 'an Admin the Owner made read-only can look but not edit or publish');
-    const mn = await pageAs('tok-men');
+    const mn = await pageAs('tok-men', undefined, 'bn');
     ok(/অনুমতি নেই/.test(await mn.textContent('main')), 'a mentor is told they have no access');
-    const sg = await pageAs('');
+    const sg = await pageAs('', undefined, 'bn');
     ok(/সাইন ইন করুন/.test(await sg.textContent('main')), 'signed out: asked to sign in with Google');
-    const ph2 = await pageAs('tok-owner', { width: 390, height: 844 });
+    const ph2 = await pageAs('tok-owner', { width: 390, height: 844 }, 'bn');
     ok(await ph2.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'fits a phone screen without sideways scrolling');
+    /* English: the Command Centre's default language, with no Bangla anywhere on the page */
+    const e = await pageAs('tok-owner');
+    const noBangla = async (what) => { const t = await e.evaluate(() => document.body.innerText); const m = t.match(/.{0,25}[\u0980-\u09FF].{0,25}/); ok(!m, 'English: no Bangla ' + what, m && m[0]); };
+    ok(await e.$eval('html', x => x.lang) === 'en' && await e.$eval('#w-main h2', x => x.textContent) === 'All wording' && await e.textContent('#w-live-site') === 'View live site', 'opens in English by default, like the Command Centre');
+    await noBangla('on the wording page');
+    for (const d of ['theme', 'home', 'pricing', 'site', 'leadership', 'programmes', 'privacy-policy']) { await e.click(`.w-nav [data-doc="${d}"]`); await noBangla('on ' + d); }
+    ok(await badge(e, 'copy') === 'Draft' && await badge(e, 'theme') === 'Published v1' && await badge(e, 'terms') === 'Unchanged', 'English labels for drafts and versions');
+    await e.click('.w-nav [data-doc="copy"]'); await e.click('#w-history'); await e.waitForSelector('.w-modal'); await noBangla('in the history'); await e.click('.w-modal .w-row .w-btn');
+    await e.click('#w-publish'); await e.waitForSelector('.w-modal'); ok(/Yes, publish/.test(await e.textContent('.w-modal')), 'English publish dialog'); await noBangla('in the publish dialog'); await e.click('#w-no');
+    await e.click('.w-nav [data-doc="site"]'); const box = e.locator('#w-body input[type=text]:not([readonly])').first(); await box.fill((await box.inputValue()) + ' x');
+    await e.click('#w-lang [data-lang="bn"]'); await e.waitForSelector('.w-toast:has-text("Save or discard")');
+    ok(await e.$eval('html', x => x.lang) === 'en', 'the language waits while a change is unsaved');
+    await e.click('#w-discard'); await e.waitForSelector('.w-toast:has-text("Draft discarded")');
+    await Promise.all([e.waitForNavigation(), e.click('#w-lang [data-lang="bn"]')]); await e.waitForSelector('.w-nav button');
+    ok(await e.$eval('html', x => x.lang) === 'bn' && await e.textContent('#w-live-site') === 'লাইভ সাইট দেখুন' && await e.$eval('#w-lang [data-lang="bn"]', x => x.getAttribute('aria-pressed')) === 'true', 'the switch turns the page to Bangla');
+    ok(await e.evaluate(() => localStorage.getItem('fta-lang')) === 'bn', 'and keeps it as the Command Centre language');
+    const ph3 = await pageAs('tok-owner', { width: 390, height: 844 });
+    ok(await ph3.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'English fits a phone screen too');
     ok(errors.length === 0, 'no script errors', errors);
   } catch (e) { console.log('FAIL  ' + (e && e.message || e)); fails++; }
   await browser.close(); server.close();
