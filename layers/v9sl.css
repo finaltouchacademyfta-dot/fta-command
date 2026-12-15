@@ -1,0 +1,22 @@
+/* Salary List workspace */
+.v9sl-f{margin-bottom:14px}.v9sl-f .fbar{align-items:flex-start}.v9sl-f .fld{min-width:200px;flex:1 1 220px}.v9sl-f select{width:100%}
+.v9sl-h{margin-bottom:14px}
+.v9sl-hr{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.v9sl-tt{flex:1 1 220px;min-width:0}
+.v9sl-pr{display:flex;flex-wrap:wrap;gap:6px}
+.v9sl-tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line,rgba(127,127,127,.28));background:color-mix(in srgb,currentColor 5%,transparent)}
+.v9sl-warn{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;border:1px solid color-mix(in srgb,var(--warn,#d49a1a) 50%,transparent);background:color-mix(in srgb,var(--warn,#d49a1a) 10%,transparent)}
+.v9sl-warn svg.i{flex:0 0 auto;width:18px;height:18px;margin-top:2px;color:var(--warn,#d49a1a)}
+.v9sl-lk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.v9sl-st{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.28))}
+.v9sl-st b{display:block}.v9sl-st small{display:block;margin-top:3px;opacity:.78}
+.v9sl-st.k-ok{border-color:color-mix(in srgb,var(--ok,#2f9e63) 50%,transparent);background:color-mix(in srgb,var(--ok,#2f9e63) 9%,transparent)}
+.v9sl-st.k-warn{border-color:color-mix(in srgb,var(--warn,#d49a1a) 50%,transparent);background:color-mix(in srgb,var(--warn,#d49a1a) 9%,transparent)}
+.v9sl-st.k-bad{border-color:color-mix(in srgb,var(--bad,#c0392b) 50%,transparent);background:color-mix(in srgb,var(--bad,#c0392b) 8%,transparent)}
+.v9sl-adj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.v9sl-adj>div{padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.22))}.v9sl-adj small{display:block;opacity:.72}.v9sl-adj em{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:2px}
+.v9sl-as{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:13px;line-height:1.5;opacity:.9}.v9sl-as svg.i{flex:0 0 auto;width:16px;height:16px;margin-top:2px}
+.v9sl-acts{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.v9sl-acts .btn svg.i{width:14px;height:14px}
+#view .v9sl-f,#view .v9sl-h,#view .v9sl-st{position:static}
+@media (max-width:700px){.v9sl-adj{grid-template-columns:1fr}.v9sl-f .fld{min-width:100%}}
