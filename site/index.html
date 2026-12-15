@@ -27047,9 +27047,9 @@ FTA_BNX.add({
     return '<div class="card fta-web-card">'
       + '<h3 style="margin:0 0 8px">finaltouch.academy</h3>'
       + '<p style="margin:0 0 6px">Change any wording, the colours and text sizes, the homepage sections, fees in every currency, contact numbers, the founder\'s photo and message, programmes, subjects and FAQs.</p>'
-      + '<p style="margin:0 0 16px;opacity:.75">ওয়েবসাইটের সব লেখা, রং, লেখার আকার, হোমপেজের সেকশন, দাম, যোগাযোগের নম্বর, প্রতিষ্ঠাতার ছবি ও বার্তা এখান থেকে বদলানো যায়। খসড়া সেভ করুন, তারপর প্রকাশ করুন।</p>'
+      + '<p style="margin:0 0 16px;opacity:.75">Save a draft first, then publish: the live site changes only when you publish.</p>'
       + '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="/website/">Open the Website page</a>'
-      + '<a class="btn" href="https://finaltouch.academy/" target="_blank" rel="noopener">View the live website</a></div></div>';
+      + '<a class="btn" href="https://finaltouchacademyfta.netlify.app/" target="_blank" rel="noopener">View the live website</a></div></div>';
   }
   function register() {
     if (registered || typeof NAV === 'undefined' || typeof PAGES === 'undefined' || !G(() => SCH.MODS) || !window.FTA_MODS) return;
@@ -27062,10 +27062,28 @@ FTA_BNX.add({
     const it = [PAGE, 'Website', IC], g = NAV.find(x => x[0] === 'Control');
     if (g) { if (!g[1].some(x => x[0] === PAGE)) { const at = g[1].findIndex(x => x[0] === 'settings'); g[1].splice(at < 0 ? g[1].length : at, 0, it); } }
     else NAV.push(['Control', [it]]);
-    PAGES[PAGE] = page;
+    /* a page here draws itself into the view (as every other page does); it does not return HTML */
+    PAGES[PAGE] = () => {
+      const html = page();
+      if (G(() => typeof SCH.page === 'function')) SCH.page('', 'The public website: wording, look, fees, contact details and photos', html);
+      else { const v = document.getElementById('view'); if (v) v.innerHTML = '<div class="page">' + html + '</div>'; }
+    };
     registered = true;
     G(() => { if (!document.getElementById('cx-root')) window.render(); });
   }
+  /* Bangla for the words above, through the Command Centre's own translator (English stays English) */
+  try {
+    if (window.FTA_BNX && typeof window.FTA_BNX.add === 'function') window.FTA_BNX.add({
+      'Website': 'ওয়েবসাইট',
+      'Website · finaltouch.academy': 'ওয়েবসাইট · finaltouch.academy',
+      'The public website: wording, look, fees, contact details and photos': 'পাবলিক ওয়েবসাইট: লেখা, ডিজাইন, দাম, যোগাযোগ ও ছবি',
+      'Only the Owner and Admins can manage the website.': 'শুধু Owner আর Admin ওয়েবসাইট পরিচালনা করতে পারেন।',
+      "Change any wording, the colours and text sizes, the homepage sections, fees in every currency, contact numbers, the founder's photo and message, programmes, subjects and FAQs.": 'ওয়েবসাইটের সব লেখা, রং, লেখার আকার, হোমপেজের সেকশন, সব মুদ্রায় দাম, যোগাযোগের নম্বর, প্রতিষ্ঠাতার ছবি ও বার্তা, প্রোগ্রাম, বিষয় আর প্রশ্নোত্তর এখান থেকে বদলানো যায়।',
+      'Save a draft first, then publish: the live site changes only when you publish.': 'আগে খসড়া সেভ করুন, তারপর প্রকাশ করুন: প্রকাশ করলে তবেই লাইভ সাইট বদলায়।',
+      'Open the Website page': 'Website পেজ খুলুন',
+      'View the live website': 'লাইভ ওয়েবসাইট দেখুন'
+    });
+  } catch (e) { /* the English words stay */ }
   window.addEventListener('fta:started', register);
   setTimeout(register, 400);
   const t = setInterval(() => { register(); if (registered) clearInterval(t); }, 1500);
