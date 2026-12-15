@@ -30,7 +30,7 @@
   const RC_VOID = ['Owner', 'Admin', 'Finance Manager'];
   const RC_SET = ['Owner', 'Admin', 'Finance Manager', 'Junior Admin'];
   /* the fields a teacher / student may change on their own profile (everything else stays as the office saved it) */
-  const SELF = { mentors: ['phone', 'address', 'pay', 'specialties', 'qual', 'bio', 'availability', 'slotsPreferred', 'photo'], students: ['address', 'bio', 'photo'] };
+  const SELF = { mentors: ['phone', 'address', 'pay', 'specialties', 'qual', 'bio', 'availability', 'freeSlots', 'slotsPreferred', 'photo'], students: ['address', 'bio', 'photo'] };
   /* a mentor never receives a student's contact details, and a student never a mentor's: they talk only inside the academy's Messages */
   const CONTACT = ['phone', 'gphone', 'gmail', 'email', 'address', 'whatsapp', 'wa', 'emergency', 'mobile', 'altPhone', 'phones'];
   /* messages: only these office roles may read or write them (Owner / Admin read every chat, to keep students safe) */
@@ -312,6 +312,14 @@
       let v = data[k];
       if (k === 'photo') { if (v && (typeof v !== 'string' || !(/^data:image\/(jpeg|png|webp);base64,/.test(v) && v.length < 200000) && !/^fta-file:/.test(v))) return NO('Use a smaller photo'); }
       else if (k === 'slotsPreferred') { v = v === '' || v == null ? '' : Math.max(0, Math.min(200, parseInt(v, 10) || 0)); }
+      else if (k === 'freeSlots') {
+        /* the weekly windows a teacher offers to teach: [{ id, d: 'Sat'..'Fri', s: 'HH:MM', e: 'HH:MM' }] */
+        const T = /^([01]\d|2[0-3]):[0-5]\d$/, D = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+        if (v == null || v === '') v = [];
+        if (!Array.isArray(v) || v.length > 100) return NO('Too many free slots');
+        const seen = new Set();
+        v = v.map((x, i) => (x && D.includes(x.d) && T.test(String(x.s)) && T.test(String(x.e)) && String(x.s) < String(x.e)) ? { id: txt(x.id || ('FS' + i), 24), d: x.d, s: String(x.s), e: String(x.e) } : null).filter(x => x && !seen.has(x.id) && seen.add(x.id));
+      }
       else v = txt(v, k === 'bio' || k === 'qual' || k === 'availability' ? 2000 : 300);
       out[k] = v;
     }

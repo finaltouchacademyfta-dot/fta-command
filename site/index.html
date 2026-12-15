@@ -12088,6 +12088,107 @@ html:root #sheet .th .sw{transform:scale(.85);transform-origin:left center}
 @media(max-width:600px){.kv{grid-template-columns:1fr 1fr}}
 .kv>.kv-portal{grid-column:1/-1}.kv-portal span{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px}.kv-portal em{font-style:normal;font-weight:600;font-size:14px;color:var(--muted)}
 
+/* Attendance → Students */
+.v9at-ks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.v9at-k{border-radius:14px;padding:12px 14px;border:1px solid var(--line,rgba(127,127,127,.22));background:var(--card,transparent);min-width:0}
+.v9at-k small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.v9at-k b{display:block;margin-top:6px;font-size:clamp(20px,2.4vw,27px);line-height:1.1;font-variant-numeric:tabular-nums}
+.v9at-k em{display:block;margin-top:4px;font-style:normal;font-size:12px;opacity:.7;overflow-wrap:anywhere}
+.v9at-k.bad{border-color:color-mix(in srgb,var(--bad,#c0392b) 55%,transparent)}.v9at-k.bad b{color:var(--bad,#c0392b)}
+.v9at-k.warn b{color:var(--warn,#d49a1a)}.v9at-k.ok b{color:var(--ok,#2f9e63)}
+.v9at-f{margin-bottom:12px}.v9at-f .fbar{align-items:flex-end}.v9at-f .fld{min-width:150px;flex:1 1 150px}
+.v9at-f .sc-ym{display:flex;gap:6px;align-items:center}.v9at-f .sc-ym select{flex:1 1 auto;min-width:0}.v9at-f .sc-ym .y{width:84px;flex:0 0 84px}
+.v9at-list{display:flex;flex-direction:column;gap:6px}
+.v9at-dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;margin:10px 0 6px;border-radius:12px;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--gold,#c9a24b) 14%,transparent)}
+.v9at-dh span{display:flex;align-items:center;gap:7px}.v9at-dh svg.i{width:14px;height:14px}.v9at-dh em{font-style:normal;font-weight:600;opacity:.8}.v9at-dh em b{color:var(--bad,#c0392b)}
+.v9at-c{border:1px solid var(--line,rgba(127,127,127,.22));border-radius:14px;padding:12px 14px;margin-bottom:8px;background:var(--card,transparent)}
+.v9at-c.st-none{border-color:color-mix(in srgb,var(--bad,#c0392b) 50%,transparent)}
+.v9at-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:10px 14px;align-items:center}
+.v9at-t{min-width:0}.v9at-t b{display:block;overflow-wrap:anywhere}.v9at-t small,.v9at-s small{display:block;opacity:.72;margin-top:2px;overflow-wrap:anywhere}
+.v9at-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.v9at-a .btn svg.i{width:14px;height:14px}
+.v9at-st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid transparent}
+.v9at-st.k-ok{color:var(--ok,#2f9e63);background:color-mix(in srgb,var(--ok,#2f9e63) 14%,transparent)}
+.v9at-st.k-warn{color:var(--warn,#d49a1a);background:color-mix(in srgb,var(--warn,#d49a1a) 16%,transparent)}
+.v9at-st.k-bad{color:var(--bad,#c0392b);background:color-mix(in srgb,var(--bad,#c0392b) 14%,transparent);border-color:color-mix(in srgb,var(--bad,#c0392b) 45%,transparent)}
+.v9at-st.k-info,.v9at-st.k-n{background:color-mix(in srgb,currentColor 9%,transparent)}
+.v9at-ps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.v9at-p{display:inline-flex;flex-direction:column;gap:1px;min-width:0;max-width:100%;padding:5px 10px;border-radius:10px;font-size:12.5px;line-height:1.25;border:1px solid var(--line,rgba(127,127,127,.25))}
+.v9at-p b{font-weight:700;overflow-wrap:anywhere}.v9at-p i{font-style:normal;opacity:.9;font-size:11.5px;overflow-wrap:anywhere}
+.v9at-p.k-P{background:color-mix(in srgb,var(--ok,#2f9e63) 14%,transparent);border-color:color-mix(in srgb,var(--ok,#2f9e63) 40%,transparent)}.v9at-p.k-P i{color:var(--ok,#2f9e63)}
+.v9at-p.k-L{background:color-mix(in srgb,var(--warn,#d49a1a) 15%,transparent);border-color:color-mix(in srgb,var(--warn,#d49a1a) 40%,transparent)}.v9at-p.k-L i{color:var(--warn,#d49a1a)}
+.v9at-p.k-A{background:color-mix(in srgb,var(--bad,#c0392b) 15%,transparent);border-color:color-mix(in srgb,var(--bad,#c0392b) 50%,transparent)}.v9at-p.k-A i{color:var(--bad,#c0392b)}
+.v9at-p.k-E{background:color-mix(in srgb,#4b8fd6 14%,transparent);border-color:color-mix(in srgb,#4b8fd6 40%,transparent)}
+.v9at-p.k-none{border-style:dashed;border-color:color-mix(in srgb,var(--bad,#c0392b) 55%,transparent)}.v9at-p.k-none i{color:var(--bad,#c0392b);font-weight:700}
+.v9at-p.k-nh{opacity:.8}
+.v9at-e{font-size:12.5px;opacity:.7}
+.v9at-ks.sm{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.v9at-ks.sm>div{padding:8px 10px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.22))}.v9at-ks.sm small{display:block;font-size:11px;opacity:.75}.v9at-ks.sm b{font-size:20px}.v9at-ks.sm b.bad{color:var(--bad,#c0392b)}
+.v9at-sl{margin-top:12px;display:flex;flex-direction:column;border:1px solid var(--line,rgba(127,127,127,.22));border-radius:12px;overflow:hidden}
+.v9at-r{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line,rgba(127,127,127,.15))}.v9at-r:first-child{border-top:0}
+.v9at-r small{display:block;opacity:.7}
+@media (max-width:1100px){.v9at-ks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.v9at-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.v9at-h{grid-template-columns:minmax(0,1fr)}.v9at-a{justify-content:flex-start}.v9at-ks.sm{grid-template-columns:repeat(3,minmax(0,1fr))}.v9at-r{grid-template-columns:78px minmax(0,1fr)}.v9at-r .v9at-p{grid-column:1 / -1}}
+.v9at-a .btn{min-height:38px}.v9at-dh em b{white-space:nowrap}
+.va-tabs button{min-height:36px}
+
+/* Salary List workspace */
+.v9sl-f{margin-bottom:14px}.v9sl-f .fbar{align-items:flex-start}.v9sl-f .fld{min-width:200px;flex:1 1 220px}.v9sl-f select{width:100%}
+.v9sl-h{margin-bottom:14px}
+.v9sl-hr{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.v9sl-tt{flex:1 1 220px;min-width:0}
+.v9sl-pr{display:flex;flex-wrap:wrap;gap:6px}
+.v9sl-tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line,rgba(127,127,127,.28));background:color-mix(in srgb,currentColor 5%,transparent)}
+.v9sl-warn{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;border:1px solid color-mix(in srgb,var(--warn,#d49a1a) 50%,transparent);background:color-mix(in srgb,var(--warn,#d49a1a) 10%,transparent)}
+.v9sl-warn svg.i{flex:0 0 auto;width:18px;height:18px;margin-top:2px;color:var(--warn,#d49a1a)}
+.v9sl-lk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.v9sl-st{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.28))}
+.v9sl-st b{display:block}.v9sl-st small{display:block;margin-top:3px;opacity:.78}
+.v9sl-st.k-ok{border-color:color-mix(in srgb,var(--ok,#2f9e63) 50%,transparent);background:color-mix(in srgb,var(--ok,#2f9e63) 9%,transparent)}
+.v9sl-st.k-warn{border-color:color-mix(in srgb,var(--warn,#d49a1a) 50%,transparent);background:color-mix(in srgb,var(--warn,#d49a1a) 9%,transparent)}
+.v9sl-st.k-bad{border-color:color-mix(in srgb,var(--bad,#c0392b) 50%,transparent);background:color-mix(in srgb,var(--bad,#c0392b) 8%,transparent)}
+.v9sl-adj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.v9sl-adj>div{padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.22))}.v9sl-adj small{display:block;opacity:.72}.v9sl-adj em{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:2px}
+.v9sl-as{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:13px;line-height:1.5;opacity:.9}.v9sl-as svg.i{flex:0 0 auto;width:16px;height:16px;margin-top:2px}
+.v9sl-acts{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.v9sl-acts .btn svg.i{width:14px;height:14px}
+#view .v9sl-f,#view .v9sl-h,#view .v9sl-st{position:static}
+@media (max-width:700px){.v9sl-adj{grid-template-columns:1fr}.v9sl-f .fld{min-width:100%}}
+
+/* Free slots */
+.fs-ks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fs-find{margin-bottom:12px}.fs-find .fld{min-width:150px;flex:1 1 150px}
+.fs-hit{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.6;background:color-mix(in srgb,var(--ok,#2f9e63) 10%,transparent);border:1px solid color-mix(in srgb,var(--ok,#2f9e63) 35%,transparent)}
+.fs-lk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
+.fs-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.fs-t{padding:0;overflow:hidden}
+.fs-th{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto 24px;gap:10px 14px;align-items:center;padding:14px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fs-nm b{display:block;overflow-wrap:anywhere}.fs-nm small{opacity:.65}
+.fs-tags{display:flex;gap:6px;flex-wrap:wrap}
+.fs-left{text-align:right;font-size:13px;white-space:nowrap}.fs-left b{font-size:16px}.fs-left small{opacity:.65}
+.fs-ar svg{width:18px;height:18px;transition:transform .18s ease}.fs-t.is-open .fs-ar svg{transform:rotate(180deg)}
+.fs-tb{padding:4px 16px 16px;border-top:1px solid var(--line,rgba(127,127,127,.2))}
+.fs-add{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0 14px}
+.fs-add label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;opacity:.9;flex:1 1 130px;min-width:0}
+.fs-add select,.fs-add input{width:100%}.fs-add .btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}.fs-add .btn svg.i{width:15px;height:15px}
+.fs-mine{margin-bottom:0}
+.fs-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.fs-sum>div{padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.22))}.fs-sum small{display:block;opacity:.7;font-size:11.5px}.fs-sum b{font-size:20px}
+.fs-legend{display:flex;gap:16px;font-size:12px;margin:2px 0 8px;opacity:.85}.fs-legend span{display:inline-flex;align-items:center;gap:6px}
+.fs-lg{display:inline-block;width:14px;height:10px;border-radius:3px}.fs-lg.c{background:var(--fs-c,#16584a)}.fs-lg.w{background:var(--fs-w,#a9d8c4)}
+.fs-axis{position:relative;height:16px;margin:0 92px 0 44px;font-size:10.5px;opacity:.65}.fs-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}.fs-axis span:first-child{transform:none}
+.fs-row{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:4px 0;padding:8px 0;border-top:1px solid var(--line,rgba(127,127,127,.15));align-items:start}
+.fs-d{font-weight:800;font-size:13px;padding-top:2px}
+.fs-g{min-width:0}
+.fs-bar{position:relative;height:14px;border-radius:7px;background:color-mix(in srgb,currentColor 8%,transparent);overflow:hidden}
+.fs-bar i{position:absolute;top:0;bottom:0}.fs-w{background:var(--fs-w,#a9d8c4)}.fs-c{background:var(--fs-c,#16584a);border-left:1px solid var(--card,#fff);border-right:1px solid var(--card,#fff)}
+.fs-fr{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin-top:7px;font-size:12px}
+.fs-fr>span{opacity:.65;margin-right:2px;min-width:30px}.fs-fr em{font-style:normal;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fs-w,#a9d8c4) 80%,transparent);background:color-mix(in srgb,var(--fs-w,#a9d8c4) 22%,transparent)}.fs-fr em small{opacity:.65;margin-left:4px}
+.fs-fr em.fs-none{border-color:transparent;background:none;opacity:.7;padding-left:0}
+.fs-s{text-align:right;font-size:12px;line-height:1.3;padding-top:1px}.fs-s b{font-size:13.5px}.fs-s small{display:block;opacity:.65}
+.fs-x{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-left:44px}
+.fs-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line,rgba(127,127,127,.3));background:none;color:inherit;font:inherit;font-size:12px;cursor:pointer;min-height:32px}.fs-chip:hover{border-color:var(--bad,#c0392b);color:var(--bad,#c0392b)}.fs-chip svg.i{width:12px;height:12px}
+@media (max-width:700px){.fs-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.fs-th{grid-template-columns:minmax(0,1fr) 24px}.fs-tags,.fs-left{grid-column:1 / 2;text-align:left}.fs-ar{grid-row:1;grid-column:2}.fs-axis{margin:0 0 0 34px}.fs-row{grid-template-columns:34px minmax(0,1fr)}.fs-s{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}.fs-s small{display:inline}.fs-x{padding-left:34px}.fs-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.fs-axis span:nth-child(even){display:none}}
+
 </style>
 <script>
 /* =====================================================================
@@ -15161,6 +15262,481 @@ V9Z.png = () => {
     .then(b => { V9Z.logIt('saved as picture'); const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = 'Salary-certificate-' + V9Z.D.men + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); })
     .catch(() => toast('This browser cannot make the picture. Use Print / PDF.'));
 };
+
+;
+/* =====================================================================
+   FTA · v9at — Attendance → "Students" view
+   Every student of every class on the routine, for the chosen month (or one day):
+     · what the mentor marked: Present, Late, Absent or Leave
+     · or, when the mentor has not sent anything, a plain "No update" so the office sees it at once
+     · a class the mentor reported as not held, or a mentor on approved leave, is named as such
+   Two lists: "By class" (one card per class, newest day first) and "By student" (totals per student).
+   The office can open the class from here to fill it in, and remind the mentor on WhatsApp.
+   Also: the Attendance page never goes blank. If the edit screen points at a class that no longer
+   exists (merged or removed) it returns to this list instead of showing "Nothing here yet".
+   Nothing is written to any record by this view; it only reads.
+   ===================================================================== */
+const V9AT = window.V9AT = { F: { m: '', d: '', men: '', st: '', q: '', tab: 'cls', n: 40 }, seen: false };
+
+V9AT.ST = { P: ['Present', 'ok'], L: ['Late', 'warn'], A: ['Absent', 'bad'], E: ['Leave', 'info'] };
+V9AT.can = () => ST.role !== 'Mentor' && ST.role !== 'Student';
+V9AT.canEdit = () => V9AT.can() && SCH.can('att', 'e');
+V9AT.arr = v => Array.isArray(v) ? v : [];
+V9AT.mins = t => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || '')); return m ? +m[1] * 60 + +m[2] : null; };
+V9AT.nowM = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
+V9AT.menName = id => { try { return SCH.mName(id); } catch (e) { return id || '—'; } };
+
+V9AT.days = m => {
+  const first = m + '-01', last = mEnd(m), end = last > TODAY ? TODAY : last, out = [];
+  if (first > TODAY) return out;
+  for (let d = first, n = 0; d <= end && n < 40; d = addDays(d, 1), n++) out.push(d);
+  return out;
+};
+
+/* one record per class on one day: scheduled on the routine, or marked without being scheduled */
+V9AT.item = (gid, day, e) => {
+  const g = SCH.grp(gid), key = gid + '|' + day, rec = SCH.ATT[key] || null, x = (SCH.ATTX && SCH.ATTX[key]) || {};
+  if (!g && !rec) return null;
+  const men = (e && e.mentor) || (g && g.mentor) || '';
+  const leave = V9AT.arr(SCH.LEAVE).find(l => l.mentor === men && l.date === day && !['Returned', 'Rejected', 'Declined'].includes(l.status) && (!l.gid || l.gid === gid));
+  const start = e ? V9AT.mins(e.start) : null, end = e ? V9AT.mins(e.end) : null;
+  let state;
+  if (x.held === 'Not held') state = 'notheld';
+  else if (rec) state = 'updated';
+  else if (leave) state = 'leave';
+  else if (day === TODAY && (end != null ? V9AT.nowM() < end : start != null && V9AT.nowM() < start)) state = 'upcoming';
+  else state = 'none';
+  const marks = (rec && rec.marks) || {}, ids = [];
+  V9AT.arr(e && e.stu).concat(V9AT.arr(g && g.stu), Object.keys(marks)).forEach(id => { if (id && !ids.includes(id) && stuOf(id)) ids.push(id); });
+  const why = x.why || {}, notes = (rec && rec.notes) || {};
+  const students = ids.map(id => ({ id, s: stuOf(id), v: marks[id] || '', note: notes[id] || why[id] || '' }));
+  return { key, gid, day, g: g || { name: gid, mentor: men, stu: [] }, men, start: e ? e.start : '', end: e ? e.end : '', extra: !e, rec, x, state, leave, students };
+};
+
+V9AT.build = () => {
+  const F = V9AT.F, days = F.d ? (F.d <= TODAY ? [F.d] : []) : V9AT.days(F.m), out = [];
+  days.forEach(day => {
+    const seen = {};
+    let sched = []; try { sched = V9AT.arr(SCH.rtDay(day)).filter(e => e && e.gid); } catch (e) { sched = []; }
+    sched.forEach(e => {
+      const key = e.gid + '|' + day;
+      if (seen[key]) { const it = seen[key]; V9AT.arr(e.stu).forEach(id => { if (stuOf(id) && !it.students.some(z => z.id === id)) it.students.push({ id, s: stuOf(id), v: (it.rec && it.rec.marks[id]) || '', note: '' }); }); return; }
+      const it = V9AT.item(e.gid, day, e); if (it) { seen[key] = it; out.push(it); }
+    });
+    Object.keys(SCH.ATT).forEach(key => {
+      const p = key.split('|'); if (p[1] !== day || seen[key]) return;
+      const it = V9AT.item(p[0], day, null); if (it) { seen[key] = it; out.push(it); }
+    });
+  });
+  return out.sort((a, b) => b.day.localeCompare(a.day) || (a.start || '99').localeCompare(b.start || '99') || a.g.name.localeCompare(b.g.name));
+};
+
+/* what to say about one student in one class */
+V9AT.label = (it, z) => {
+  if (z.v && V9AT.ST[z.v]) return { t: V9AT.ST[z.v][0], k: z.v };
+  if (it.state === 'notheld') return { t: 'Session not held', k: 'nh' };
+  if (it.state === 'leave') return { t: 'Mentor on leave', k: 'nh' };
+  if (it.state === 'upcoming') return { t: 'Class not over yet', k: 'nh' };
+  if (it.state === 'none') return { t: 'Mentor did not update', k: 'none' };
+  return { t: 'Not marked', k: 'none' };
+};
+V9AT.match = (it, z) => {
+  const F = V9AT.F, q = F.q.trim().toLowerCase();
+  if (F.men && it.men !== F.men) return false;
+  if (q && !((z.s.name || '') + ' ' + z.id + ' ' + it.g.name + ' ' + V9AT.menName(it.men)).toLowerCase().includes(q)) return false;
+  if (F.st) { const l = V9AT.label(it, z); if (F.st === 'none' ? l.k !== 'none' : l.k !== F.st) return false; }
+  return true;
+};
+
+V9AT.stats = items => {
+  const S = { cls: 0, upd: 0, none: 0, P: 0, L: 0, A: 0, E: 0, nm: 0 };
+  items.forEach(it => {
+    if (it.state === 'upcoming') return;
+    S.cls++; if (it.state === 'updated' || it.state === 'notheld') S.upd++; if (it.state === 'none') S.none++;
+    it.students.forEach(z => { if (z.v && S[z.v] != null) S[z.v]++; else if (it.state === 'updated') S.nm++; });
+  });
+  return S;
+};
+
+V9AT.set = (k, v) => { V9AT.F[k] = v; V9AT.F.n = 40; if (k === 'm') V9AT.F.d = ''; PAGES['ac-att'](); };
+V9AT.more = () => { V9AT.F.n += 40; PAGES['ac-att'](); };
+V9AT.open = (gid, d) => { SCH.OS.attView = 'edit'; SCH.TS.gid = gid; SCH.TS.date = d; SCH.TS.draft = null; PAGES['ac-att'](); };
+
+V9AT.remind = (men, gid, d) => {
+  const m = MENTORS.find(x => x.id === men), g = SCH.grp(gid); if (!m || !m.phone) { toast('This mentor has no phone number saved'); return; }
+  const t = 'Assalamu Alaikum ' + m.name + '. Please update the attendance for ' + (g ? g.name : 'your class') + ' on ' + SCH.fmtD(d) + ' in your Mentor Portal. Final Touch Academy';
+  window.open(waLink(m.phone, t), '_blank', 'noopener');
+};
+
+V9AT.stateMeta = it => {
+  const x = it.x || {};
+  if (it.state === 'updated') return { k: 'ok', t: 'Updated', s: (it.rec && it.rec.at ? esc(it.rec.at) : '') + (it.rec && it.rec.by ? ' · ' + esc(it.rec.by) : '') };
+  if (it.state === 'notheld') return { k: 'warn', t: 'Session not held', s: esc(x.heldWhy || 'No reason given') };
+  if (it.state === 'leave') return { k: 'info', t: 'Mentor on leave', s: esc((it.leave && it.leave.reason) || 'Approved leave') };
+  if (it.state === 'upcoming') return { k: 'n', t: 'Class not over yet', s: 'The mentor can still update' };
+  return { k: 'bad', t: 'Mentor did not update', s: 'Class time is over and nothing was sent' };
+};
+
+V9AT.chip = (it, z) => {
+  const l = V9AT.label(it, z);
+  return `<span class="v9at-p k-${l.k}" title="${esc((z.s.name || '') + ' · ' + l.t + (z.note ? ' · ' + z.note : ''))}"><b>${esc(z.s.name || z.id)}</b><i>${esc(l.t)}${z.note ? ' · ' + esc(z.note) : ''}</i></span>`;
+};
+
+V9AT.classCard = it => {
+  const M = V9AT.stateMeta(it), zs = it.students.filter(z => V9AT.match(it, z)), can = V9AT.canEdit();
+  const time = it.start ? `${esc(it.start)}${it.end ? '–' + esc(it.end) : ''}` : 'Not on the routine';
+  const act = can && it.state !== 'upcoming' ? `<button class="btn s" type="button" onclick="V9AT.open('${it.gid}','${it.day}')">${it.rec ? 'Edit' : 'Fill in'}</button>` : '';
+  const rem = V9AT.can() && it.state === 'none' ? `<button class="btn s" type="button" onclick="V9AT.remind('${it.men}','${it.gid}','${it.day}')">${ic('wa')}Remind</button>` : '';
+  return `<div class="v9at-c st-${it.state}"><div class="v9at-h"><div class="v9at-t"><b>${esc(it.g.name)}</b><small>${esc(V9AT.menName(it.men))} · ${time}</small></div><div class="v9at-s"><span class="v9at-st k-${M.k}">${esc(M.t)}</span>${M.s ? `<small>${M.s}</small>` : ''}</div><div class="v9at-a">${rem}${act}</div></div>
+  <div class="v9at-ps">${zs.length ? zs.map(z => V9AT.chip(it, z)).join('') : `<span class="v9at-e">${it.students.length ? 'No student matches the filter' : 'No student is assigned to this session'}</span>`}</div></div>`;
+};
+
+V9AT.byStudent = items => {
+  const by = {};
+  items.forEach(it => {
+    if (it.state === 'upcoming') return;
+    it.students.forEach(z => {
+      const o = by[z.id] || (by[z.id] = { id: z.id, s: z.s, P: 0, L: 0, A: 0, E: 0, none: 0, nh: 0, rows: [] });
+      const l = V9AT.label(it, z);
+      if (V9AT.ST[z.v]) o[z.v]++; else if (l.k === 'none') o.none++; else o.nh++;
+      o.rows.push({ it, z, l });
+    });
+  });
+  const q = V9AT.F.q.trim().toLowerCase();
+  return Object.values(by).filter(o => (!q || (o.s.name + ' ' + o.id).toLowerCase().includes(q)) && (!V9AT.F.men || o.rows.some(r => r.it.men === V9AT.F.men)) && (!V9AT.F.st || o.rows.some(r => (V9AT.F.st === 'none' ? r.l.k === 'none' : r.l.k === V9AT.F.st))))
+    .map(o => { const t = o.P + o.L + o.A; return Object.assign(o, { t, pc: t ? Math.round((o.P + o.L) / t * 100) : null }); })
+    .sort((a, b) => b.none - a.none || (a.pc == null) - (b.pc == null) || (a.pc || 0) - (b.pc || 0) || (a.s.name || '').localeCompare(b.s.name || ''));
+};
+
+V9AT.stuSheet = sid => {
+  const items = V9AT.build(), o = V9AT.byStudent(items).find(x => x.id === sid) || { s: stuOf(sid) || { name: sid }, rows: [], P: 0, L: 0, A: 0, E: 0, none: 0 };
+  const per = V9AT.F.d ? SCH.fmtD(V9AT.F.d) : mlab(V9AT.F.m);
+  sheet('ATTENDANCE · ' + per.toUpperCase(), esc(o.s.name || sid), `<div class="v9at-ks sm"><div><small>Present</small><b>${dg(o.P)}</b></div><div><small>Late</small><b>${dg(o.L)}</b></div><div><small>Absent</small><b class="bad">${dg(o.A)}</b></div><div><small>Leave</small><b>${dg(o.E)}</b></div><div><small>No update</small><b class="${o.none ? 'bad' : ''}">${dg(o.none)}</b></div></div>
+  ${o.rows.length ? `<div class="v9at-sl">${o.rows.map(r => `<div class="v9at-r"><span>${esc(SCH.fmtD(r.it.day))}</span><span><b>${esc(r.it.g.name)}</b><small>${esc(V9AT.menName(r.it.men))}</small></span><span class="v9at-p k-${r.l.k}"><i>${esc(r.l.t)}</i></span></div>`).join('')}</div>` : '<p class="sub">No sessions were found for this student in this period.</p>'}`, true);
+};
+
+V9AT.page = () => {
+  const F = V9AT.F; if (!F.m) F.m = (SCH.OS && SCH.OS.attM) || CUR;
+  const items = V9AT.build(), S = V9AT.stats(items), men = MENTORS.filter(m => m.status !== 'Inactive').map(m => [m.id, m.name]);
+  const tabs = [['stu', 'Students'], ['day', 'Day view'], ['month', 'Month view'], ['men', 'Teacher view'], ['fs', 'Free slots']].concat(typeof V9A !== 'undefined' && V9A.can && V9A.can() ? [['log', 'Log']] : []);
+  const chips = `<div class="chips" role="tablist" style="margin-bottom:14px">${tabs.map(t => `<button type="button" role="tab" class="${t[0] === 'stu' ? 'on' : ''}" onclick="SCH.OS.attView='${t[0]}';PAGES['ac-att']()">${t[1]}</button>`).join('')}</div>`;
+  const k = (cls, label, big, sub) => `<div class="v9at-k ${cls}"><small>${label}</small><b>${big}</b><em>${sub}</em></div>`;
+  const filt = `<div class="card flat v9at-f"><div class="fbar">${fld('Month', SCH.ym('v9at-m', F.m, "V9AT.set('m',v)"))}${fld('Day (optional)', `<input type="date" value="${esc(F.d)}" max="${TODAY}" onchange="V9AT.set('d',this.value)">`)}${fld('Mentor', `<select onchange="V9AT.set('men',this.value)">${opts([['', 'All mentors']].concat(men), F.men)}</select>`)}${fld('Show', `<select onchange="V9AT.set('st',this.value)">${opts([['', 'Everything'], ['P', 'Present'], ['L', 'Late'], ['A', 'Absent'], ['E', 'Leave'], ['none', 'No update']], F.st)}</select>`)}${fld('Search', `<input type="search" placeholder="Student, subject or mentor" value="${esc(F.q)}" oninput="V9AT.F.q=this.value;clearTimeout(V9AT.t);V9AT.t=setTimeout(()=>{V9AT.F.n=40;PAGES['ac-att']();var i=document.getElementById('v9at-q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)" id="v9at-q">`)}</div></div>`;
+  const ks = `<div class="v9at-ks">${k('', 'Sessions', dg(S.cls), 'on the routine or marked')}${k(S.none ? 'warn' : 'ok', 'Mentor updated', dg(S.upd) + ' / ' + dg(S.cls), S.none ? dg(S.none) + ' still waiting' : 'all sessions reported')}${k(S.none ? 'bad' : 'ok', 'Mentor did not update', dg(S.none), 'sessions with nothing sent')}${k('ok', 'Present', dg(S.P + S.L), S.L ? dg(S.L) + ' late' : 'students')}${k(S.A ? 'bad' : '', 'Absent', dg(S.A), 'marks of absent')}${k('', 'Leave', dg(S.E), 'marks of leave')}</div>`;
+  const sub = `<div class="va-tabs" role="tablist"><button type="button" role="tab" class="${F.tab === 'cls' ? 'on' : ''}" onclick="V9AT.set('tab','cls')">By session</button><button type="button" role="tab" class="${F.tab === 'stu' ? 'on' : ''}" onclick="V9AT.set('tab','stu')">By student</button></div>`;
+  let body;
+  if (F.tab === 'stu') {
+    const R = V9AT.byStudent(items);
+    body = R.length ? table([{ h: 'Student', c: 'ttl', f: o => person(o.s.name || o.id, o.id) }, { h: 'Present', r: 1, f: o => dg(o.P + o.L) }, { h: 'Absent', r: 1, f: o => o.A ? `<b style="color:var(--bad)">${dg(o.A)}</b>` : dg(0) }, { h: 'Leave', r: 1, f: o => dg(o.E) }, { h: 'No update', r: 1, f: o => o.none ? `<b style="color:var(--bad)">${dg(o.none)}</b>` : dg(0) }, { h: 'Rate', f: o => o.pc == null ? '—' : `<div style="min-width:110px"><b class="num" style="color:var(--${SCH.tone(o.pc)})">${o.pc}%</b>${SCH.bar(o.pc, SCH.tone(o.pc))}</div>` }], R, { cards: false, click: o => `V9AT.stuSheet('${o.id}')`, empty: 'No student matches.' })
+      : SCH.empty('No attendance or classes found for these filters.');
+  } else {
+    const shown = items.filter(it => {
+      if (F.men && it.men !== F.men) return false;
+      if (!F.st && !F.q) return true;
+      if (F.st === 'none' && it.state === 'none' && !F.q) return true;
+      return it.students.some(z => V9AT.match(it, z));
+    });
+    const vis = shown.slice(0, F.n), days = [];
+    vis.forEach(it => { let d = days[days.length - 1]; if (!d || d.day !== it.day) days.push(d = { day: it.day, a: [] }); d.a.push(it); });
+    body = vis.length ? `<div class="v9at-list">${days.map(d => { const none = d.a.filter(x => x.state === 'none').length; return `<div class="v9at-d"><div class="v9at-dh"><span>${ic('cal')}${esc(SCH.longDay(d.day).slice(0, 3))}, ${esc(SCH.fmtD(d.day))}</span><em>${dg(d.a.length)} ${d.a.length === 1 ? 'session' : 'sessions'}${none ? ' · <b>' + dg(none) + ' no update</b>' : ''}</em></div>${d.a.map(V9AT.classCard).join('')}</div>`; }).join('')}</div>${shown.length > vis.length ? `<div style="text-align:center;margin-top:12px">${SCH.btn('Show more (' + dg(shown.length - vis.length) + ' left)', 'V9AT.more()', { cls: 's' })}</div>` : ''}`
+      : SCH.empty(F.d && F.d > TODAY ? 'That day has not come yet.' : 'No sessions or attendance found for these filters. Sessions appear here from the routine; each mentor’s entry shows as soon as it is sent.');
+  }
+  SCH.page('', '', `${chips}${ks}${filt}${sub}${body}`);
+  const cy = document.querySelector('#view .v9at-f .sc-ym'); if (cy) cy.setAttribute('data-v9at', '1');
+};
+
+/* join the Attendance page: the new tab, a safe edit screen, and "Students" first */
+(() => {
+  const p0 = PAGES['ac-att'];
+  PAGES['ac-att'] = function () {
+    if (!V9AT.can()) return p0.apply(this, arguments);
+    if (!V9AT.seen) { V9AT.seen = true; if (!SCH.OS.attView || SCH.OS.attView === 'day') SCH.OS.attView = 'stu'; }
+    if (SCH.OS.attView === 'edit' && !(SCH.TS.gid && SCH.grp(SCH.TS.gid))) { SCH.OS.attView = 'stu'; SCH.TS.draft = null; }
+    if (SCH.OS.attView === 'stu') return V9AT.page();
+    const r = p0.apply(this, arguments);
+    const t = document.querySelector('#view .chips');
+    if (t && !t.querySelector('[data-stu]')) t.insertAdjacentHTML('afterbegin', `<button type="button" role="tab" data-stu onclick="SCH.OS.attView='stu';PAGES['ac-att']()">Students</button>`);
+    return r;
+  };
+})();
+
+;
+/* =====================================================================
+   FTA · v9sl — Salary List, mentor by mentor, month by month
+   Same idea as QIT's salary desk:
+     · pick a MONTH from one drop-down and a MENTOR from another
+     · All mentors: one clean table for that month (payable, paid, due, status)
+     · One mentor: pay rule, fees billed, salary, what was paid, what is due, the students behind the
+       number (fee, mentor share, academy net), bonus / deduction, every payment with Edit / Reverse,
+       and a month-by-month history. Salary certificate and statement are one tap away.
+   It reads Mentor Payroll and the salary payments that already exist and changes nothing by itself:
+   paying, editing and reversing use the same forms as before, so Accounts stay correct.
+   The old table used a sticky header that repainted late while scrolling (the "glitch"); this page has none.
+   ===================================================================== */
+const V9SL = window.V9SL = { F: { men: 'All', m: '' } };
+
+V9SL.num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+V9SL.run = m => PAYROLL[m] || { items: [], status: '' };
+V9SL.item = (m, men) => V9SL.run(m).items.find(i => i.mentor === men) || null;
+V9SL.net = it => it ? (it.net != null ? V9SL.num(it.net) : V9SL.num(it.gross) + V9SL.num(it.bonus) - V9SL.num(it.deduct)) : 0;
+V9SL.paid = (m, men) => { try { return V9SL.num(prPaid(m, men)); } catch (e) { return PRPAY.filter(p => p.month === m && p.mentor === men && !p.void).reduce((a, p) => a + V9SL.num(p.amt), 0); } };
+V9SL.ed = () => ST.role === 'Owner' || SCH.can('salary', 'e');
+V9SL.months = () => { const s = new Set(Object.keys(PAYROLL)); s.add(CUR); return [...s].sort().reverse(); };
+V9SL.prev = m => { const y = +m.slice(0, 4), k = +m.slice(5, 7); return k === 1 ? (y - 1) + '-12' : y + '-' + String(k - 1).padStart(2, '0'); };
+V9SL.next = m => { try { return nextM(m); } catch (e) { const y = +m.slice(0, 4), k = +m.slice(5, 7); return k === 12 ? (y + 1) + '-01' : y + '-' + String(k + 1).padStart(2, '0'); } };
+V9SL.unset = m => !!m && ['fixed', 'per_student', 'per_class', 'pct_fee', 'pct_collection'].includes(m.model) && !(V9SL.num(m.rate) > 0);
+V9SL.rule = m => { try { return V8.rule(m); } catch (e) { return (typeof MODELS !== 'undefined' && MODELS[m.model]) || m.model || '—'; } };
+V9SL.start = () => { const ms = V9SL.months(); if (!V9SL.F.m || !ms.includes(V9SL.F.m)) { const p = V9SL.prev(CUR); V9SL.F.m = ms.includes(p) ? p : CUR; } return V9SL.F.m; };
+V9SL.mlabel = m => mlab(m) + ' · paid in ' + mlab(V9SL.next(m));
+
+V9SL.status = (m, men) => {
+  const it = V9SL.item(m, men), net = V9SL.net(it), paid = V9SL.paid(m, men), st = V9SL.run(m).status;
+  if (!it || net <= 0) return paid > 0 ? { t: 'Paid', k: 'p-ok' } : { t: it ? 'No salary' : 'Not in payroll', k: '' };
+  if (paid >= net) return { t: 'Paid', k: 'p-ok' };
+  if (paid > 0) return { t: 'Part paid', k: 'p-warn' };
+  if (['Approved', 'Partially Paid', 'Paid'].includes(st)) return { t: 'To pay', k: 'p-warn' };
+  return { t: 'Payroll ' + (st || 'draft').toLowerCase(), k: 'p-info' };
+};
+
+V9SL.set = (k, v) => { V9SL.F[k] = v; PAGES['mn-salary'](); };
+V9SL.pick = id => { V9SL.F.men = id; try { SCH.SL.men = id; } catch (e) { } PAGES['mn-salary'](); window.scrollTo({ top: 0 }); };
+V9SL.pay = (m, men) => {
+  if (!V9SL.ed()) { toast('You do not have permission to record salary payments'); return; }
+  if (typeof MZ !== 'undefined' && MZ.on && MZ.on() && MZ.prOk && MZ.prOk(m) && MZ.prDlg) { MZ.prDlg(m, men); return; }
+  try { SCH.SL.men = men; } catch (e) { } SCH.salForm();
+};
+V9SL.openPayroll = (m, men) => { if (V9SL.item(m, men) && typeof prItem === 'function') prItem(m, men); else toast('This month has no payroll line for this mentor yet'); };
+
+/* the controls: month and mentor */
+V9SL.ctl = (men) => {
+  const ms = V9SL.months(), m = V9SL.F.m;
+  return `<div class="card flat v9sl-f"><div class="fbar">${fld('Salary month', `<select onchange="V9SL.set('m',this.value)">${opts(ms.map(x => [x, mlab(x) + (x === CUR ? ' (this month)' : '')]), m)}</select>`, 'Paid in ' + esc(mlab(V9SL.next(m))))}${fld('Mentor', `<select onchange="V9SL.pick(this.value)">${opts([['All', 'All mentors']].concat(MENTORS.filter(x => x.status !== 'Inactive' || V9SL.item(m, x.id) || V9SL.paid(m, x.id)).map(x => [x.id, x.name])), men)}</select>`)}</div></div>`;
+};
+
+V9SL.all = () => {
+  const m = V9SL.F.m, cert = typeof V9Z !== 'undefined' && V9Z.ok();
+  const rows = MENTORS.filter(x => x.status !== 'Inactive' || V9SL.item(m, x.id) || V9SL.paid(m, x.id)).map(x => {
+    const it = V9SL.item(m, x.id), net = V9SL.net(it), paid = V9SL.paid(m, x.id);
+    return { m: x, it, n: it ? V9AT.arr(it.lines).filter(l => V9SL.num(l.amt) !== 0 || l.who).length : 0, net, paid, due: Math.max(0, net - paid), st: V9SL.status(m, x.id) };
+  }).sort((a, b) => b.due - a.due || b.net - a.net || a.m.name.localeCompare(b.m.name));
+  const T = { net: rows.reduce((a, r) => a + r.net, 0), paid: rows.reduce((a, r) => a + Math.min(r.paid, r.net || r.paid), 0), due: rows.reduce((a, r) => a + r.due, 0) };
+  const unset = rows.filter(r => V9SL.unset(r.m)), run = V9SL.run(m);
+  const acts = (cert ? SCH.btn('Salary certificate', 'V9Z.open()', { icon: 'award' }) : '') + (V9SL.ed() ? SCH.btn('Record a salary payment', 'SCH.salForm()', { cls: 'p', icon: 'plus' }) : '');
+  const kp = `<div class="kpis">${SCH.kpi({ basis: 'Month', label: 'Salary for ' + mlab(m), icon: 'payroll', value: money(T.net), sub: 'Payroll: ' + (run.status || 'not started'), lead: true })}${SCH.kpi({ basis: 'Month', label: 'Paid', icon: 'check', value: money(T.paid), tone: 'ok' })}${SCH.kpi({ basis: 'Month', label: 'Still due', icon: 'alert', value: money(T.due), tone: T.due ? 'bad' : 'ok' })}${SCH.kpi({ basis: 'Now', label: 'Pay rule not set', icon: 'alert', value: dg(unset.length), sub: unset.length ? 'Shown as 0 until the Owner sets it' : 'Every mentor has a rule', tone: unset.length ? 'warn' : 'ok' })}</div>`;
+  const warn = unset.length ? `<div class="v9sl-warn">${ic('info')}<div><b>${dg(unset.length)} ${unset.length === 1 ? 'mentor has' : 'mentors have'} no pay rule yet.</b> Their salary stays at BDT 0 until the Owner sets it: ${unset.slice(0, 6).map(r => `<button type="button" class="v9sl-lk" onclick="menView('${r.m.id}')">${esc(r.m.name)}</button>`).join(', ')}${unset.length > 6 ? ' and ' + dg(unset.length - 6) + ' more' : ''}.</div></div>` : '';
+  const tbl = table([
+    { h: 'Mentor', c: 'ttl', f: r => person(r.m.name, V9SL.rule(r.m)) },
+    { h: 'Students', r: 1, f: r => dg(r.n) },
+    { h: 'Salary', r: 1, f: r => money(r.net) },
+    { h: 'Paid', r: 1, f: r => money(r.paid) },
+    { h: 'Due', r: 1, f: r => r.due ? `<b style="color:var(--bad)">${money(r.due)}</b>` : money(0) },
+    { h: 'Status', f: r => pill(r.st.t, r.st.k) + (V9SL.unset(r.m) ? '<br><small class="sub">Pay rule not set</small>' : '') },
+    { h: '', c: 'act', f: r => `<span class="v9sl-acts"><button class="btn s" type="button" onclick="event.stopPropagation();V9SL.pick('${r.m.id}')">Open</button>${cert ? `<button class="btn s" type="button" onclick="event.stopPropagation();V9Z.open('${r.m.id}')">${ic('award')}Certificate</button>` : ''}</span>` }
+  ], rows, { cards: false, click: r => `V9SL.pick('${r.m.id}')`, empty: 'No mentors yet.' });
+  SCH.page(acts, '', `${V9SL.ctl('All')}${kp}${warn}${tbl}`);
+};
+
+V9SL.one = id => {
+  const m = V9SL.F.m, men = MENTORS.find(x => x.id === id);
+  if (!men) { V9SL.F.men = 'All'; return V9SL.all(); }
+  const it = V9SL.item(m, id), run = V9SL.run(m), net = V9SL.net(it), paid = V9SL.paid(m, id), due = Math.max(0, net - paid), st = V9SL.status(m, id);
+  const cert = typeof V9Z !== 'undefined' && V9Z.ok(), ed = V9SL.ed(), approved = ['Approved', 'Partially Paid', 'Paid'].includes(run.status);
+  let share = []; try { share = V8.share(id, [m]); } catch (e) { share = []; }
+  const feeOf = who => { const r = share.find(x => { try { return stuOf(x.stu).name + ' · ' + progName(x.prog) === who; } catch (e) { return false; } }); return r || null; };
+  const lines = V9AT.arr(it && it.lines);
+  const billed = lines.reduce((a, l) => a + V9SL.num((feeOf(l.who) || {}).fee), 0);
+  const rows = lines.map(l => { const r = feeOf(l.who); return { l, fee: r ? r.fee : null, tp: r && r.fee ? Math.round(V9SL.num(l.amt) / r.fee * 1000) / 10 : null }; });
+  const names = lines.map(l => String(l.who || '').split(' · ')[0]);
+  const assigned = []; SCH.GROUPS.filter(g => g.mentor === id && g.status !== 'Archived').forEach(g => V9AT.arr(g.stu).forEach(s => { const o = stuOf(s); if (o && !names.includes(o.name) && !assigned.some(x => x.id === s)) assigned.push({ id: s, name: o.name, g: g.name }); }));
+  const acts = (cert ? SCH.btn('Salary certificate', `V9Z.open('${id}')`, { icon: 'award' }) : '') + SCH.btn('Statement', `openReport('mstate','${id}')`, { icon: 'download' }) + SCH.btn('Mentor profile', `menView('${id}')`, { icon: 'users' });
+  const head = `<div class="card v9sl-h"><div class="v9sl-hr"><div>${SCH.btn('‹ All mentors', "V9SL.pick('All')", { cls: 's' })}</div><div class="v9sl-tt">${person(men.name, id + (men.subjects ? ' · ' + men.subjects : ''))}</div><div class="v9sl-pr"><span class="v9sl-tag">${esc(V9SL.rule(men))}</span>${men.join ? `<span class="v9sl-tag">Joined ${esc(fdate(men.join))}</span>` : ''}${men.phone ? `<span class="v9sl-tag">${esc(men.phone)}</span>` : ''}${men.pay ? `<span class="v9sl-tag">Pays to ${esc(men.pay)}</span>` : ''}</div></div></div>`;
+  const unsetNote = V9SL.unset(men) ? `<div class="v9sl-warn">${ic('info')}<div><b>No pay rule is set for ${esc(men.name)}.</b> The salary stays BDT 0 until the Owner sets it in the mentor profile (${esc(V9SL.rule(men))}). <button type="button" class="v9sl-lk" onclick="menView('${id}')">Open the profile</button></div></div>` : '';
+  const kp = `<div class="kpis">${SCH.kpi({ basis: 'Month', label: 'Fees billed to their students', icon: 'students', value: money(billed), sub: dg(rows.length) + ' ' + (rows.length === 1 ? 'student line' : 'student lines'), lead: true })}${SCH.kpi({ basis: 'Month', label: 'Salary for ' + mlab(m), icon: 'payroll', value: money(net), sub: it ? (V9SL.num(it.bonus) || V9SL.num(it.deduct) ? 'Bonus ' + money(it.bonus) + ' · Deduction ' + money(it.deduct) : 'No bonus or deduction') : 'Not in payroll yet' })}${SCH.kpi({ basis: 'Month', label: 'Paid', icon: 'check', value: money(paid), tone: 'ok' })}${SCH.kpi({ basis: 'Month', label: 'Still due', icon: 'alert', value: money(due), tone: due ? 'bad' : 'ok' })}</div>`;
+  let banner;
+  if (!it || net <= 0) banner = `<div class="v9sl-st k-n"><div><b>Salary for ${esc(mlab(m))}</b><small>${it ? 'Nothing to pay this month.' : 'This mentor has no payroll line for this month.'}</small></div></div>`;
+  else if (due <= 0) banner = `<div class="v9sl-st k-ok"><div><b>Salary for ${esc(mlab(m))} (paid in ${esc(mlab(V9SL.next(m)))}) · fully paid</b><small>${money(paid)} paid. To change it, edit or reverse the payment below.</small></div><span class="pill p-ok">Paid</span></div>`;
+  else if (!approved) banner = `<div class="v9sl-st k-warn"><div><b>Salary for ${esc(mlab(m))} · ${money(net)}</b><small>Payroll for this month is ${esc((run.status || 'draft').toLowerCase())}. It must be approved in Mentor Payroll before it can be paid.</small></div>${SCH.btn('Open Mentor Payroll', "go('payroll')", { cls: 's' })}</div>`;
+  else banner = `<div class="v9sl-st k-bad"><div><b>Salary for ${esc(mlab(m))} (paid in ${esc(mlab(V9SL.next(m)))}) · ${money(due)} due</b><small>${paid ? money(paid) + ' paid so far.' : 'Nothing paid yet.'}</small></div><span class="v9sl-acts">${ed && !['Approved', 'Partially Paid', 'Paid'].includes('') ? '' : ''}${ed ? `<button class="btn p" type="button" onclick="V9SL.pay('${m}','${id}')">${ic('edit')}Record payment</button>` : ''}</span></div>`;
+  const roster = rows.length ? table([
+    { h: 'Student · subject', c: 'ttl', f: r => `<b>${esc(r.l.who || '—')}</b>${r.l.calc ? `<br><small class="sub">${esc(r.l.method || '')} · ${esc(r.l.calc)}</small>` : ''}` },
+    { h: 'Fee', r: 1, f: r => r.fee == null ? '—' : money(r.fee) },
+    { h: 'Mentor share', r: 1, f: r => `<b>${money(r.l.amt)}</b>` },
+    { h: '%', r: 1, f: r => r.tp == null ? '—' : r.tp + '%' },
+    { h: 'Academy net', r: 1, f: r => r.fee == null ? '—' : money(r.fee - V9SL.num(r.l.amt)) }
+  ], rows, { cards: false, empty: 'No students for this month.', foot: ['<b>Total</b>', money(billed), `<b class="num">${money(lines.reduce((a, l) => a + V9SL.num(l.amt), 0))}</b>`, '', money(billed - lines.reduce((a, l) => a + (feeOf(l.who) ? V9SL.num(l.amt) : 0), 0))] })
+    : SCH.empty('No student fee lines for ' + esc(mlab(m)) + '. Lines appear when the month’s invoices are approved.');
+  const adjBtn = it && ed && ['Draft', 'Reviewed'].includes(run.status) ? `<p class="v9sl-as">${ic('info')}<span>To give more or less than the amount above, use <button type="button" class="v9sl-lk" onclick="V9SL.openPayroll('${m}','${id}')">Payroll details → Add adjustment</button>. A reason is required and is shown on the salary slip.</span></p>` : '';
+  const adj = it && (V9SL.num(it.bonus) || V9SL.num(it.deduct)) ? `<div class="v9sl-adj"><div><small>Bonus</small><b>${money(it.bonus)}</b>${it.bonusNote ? `<em>${esc(it.bonusNote)}</em>` : ''}</div><div><small>Deduction</small><b>${money(it.deduct)}</b>${it.deductNote ? `<em>${esc(it.deductNote)}</em>` : ''}</div></div>` : '';
+  const rosterCard = SCH.card('Students behind this salary', esc(mlab(m)) + ' · the same numbers Mentor Payroll uses', roster + adj + adjBtn + (assigned.length ? `<p class="v9sl-as">${ic('info')}<span><b>Assigned but without a fee line this month:</b> ${assigned.slice(0, 8).map(a => esc(a.name)).join(', ')}${assigned.length > 8 ? ' and ' + dg(assigned.length - 8) + ' more' : ''}. They appear once their invoice for ${esc(mlab(m))} is approved.</span></p>` : ''), it ? SCH.btn('Payroll details', `V9SL.openPayroll('${m}','${id}')`, { cls: 's' }) : '');
+  const L = PRPAY.filter(p => p.mentor === id).sort((a, b) => a.date < b.date ? 1 : -1);
+  const histPay = SCH.card('Salary payments', dg(L.length) + (L.length === 1 ? ' payment' : ' payments') + ' to ' + esc(men.name), table([
+    { h: 'Paid on', f: p => fdate(p.date) },
+    { h: 'For', c: 'ttl', f: p => `<b>${esc(mlab(p.month))}</b>${p.note ? `<br><small class="sub">${esc(p.note)}</small>` : ''}` },
+    { h: 'Account', f: p => esc(accName(p.acct)) },
+    { h: 'Amount', r: 1, f: p => p.void ? `<s style="opacity:.6">${money(p.orig || 0)}</s><br><small class="sub">Reversed</small>` : `<b>${money(p.amt)}</b>` },
+    { h: '', c: 'act', f: p => ed && !p.void ? `<span class="v9sl-acts"><button class="btn s" type="button" onclick="SCH.salForm('${p.id}')">${ic('edit')}Edit</button><button class="btn s" type="button" onclick="SCH.salRev('${p.id}')">Reverse</button></span>` : '' }
+  ], L, { cards: false, empty: 'No salary has been paid to this mentor yet.' }));
+  const ms = V9SL.months().filter(x => V9SL.item(x, id) || V9SL.paid(x, id));
+  const histMon = SCH.card('Month by month', 'Click a month to open it', table([
+    { h: 'Month', c: 'ttl', f: x => `<b>${esc(mlab(x))}</b>` },
+    { h: 'Payroll', f: x => esc(V9SL.run(x).status || '—') },
+    { h: 'Salary', r: 1, f: x => money(V9SL.net(V9SL.item(x, id))) },
+    { h: 'Paid', r: 1, f: x => money(V9SL.paid(x, id)) },
+    { h: 'Due', r: 1, f: x => { const d = Math.max(0, V9SL.net(V9SL.item(x, id)) - V9SL.paid(x, id)); return d ? `<b style="color:var(--bad)">${money(d)}</b>` : money(0); } }
+  ], ms, { cards: false, click: x => `V9SL.set('m','${x}')`, empty: 'No payroll for this mentor yet.' }));
+  SCH.page(acts, '', `${V9SL.ctl(id)}${head}${kp}${unsetNote}${banner}${rosterCard}${histPay}${histMon}`);
+};
+
+(() => {
+  const p0 = PAGES['mn-salary'];
+  PAGES['mn-salary'] = function () {
+    try {
+      V9SL.start();
+      const want = (typeof SCH.SL === 'object' && SCH.SL.men && SCH.SL.men !== 'All' && V9SL.F.men === 'All' && !V9SL._pickedAll) ? SCH.SL.men : V9SL.F.men;
+      V9SL.F.men = want || 'All';
+      return V9SL.F.men === 'All' ? V9SL.all() : V9SL.one(V9SL.F.men);
+    } catch (e) {
+      console.warn('[FTA] salary list', e); if (window.FTA && FTA.errors) FTA.errors.push('mn-salary: ' + e.message);
+      return p0.apply(this, arguments);
+    }
+  };
+})();
+
+;
+/* =====================================================================
+   FTA · v9fs — Free slots
+   Each teacher adds the weekly windows when they are willing to teach (day, from, to).
+   The routine's classes are taken out of those windows, so the office sees at once:
+     · how many hours of each teacher's offer are already filled with classes
+     · how many are still free, and exactly when
+   A teacher adds and removes their own windows on My Routine; the office sees every teacher
+   under Attendance → Free slots, and can find a teacher who is free at a given day and time.
+   Windows are saved on the teacher's own profile record (field `freeSlots`), so they sync like the rest.
+   ===================================================================== */
+const V9FS = window.V9FS = { F: { q: '', only: '', fd: 'Sat', ft: '', fl: 45, open: {} } };
+
+V9FS.D7 = () => (SCH.DAYS7 && SCH.DAYS7.length ? SCH.DAYS7 : ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri']);
+V9FS.dayName = d => (SCH.DAYL && SCH.DAYL[d]) || d;
+V9FS.m = t => { const x = /^(\d{1,2}):(\d{2})/.exec(String(t || '')); return x ? +x[1] * 60 + +x[2] : 0; };
+V9FS.hm = n => { n = Math.max(0, Math.round(n)); const h = Math.floor(n / 60), m = n % 60; return (h ? h + 'h' : '') + (h && m ? ' ' : '') + (m || !h ? m + 'm' : ''); };
+V9FS.t12 = n => { n = ((Math.round(n) % 1440) + 1440) % 1440; let h = Math.floor(n / 60); const m = n % 60, ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + String(m).padStart(2, '0') + ' ' + ap; };
+V9FS.me = () => { try { return ST.role === 'Mentor' ? SCH.mentor() : ''; } catch (e) { return ''; } };
+V9FS.can = mid => ST.role === 'Mentor' ? mid === V9FS.me() : (ST.role !== 'Student' && ST.role !== 'Viewer' && SCH.can('rout', 'e'));
+V9FS.slots = m => Array.isArray(m && m.freeSlots) ? m.freeSlots.filter(x => x && x.d && x.s && x.e && V9FS.m(x.s) < V9FS.m(x.e)) : [];
+
+V9FS.merge = list => { const a = list.filter(x => x[1] > x[0]).sort((p, q) => p[0] - q[0]), out = []; a.forEach(x => { const l = out[out.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else out.push([x[0], x[1]]); }); return out; };
+V9FS.minus = (win, busy) => { const out = []; win.forEach(w => { let s = w[0]; busy.forEach(b => { if (b[1] <= s || b[0] >= w[1]) return; if (b[0] > s) out.push([s, b[0]]); s = Math.max(s, b[1]); }); if (s < w[1]) out.push([s, w[1]]); }); return out; };
+
+/* one teacher, one day: offered windows, classes and what is left */
+V9FS.day = (m, d) => {
+  const win = V9FS.merge(V9FS.slots(m).filter(x => x.d === d).map(x => [V9FS.m(x.s), V9FS.m(x.e)]));
+  const cls = (SCH.RT || []).filter(e => e.mentor === m.id && e.day === d && e.start && e.end).map(e => ({ e, a: V9FS.m(e.start), b: V9FS.m(e.end) })).sort((p, q) => p.a - q.a);
+  const busy = V9FS.merge(cls.map(c => [c.a, c.b]));
+  const free = V9FS.minus(win, busy);
+  const sum = L => L.reduce((t, x) => t + (x[1] - x[0]), 0);
+  const inWin = sum(win) - sum(free);
+  return { d, win, cls, free, offered: sum(win), filled: inWin, left: sum(free) };
+};
+V9FS.week = m => {
+  const days = V9FS.D7().map(d => V9FS.day(m, d));
+  const T = days.reduce((t, x) => ({ offered: t.offered + x.offered, filled: t.filled + x.filled, left: t.left + x.left, cls: t.cls + x.cls.length, gaps: t.gaps + x.free.length }), { offered: 0, filled: 0, left: 0, cls: 0, gaps: 0 });
+  return { days, T, n: V9FS.slots(m).length };
+};
+
+V9FS.bar = x => {
+  const pc = n => (n / 1440 * 100).toFixed(2) + '%', w = (a, b) => ((b - a) / 1440 * 100).toFixed(2) + '%';
+  return `<div class="fs-bar" role="img" aria-label="${esc(V9FS.dayName(x.d))}: ${esc(V9FS.hm(x.left))} free, ${x.cls.length} sessions">${x.win.map(r => `<i class="fs-w" style="left:${pc(r[0])};width:${w(r[0], r[1])}"></i>`).join('')}${x.cls.map(c => `<i class="fs-c" title="${esc(SCH.rtTitle ? SCH.rtTitle(c.e) : 'Class')} · ${esc(V9FS.t12(c.a))}–${esc(V9FS.t12(c.b))}" style="left:${pc(c.a)};width:${w(c.a, c.b)}"></i>`).join('')}</div>`;
+};
+V9FS.axis = () => `<div class="fs-axis" aria-hidden="true">${[0, 3, 6, 9, 12, 15, 18, 21].map(h => `<span style="left:${(h / 24 * 100).toFixed(2)}%">${h === 0 ? '12 AM' : h === 12 ? '12 PM' : (h % 12) + (h < 12 ? ' AM' : ' PM')}</span>`).join('')}</div>`;
+
+V9FS.chart = (m, edit) => {
+  const W = V9FS.week(m);
+  const rows = W.days.map(x => {
+    const has = x.offered || x.cls.length;
+    return `<div class="fs-row"><div class="fs-d">${esc(V9FS.dayName(x.d).slice(0, 3))}</div><div class="fs-g">${V9FS.bar(x)}${x.free.length ? `<div class="fs-fr"><span>Free</span>${x.free.map(r => `<em>${esc(V9FS.t12(r[0]))} – ${esc(V9FS.t12(r[1]))} <small>${esc(V9FS.hm(r[1] - r[0]))}</small></em>`).join('')}</div>` : (x.offered ? '<div class="fs-fr"><span>Free</span><em class="fs-none">Fully booked</em></div>' : '<div class="fs-fr"><span></span><em class="fs-none">' + (has ? 'Booked only, no free slot offered' : 'No slot offered') + '</em></div>')}</div><div class="fs-s">${x.offered ? `<b>${esc(V9FS.hm(x.left))}</b> left<small>${esc(V9FS.hm(x.filled))} booked</small>` : (x.cls.length ? `<small>${x.cls.length} ${x.cls.length === 1 ? 'session' : 'sessions'}</small>` : '')}</div>${edit ? `<div class="fs-x">${V9FS.slots(m).filter(s => s.d === x.d).map(s => `<button type="button" class="fs-chip" onclick="V9FS.del('${m.id}','${esc(s.id)}')" aria-label="Remove ${esc(V9FS.t12(V9FS.m(s.s)))} to ${esc(V9FS.t12(V9FS.m(s.e)))}">${esc(V9FS.t12(V9FS.m(s.s)))} – ${esc(V9FS.t12(V9FS.m(s.e)))} ${ic('x')}</button>`).join('')}</div>` : ''}</div>`;
+  }).join('');
+  return `<div class="fs-legend"><span><i class="fs-lg c"></i>Class</span><span><i class="fs-lg w"></i>Free to teach</span></div>${V9FS.axis()}${rows}`;
+};
+
+V9FS.form = mid => `<form class="fs-add" onsubmit="event.preventDefault();V9FS.add('${mid}',this)"><label>Day<select name="d">${opts([['*', 'Every day']].concat(V9FS.D7().map(d => [d, V9FS.dayName(d)])), 'Sat')}</select></label><label>From<input type="time" name="s" value="16:00" required></label><label>To<input type="time" name="e" value="22:00" required></label><button class="btn p" type="submit">${ic('plus')}Add free slot</button></form>`;
+
+V9FS.add = (mid, f) => {
+  const m = MENTORS.find(x => x.id === mid); if (!m || !V9FS.can(mid)) { toast('You cannot change this teacher’s slots'); return; }
+  const d = f.d.value, s = f.s.value, e = f.e.value;
+  if (!s || !e || V9FS.m(s) >= V9FS.m(e)) { toast('“To” must be later than “From”'); return; }
+  const days = d === '*' ? V9FS.D7().filter(x => x !== 'Fri') : [d], cur = V9FS.slots(m).slice();
+  days.forEach(x => { if (!cur.some(c => c.d === x && c.s === s && c.e === e)) cur.push({ id: 'FS' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + x, d: x, s, e }); });
+  m.freeSlots = cur;
+  try { log('Free slots', m.name, 'Added ' + (d === '*' ? 'Sat–Thu' : V9FS.dayName(d)) + ' ' + V9FS.t12(V9FS.m(s)) + ' – ' + V9FS.t12(V9FS.m(e))); } catch (x) { }
+  toast('Free slot added'); V9FS.redraw();
+};
+V9FS.del = (mid, id) => {
+  const m = MENTORS.find(x => x.id === mid); if (!m || !V9FS.can(mid)) { toast('You cannot change this teacher’s slots'); return; }
+  m.freeSlots = V9FS.slots(m).filter(x => x.id !== id); toast('Free slot removed'); V9FS.redraw();
+};
+V9FS.redraw = () => { if (ST.role === 'Mentor') PAGES['tp-routine'](); else PAGES['ac-att'](); };
+
+/* the teacher's own block, on My Routine */
+V9FS.mine = () => {
+  const mid = V9FS.me(), m = MENTORS.find(x => x.id === mid); if (!m) return '';
+  const W = V9FS.week(m), none = !W.n;
+  return `<div class="card fs-mine"><div class="ch"><div><h2>My free slots</h2><p>Add the days and times you are happy to teach. Your classes are taken out of them, so the office can see what is still free.</p></div></div>
+  ${V9FS.form(mid)}
+  ${none ? SCH.empty('No free slots yet. Add the times you can teach, for example Saturday 4:00 PM to 10:00 PM.') : `<div class="fs-sum"><div><small>Offered</small><b>${esc(V9FS.hm(W.T.offered))}</b></div><div><small>Booked</small><b>${esc(V9FS.hm(W.T.filled))}</b></div><div><small>Still free</small><b>${esc(V9FS.hm(W.T.left))}</b></div></div>${V9FS.chart(m, true)}`}</div>`;
+};
+
+/* the office: every teacher */
+V9FS.find = () => {
+  const F = V9FS.F, t = F.ft ? V9FS.m(F.ft) : null, L = F.fl;
+  if (t == null || !F.ft) return '';
+  const hits = MENTORS.filter(m => m.status !== 'Inactive').filter(m => V9FS.day(m, F.fd).free.some(r => r[0] <= t && t + L <= r[1]));
+  return `<div class="fs-hit"><b>${hits.length ? dg(hits.length) + (hits.length === 1 ? ' teacher is' : ' teachers are') + ' free' : 'No teacher is free'}</b> on ${esc(V9FS.dayName(F.fd))} at ${esc(V9FS.t12(t))} for ${L} min${hits.length ? ': ' + hits.map(m => `<button type="button" class="fs-lk" onclick="V9FS.F.open['${m.id}']=true;V9FS.F.q='${esc(m.name).replace(/'/g, '')}';PAGES['ac-att']()">${esc(m.name)}</button>`).join(', ') : '. Try another time or duration.'}</div>`;
+};
+
+V9FS.page = () => {
+  const F = V9FS.F, q = F.q.trim().toLowerCase();
+  const all = MENTORS.filter(m => m.status !== 'Inactive').map(m => ({ m, W: V9FS.week(m) }));
+  const list = all.filter(r => (!q || (r.m.name + ' ' + r.m.id).toLowerCase().includes(q)) && (F.only !== 'free' || r.W.T.left > 0) && (F.only !== 'none' || !r.W.n));
+  list.sort((a, b) => b.W.T.left - a.W.T.left || a.m.name.localeCompare(b.m.name));
+  const T = all.reduce((t, r) => ({ off: t.off + r.W.T.offered, fill: t.fill + r.W.T.filled, left: t.left + r.W.T.left, set: t.set + (r.W.n ? 1 : 0) }), { off: 0, fill: 0, left: 0, set: 0 });
+  const k = (l, b, s) => `<div class="v9at-k"><small>${l}</small><b>${b}</b><em>${s}</em></div>`;
+  const ks = `<div class="v9at-ks fs-ks">${k('Teachers', dg(all.length), dg(T.set) + ' added slots')}${k('Offered / week', esc(V9FS.hm(T.off)), 'all teachers together')}${k('Booked', esc(V9FS.hm(T.fill)), T.off ? Math.round(T.fill / T.off * 100) + '% of offered' : '—')}${k('Still free', esc(V9FS.hm(T.left)), 'can take new students')}</div>`;
+  const find = `<div class="card flat fs-find"><div class="fbar">${fld('Find a free teacher: day', `<select onchange="V9FS.F.fd=this.value;PAGES['ac-att']()">${opts(V9FS.D7().map(d => [d, V9FS.dayName(d)]), F.fd)}</select>`)}${fld('Time', `<input type="time" value="${esc(F.ft)}" onchange="V9FS.F.ft=this.value;PAGES['ac-att']()">`)}${fld('Class length', `<select onchange="V9FS.F.fl=+this.value;PAGES['ac-att']()">${opts([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hours'], [120, '2 hours']], F.fl)}</select>`)}</div>${V9FS.find()}</div>`;
+  const bar = `<div class="card flat v9at-f"><div class="fbar">${fld('Search', `<input type="search" id="fs-q" placeholder="Teacher name or ID" value="${esc(F.q)}" oninput="V9FS.F.q=this.value;clearTimeout(V9FS.t);V9FS.t=setTimeout(()=>{PAGES['ac-att']();var i=document.getElementById('fs-q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)">`)}${fld('Show', `<select onchange="V9FS.F.only=this.value;PAGES['ac-att']()">${opts([['', 'All teachers'], ['free', 'With free time'], ['none', 'No slots added']], F.only)}</select>`)}</div></div>`;
+  const cards = list.length ? list.map(r => {
+    const open = !!F.open[r.m.id] || list.length === 1, W = r.W, can = V9FS.can(r.m.id);
+    return `<div class="card fs-t ${open ? 'is-open' : ''}"><button type="button" class="fs-th" aria-expanded="${open}" onclick="V9FS.F.open['${r.m.id}']=${!open};PAGES['ac-att']()"><span class="fs-nm"><b>${esc(r.m.name)}</b><small>${esc(r.m.id)}</small></span><span class="fs-tags">${W.n ? `<span class="pill p-ok">${dg(W.n)} ${W.n === 1 ? 'slot' : 'slots'}</span>` : '<span class="pill p-n">No slots added</span>'}<span class="pill p-n">${dg(W.T.cls)} ${W.T.cls === 1 ? 'session' : 'sessions'}</span></span><span class="fs-left">${W.n ? `<b>${esc(V9FS.hm(W.T.left))}</b> left <small>/ week</small>` : ''}</span><span class="fs-ar">${ic('chev')}</span></button>${open ? `<div class="fs-tb">${can ? V9FS.form(r.m.id) : ''}${W.n || W.T.cls ? V9FS.chart(r.m, can) : SCH.empty('This teacher has not added free slots yet.')}</div>` : ''}</div>`;
+  }).join('') : SCH.empty('No teacher matches.');
+  SCH.page('', '', `${V9FS.chips()}${ks}${find}${bar}<div class="fs-list">${cards}</div>`);
+};
+V9FS.chips = () => {
+  const tabs = [['stu', 'Students'], ['day', 'Day view'], ['month', 'Month view'], ['men', 'Teacher view'], ['fs', 'Free slots']].concat(typeof V9A !== 'undefined' && V9A.can && V9A.can() ? [['log', 'Log']] : []);
+  return `<div class="chips" role="tablist" style="margin-bottom:14px">${tabs.map(t => `<button type="button" role="tab" class="${t[0] === 'fs' ? 'on' : ''}" onclick="SCH.OS.attView='${t[0]}';PAGES['ac-att']()">${t[1]}</button>`).join('')}</div>`;
+};
+
+(() => {
+  const a0 = PAGES['ac-att'];
+  PAGES['ac-att'] = function () {
+    if (ST.role === 'Mentor' || ST.role === 'Student') return a0.apply(this, arguments);
+    if (SCH.OS.attView === 'fs') return V9FS.page();
+    const r = a0.apply(this, arguments);
+    const c = document.querySelector('#view .chips');
+    if (c && !c.querySelector('[data-fs]') && ![...c.children].some(x => /^Free slots$/.test(x.textContent.trim()))) {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-fs', ''); b.textContent = 'Free slots'; b.onclick = () => { SCH.OS.attView = 'fs'; PAGES['ac-att'](); };
+      const log = [...c.children].find(x => /^Log$/.test(x.textContent.trim())); c.insertBefore(b, log || null);
+    }
+    return r;
+  };
+  const r0 = PAGES['tp-routine'];
+  PAGES['tp-routine'] = function () {
+    const r = r0.apply(this, arguments);
+    try {
+      const wk = document.querySelector('#view .rt-wk'), card = wk && wk.closest('.card');
+      if (card && !document.querySelector('#view .fs-mine')) card.insertAdjacentHTML('beforebegin', V9FS.mine() + '<div style="height:12px"></div>');
+    } catch (e) { console.warn('[FTA] free slots', e); }
+    return r;
+  };
+})();
 
 </script>
 <script>document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('pm-paused',document.hidden)});</script>
