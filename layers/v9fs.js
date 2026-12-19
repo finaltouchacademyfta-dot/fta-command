@@ -69,7 +69,7 @@ V9FS.del = (mid, id) => {
   const m = MENTORS.find(x => x.id === mid); if (!m || !V9FS.can(mid)) { toast('You cannot change this teacher’s slots'); return; }
   m.freeSlots = V9FS.slots(m).filter(x => x.id !== id); toast('Free slot removed'); V9FS.redraw();
 };
-V9FS.redraw = () => { if (ST.role === 'Mentor') PAGES['tp-routine'](); else PAGES['ac-att'](); };
+V9FS.redraw = () => { const p = ST.page; if (PAGES[p]) PAGES[p](); };
 
 /* the teacher's own block, on My Routine */
 V9FS.mine = () => {
@@ -85,7 +85,7 @@ V9FS.find = () => {
   const F = V9FS.F, t = F.ft ? V9FS.m(F.ft) : null, L = F.fl;
   if (t == null || !F.ft) return '';
   const hits = MENTORS.filter(m => m.status !== 'Inactive').filter(m => V9FS.day(m, F.fd).free.some(r => r[0] <= t && t + L <= r[1]));
-  return `<div class="fs-hit"><b>${hits.length ? dg(hits.length) + (hits.length === 1 ? ' teacher is' : ' teachers are') + ' free' : 'No teacher is free'}</b> on ${esc(V9FS.dayName(F.fd))} at ${esc(V9FS.t12(t))} for ${L} min${hits.length ? ': ' + hits.map(m => `<button type="button" class="fs-lk" onclick="V9FS.F.open['${m.id}']=true;V9FS.F.q='${esc(m.name).replace(/'/g, '')}';PAGES['ac-att']()">${esc(m.name)}</button>`).join(', ') : '. Try another time or duration.'}</div>`;
+  return `<div class="fs-hit"><b>${hits.length ? dg(hits.length) + (hits.length === 1 ? ' teacher is' : ' teachers are') + ' free' : 'No teacher is free'}</b> on ${esc(V9FS.dayName(F.fd))} at ${esc(V9FS.t12(t))} for ${L} min${hits.length ? ': ' + hits.map(m => `<button type="button" class="fs-lk" onclick="V9FS.F.open['${m.id}']=true;V9FS.F.q='${esc(m.name).replace(/'/g, '')}';PAGES['ac-slots']()">${esc(m.name)}</button>`).join(', ') : '. Try another time or duration.'}</div>`;
 };
 
 V9FS.page = () => {
@@ -96,39 +96,90 @@ V9FS.page = () => {
   const T = all.reduce((t, r) => ({ off: t.off + r.W.T.offered, fill: t.fill + r.W.T.filled, left: t.left + r.W.T.left, set: t.set + (r.W.n ? 1 : 0) }), { off: 0, fill: 0, left: 0, set: 0 });
   const k = (l, b, s) => `<div class="v9at-k"><small>${l}</small><b>${b}</b><em>${s}</em></div>`;
   const ks = `<div class="v9at-ks fs-ks">${k('Teachers', dg(all.length), dg(T.set) + ' added slots')}${k('Offered / week', esc(V9FS.hm(T.off)), 'all teachers together')}${k('Booked', esc(V9FS.hm(T.fill)), T.off ? Math.round(T.fill / T.off * 100) + '% of offered' : '—')}${k('Still free', esc(V9FS.hm(T.left)), 'can take new students')}</div>`;
-  const find = `<div class="card flat fs-find"><div class="fbar">${fld('Find a free teacher: day', `<select onchange="V9FS.F.fd=this.value;PAGES['ac-att']()">${opts(V9FS.D7().map(d => [d, V9FS.dayName(d)]), F.fd)}</select>`)}${fld('Time', `<input type="time" value="${esc(F.ft)}" onchange="V9FS.F.ft=this.value;PAGES['ac-att']()">`)}${fld('Class length', `<select onchange="V9FS.F.fl=+this.value;PAGES['ac-att']()">${opts([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hours'], [120, '2 hours']], F.fl)}</select>`)}</div>${V9FS.find()}</div>`;
-  const bar = `<div class="card flat v9at-f"><div class="fbar">${fld('Search', `<input type="search" id="fs-q" placeholder="Teacher name or ID" value="${esc(F.q)}" oninput="V9FS.F.q=this.value;clearTimeout(V9FS.t);V9FS.t=setTimeout(()=>{PAGES['ac-att']();var i=document.getElementById('fs-q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)">`)}${fld('Show', `<select onchange="V9FS.F.only=this.value;PAGES['ac-att']()">${opts([['', 'All teachers'], ['free', 'With free time'], ['none', 'No slots added']], F.only)}</select>`)}</div></div>`;
+  const find = `<div class="card flat fs-find"><div class="fbar">${fld('Find a free teacher: day', `<select onchange="V9FS.F.fd=this.value;PAGES['ac-slots']()">${opts(V9FS.D7().map(d => [d, V9FS.dayName(d)]), F.fd)}</select>`)}${fld('Time', `<input type="time" value="${esc(F.ft)}" onchange="V9FS.F.ft=this.value;PAGES['ac-slots']()">`)}${fld('Class length', `<select onchange="V9FS.F.fl=+this.value;PAGES['ac-slots']()">${opts([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hours'], [120, '2 hours']], F.fl)}</select>`)}</div>${V9FS.find()}</div>`;
+  const bar = `<div class="card flat v9at-f"><div class="fbar">${fld('Search', `<input type="search" id="fs-q" placeholder="Teacher name or ID" value="${esc(F.q)}" oninput="V9FS.F.q=this.value;clearTimeout(V9FS.t);V9FS.t=setTimeout(()=>{PAGES['ac-slots']();var i=document.getElementById('fs-q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)">`)}${fld('Show', `<select onchange="V9FS.F.only=this.value;PAGES['ac-slots']()">${opts([['', 'All teachers'], ['free', 'With free time'], ['none', 'No slots added']], F.only)}</select>`)}</div></div>`;
   const cards = list.length ? list.map(r => {
     const open = !!F.open[r.m.id] || list.length === 1, W = r.W, can = V9FS.can(r.m.id);
-    return `<div class="card fs-t ${open ? 'is-open' : ''}"><button type="button" class="fs-th" aria-expanded="${open}" onclick="V9FS.F.open['${r.m.id}']=${!open};PAGES['ac-att']()"><span class="fs-nm"><b>${esc(r.m.name)}</b><small>${esc(r.m.id)}</small></span><span class="fs-tags">${W.n ? `<span class="pill p-ok">${dg(W.n)} ${W.n === 1 ? 'slot' : 'slots'}</span>` : '<span class="pill p-n">No slots added</span>'}<span class="pill p-n">${dg(W.T.cls)} ${W.T.cls === 1 ? 'session' : 'sessions'}</span></span><span class="fs-left">${W.n ? `<b>${esc(V9FS.hm(W.T.left))}</b> left <small>/ week</small>` : ''}</span><span class="fs-ar">${ic('chev')}</span></button>${open ? `<div class="fs-tb">${can ? V9FS.form(r.m.id) : ''}${W.n || W.T.cls ? V9FS.chart(r.m, can) : SCH.empty('This teacher has not added free slots yet.')}</div>` : ''}</div>`;
+    return `<div class="card fs-t ${open ? 'is-open' : ''}"><button type="button" class="fs-th" aria-expanded="${open}" onclick="V9FS.F.open['${r.m.id}']=${!open};PAGES['ac-slots']()"><span class="fs-nm"><b>${esc(r.m.name)}</b><small>${esc(r.m.id)}</small></span><span class="fs-tags">${W.n ? `<span class="pill p-ok">${dg(W.n)} ${W.n === 1 ? 'slot' : 'slots'}</span>` : '<span class="pill p-n">No slots added</span>'}<span class="pill p-n">${dg(W.T.cls)} ${W.T.cls === 1 ? 'session' : 'sessions'}</span></span><span class="fs-left">${W.n ? `<b>${esc(V9FS.hm(W.T.left))}</b> left <small>/ week</small>` : ''}</span><span class="fs-ar">${ic('chev')}</span></button>${open ? `<div class="fs-tb">${can ? V9FS.form(r.m.id) : ''}${W.n || W.T.cls ? V9FS.chart(r.m, can) : SCH.empty('This teacher has not added free slots yet.')}</div>` : ''}</div>`;
   }).join('') : SCH.empty('No teacher matches.');
-  SCH.page('', '', `${V9FS.chips()}${ks}${find}${bar}<div class="fs-list">${cards}</div>`);
+  SCH.page('', 'Each teacher’s free time, booked time, and who is free when', `${ks}${V9FS.askPanel()}${find}${bar}<div class="fs-list">${cards}</div>`);
 };
 V9FS.chips = () => {
   const tabs = [['stu', 'Students'], ['day', 'Day view'], ['month', 'Month view'], ['men', 'Teacher view'], ['fs', 'Free slots']].concat(typeof V9A !== 'undefined' && V9A.can && V9A.can() ? [['log', 'Log']] : []);
-  return `<div class="chips" role="tablist" style="margin-bottom:14px">${tabs.map(t => `<button type="button" role="tab" class="${t[0] === 'fs' ? 'on' : ''}" onclick="SCH.OS.attView='${t[0]}';PAGES['ac-att']()">${t[1]}</button>`).join('')}</div>`;
+  return `<div class="chips" role="tablist" style="margin-bottom:14px">${tabs.map(t => `<button type="button" role="tab" class="${t[0] === 'fs' ? 'on' : ''}" onclick="${t[0] === 'fs' ? "go('ac-slots')" : `SCH.OS.attView='${t[0]}';go('ac-att')`}">${t[1]}</button>`).join('')}</div>`;
 };
 
+/* the teacher's own page, and the office list, each in the menu */
+V9FS.myPage = () => {
+  const m = MENTORS.find(x => x.id === V9FS.me());
+  SCH.page('', 'Tell the office when you can teach. Your classes are taken out, and what is left is your free time.', m ? V9FS.mine() : SCH.empty('Your teacher profile was not found. Ask the office.'));
+};
+V9FS.nudge = () => {
+  const m = MENTORS.find(x => x.id === V9FS.me()); if (!m || V9FS.slots(m).length) return '';
+  return `<div class="card fs-nudge" role="region" aria-label="Free slots"><div><b>Add your free slots</b><p>Tell the office on which days and times you can teach. It takes one minute and helps place new students with you.</p></div><button class="btn p" type="button" onclick="go('tp-slots')">${ic('plus')}Add free slots</button></div>`;
+};
+PAGES['ac-slots'] = () => V9FS.page();
+PAGES['tp-slots'] = () => V9FS.myPage();
 (() => {
   const a0 = PAGES['ac-att'];
   PAGES['ac-att'] = function () {
-    if (ST.role === 'Mentor' || ST.role === 'Student') return a0.apply(this, arguments);
-    if (SCH.OS.attView === 'fs') return V9FS.page();
+    if (SCH.OS.attView === 'fs') SCH.OS.attView = 'stu';
     const r = a0.apply(this, arguments);
     const c = document.querySelector('#view .chips');
-    if (c && !c.querySelector('[data-fs]') && ![...c.children].some(x => /^Free slots$/.test(x.textContent.trim()))) {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-fs', ''); b.textContent = 'Free slots'; b.onclick = () => { SCH.OS.attView = 'fs'; PAGES['ac-att'](); };
+    if (ST.role !== 'Mentor' && ST.role !== 'Student' && c && !c.querySelector('[data-fs]') && ![...c.children].some(x => /^Free slots$/.test(x.textContent.trim()))) {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-fs', ''); b.textContent = 'Free slots'; b.onclick = () => go('ac-slots');
       const log = [...c.children].find(x => /^Log$/.test(x.textContent.trim())); c.insertBefore(b, log || null);
     }
     return r;
   };
-  const r0 = PAGES['tp-routine'];
-  PAGES['tp-routine'] = function () {
+  const h0 = PAGES['tp-home'];
+  PAGES['tp-home'] = function () {
+    const r = h0.apply(this, arguments);
+    try { const pg = document.querySelector('#view .page'); if (pg && ST.role === 'Mentor' && !pg.querySelector('.fs-nudge')) { const n = V9FS.nudge(); if (n) pg.insertAdjacentHTML('afterbegin', n); } } catch (e) { console.warn('[FTA] free slots nudge', e); }
+    return r;
+  };
+})();
+
+/* ---------- reminders: how a teacher is asked to fill in their slots ---------- */
+V9FS.pending = () => MENTORS.filter(m => m.status !== 'Inactive' && !V9FS.slots(m).length);
+V9FS.ask = m => `Assalamu alaikum ${m.name}. Please add your weekly free slots in the FTA app (menu: My free slots). Choose the days and times you can teach. It takes one minute, and the office uses it to place new students with you. Thank you.`;
+V9FS.wa = id => { const m = MENTORS.find(x => x.id === id); if (!m) return; if (!m.phone) { toast('This teacher has no phone number saved'); return; } window.open(waLink(m.phone, V9FS.ask(m)), '_blank', 'noopener'); };
+V9FS.copy = id => { const m = MENTORS.find(x => x.id === id); if (!m) return; try { navigator.clipboard.writeText(V9FS.ask(m)).then(() => toast('Message copied'), () => toast('Could not copy')); } catch (e) { toast('Could not copy'); } };
+V9FS.askPanel = () => {
+  const P = V9FS.pending(); if (!P.length) return '';
+  return `<div class="card fs-ask"><div class="ch"><div><h2>${dg(P.length)} ${P.length === 1 ? 'teacher has' : 'teachers have'} not added slots</h2><p>They also see a reminder in the app each day until they do</p></div></div>${P.map(m => `<div class="fs-ar"><span><b>${esc(m.name)}</b><small>${esc(m.id)}</small></span><span class="fs-aa"><button class="btn" type="button" onclick="V9FS.wa('${m.id}')">${ic('chat')}WhatsApp</button><button class="btn" type="button" onclick="V9FS.copy('${m.id}')">Copy message</button></span></div>`).join('')}</div>`;
+};
+V9FS.dayKey = () => 'fta.fs.snooze.' + V9FS.me();
+V9FS.snoozed = () => { try { return localStorage.getItem(V9FS.dayKey()) === String(TODAY); } catch (e) { return false; } };
+V9FS.later = () => { try { localStorage.setItem(V9FS.dayKey(), String(TODAY)); } catch (e) { } closeSheet(); };
+V9FS.popup = () => {
+  sheet('NEW · FREE SLOTS', 'Add your free slots',
+    `<p style="line-height:1.6;margin:0 0 16px">The office needs to know when you can teach, so new students are placed at times that suit you. Choose the days and times you are free. It takes one minute.</p><div class="fs-pa"><button class="btn p" type="button" onclick="go('tp-slots')">${ic('plus')}Add free slots</button><button class="btn" type="button" onclick="V9FS.later()">Remind me tomorrow</button></div>`);
+};
+V9FS.strip = () => {
+  const m = MENTORS.find(x => x.id === V9FS.me()); if (!m || V9FS.slots(m).length) return '';
+  return `<button type="button" class="fs-strip" onclick="go('tp-slots')">${ic('clock')}<span><b>Your free slots are missing.</b> Tap to add them.</span>${ic('arrow')}</button>`;
+};
+(() => {
+  const r0 = render;
+  render = function () {
     const r = r0.apply(this, arguments);
     try {
-      const wk = document.querySelector('#view .rt-wk'), card = wk && wk.closest('.card');
-      if (card && !document.querySelector('#view .fs-mine')) card.insertAdjacentHTML('beforebegin', V9FS.mine() + '<div style="height:12px"></div>');
-    } catch (e) { console.warn('[FTA] free slots', e); }
+      if (ST.role === 'Mentor' && ST.page !== 'tp-slots') {
+        const pg = document.querySelector('#view .page'), st = V9FS.strip();
+        if (pg && st && !pg.querySelector('.fs-strip')) pg.insertAdjacentHTML('afterbegin', st);
+        if (st && !V9FS.shown && !V9FS.snoozed() && $('#ov').hidden) { V9FS.shown = true; setTimeout(() => { if ($('#ov').hidden && ST.role === 'Mentor') V9FS.popup(); }, 600); }
+      }
+    } catch (e) { console.warn('[FTA] free slots reminder', e); }
     return r;
+  };
+  const n0 = notifs;
+  notifs = function () {
+    const N = n0.apply(this, arguments) || [];
+    try {
+      if (ST.role === 'Mentor' && V9FS.strip()) N.unshift({ k: 'warn', i: 'clock', t: 'Add your free slots', d: 'Tell the office when you can teach', go: "go('tp-slots')" });
+      else if (['Owner', 'Admin', 'Junior Admin'].includes(ST.role)) { const P = V9FS.pending(); if (P.length && MENTORS.length) N.push({ k: 'info', i: 'clock', t: P.length + (P.length === 1 ? ' teacher has' : ' teachers have') + ' not added free slots', d: P.map(m => m.name).slice(0, 3).join(', '), go: "go('ac-slots')" }); }
+    } catch (e) { console.warn('[FTA] free slots notif', e); }
+    return N;
   };
 })();

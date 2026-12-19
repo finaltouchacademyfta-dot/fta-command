@@ -6571,8 +6571,8 @@ SCH.LOG = [
    PAGES, ROLES AND PERMISSIONS
    ===================================================================== */
 SCH.NEWNAV = {
-  academics: ['Academics', [['ac-classes', 'Classes & Subjects', 'cap'], ['ac-att', 'Attendance', 'clip'], ['ac-exams', 'Exams & Results', 'award'], ['ac-routine', 'Routine', 'cal']]],
-  teach: ['My teaching', [['tp-home', 'My Day', 'home'], ['tp-classes', 'My Classes', 'cap'], ['tp-att', 'Attendance', 'clip'], ['tp-hw', 'Homework', 'book'], ['tp-marks', 'Marks Entry', 'award'], ['tp-routine', 'My Routine', 'cal']]],
+  academics: ['Academics', [['ac-classes', 'Classes & Subjects', 'cap'], ['ac-att', 'Attendance', 'clip'], ['ac-exams', 'Exams & Results', 'award'], ['ac-routine', 'Routine', 'cal'], ['ac-slots', 'Free slots', 'clock']]],
+  teach: ['My teaching', [['tp-home', 'My Day', 'home'], ['tp-classes', 'My Classes', 'cap'], ['tp-att', 'Attendance', 'clip'], ['tp-hw', 'Homework', 'book'], ['tp-marks', 'Marks Entry', 'award'], ['tp-routine', 'My Routine', 'cal'], ['tp-slots', 'My free slots', 'clock']]],
   access: ['Access', [['ac-logins', 'Logins & Codes', 'key'], ['ac-roles', 'Roles & Permissions', 'shield'], ['ac-safety', 'Data Safety', 'archive']]]
 };
 (function register() {
@@ -6582,16 +6582,16 @@ SCH.NEWNAV = {
   NAV.splice(at('My work'), 0, SCH.NEWNAV.access);
   Object.values(SCH.NEWNAV).forEach(g => g[1].forEach(f => { FLAT.push(f); PAGE_ICON[f[0]] = f[2]; }));
   Object.assign(SUBS, {
-    'ac-classes': 'Classes, sections, subjects and who teaches them', 'ac-att': 'Who came to class, by date, class and subject', 'ac-exams': 'Exams, marks from teachers, review and published results', 'ac-routine': 'The weekly timetable for every class and teacher',
+    'ac-classes': 'Classes, sections, subjects and who teaches them', 'ac-att': 'Who came to class, by date, class and subject', 'ac-exams': 'Exams, marks from teachers, review and published results', 'ac-slots': 'Each teacher’s free time, booked time and who is free when', 'tp-slots': 'Add the times you can teach and see how many are still free', 'ac-routine': 'The weekly timetable for every class and teacher',
     'tp-home': 'Today’s classes, attendance, homework and marks', 'tp-classes': 'Your subjects and the students in each', 'tp-att': 'Mark who is present, late or absent', 'tp-hw': 'Set, change and check homework', 'tp-marks': 'Enter exam marks and send them for review', 'tp-routine': 'Your weekly timetable',
     'ac-logins': 'Teacher access codes, staff sign-in and active devices', 'ac-roles': 'Who can see, add, edit, delete and approve each part of the app', 'ac-safety': 'Recycle bin, delete rules and the record date range'
   });
   const own = ROLES.Owner.pages;
-  ['ac-classes', 'ac-att', 'ac-exams', 'ac-routine', 'ac-logins', 'ac-roles', 'ac-safety'].forEach(p => own.includes(p) || own.push(p));
-  ROLES.Mentor.pages = ['tp-home', 'tp-classes', 'tp-att', 'tp-hw', 'tp-marks', 'tp-routine', 'mystatement'];
+  ['ac-classes', 'ac-att', 'ac-exams', 'ac-routine', 'ac-slots', 'ac-logins', 'ac-roles', 'ac-safety'].forEach(p => own.includes(p) || own.push(p));
+  ROLES.Mentor.pages = ['tp-home', 'tp-classes', 'tp-att', 'tp-hw', 'tp-marks', 'tp-routine', 'tp-slots', 'mystatement'];
   ROLES.Mentor.desc = 'Teacher Portal: own classes, attendance, homework, marks, routine and own salary statement. No fees, profit or other teachers.';
-  ROLES.Admin = { pages: ['dashboard', 'students', 'programmes', 'invoices', 'payments', 'mentors', 'ac-classes', 'ac-att', 'ac-exams', 'ac-routine', 'ac-logins', 'ac-safety', 'reports', 'activity', 'notes'], money: false, edit: true, approve: false, desc: 'School office head: students, classes, routine, exams, teacher logins. No profit or bank balances. Cannot change roles or settings.' };
-  ROLES['Junior Admin'] = { pages: ['dashboard', 'students', 'ac-classes', 'ac-att', 'ac-routine', 'ac-exams', 'notes'], money: false, edit: true, approve: false, desc: 'Front office: student details, attendance follow-up and routine. Cannot delete, see money totals or manage logins.' };
+  ROLES.Admin = { pages: ['dashboard', 'students', 'programmes', 'invoices', 'payments', 'mentors', 'ac-classes', 'ac-att', 'ac-exams', 'ac-routine', 'ac-slots', 'ac-logins', 'ac-safety', 'reports', 'activity', 'notes'], money: false, edit: true, approve: false, desc: 'School office head: students, classes, routine, exams, teacher logins. No profit or bank balances. Cannot change roles or settings.' };
+  ROLES['Junior Admin'] = { pages: ['dashboard', 'students', 'ac-classes', 'ac-att', 'ac-routine', 'ac-slots', 'ac-exams', 'notes'], money: false, edit: true, approve: false, desc: 'Front office: student details, attendance follow-up and routine. Cannot delete, see money totals or manage logins.' };
 })();
 
 /* modules × actions. 'v' view · 'a' add · 'e' edit · 'd' delete · 'p' approve / publish */
@@ -6600,7 +6600,7 @@ SCH.MODS = [
   ['fees', 'Invoices & dues', ['invoices'], 'vaedp'], ['pay', 'Payments', ['payments'], 'vaedp'], ['tea', 'Teachers', ['mentors'], 'vaed'], ['payroll', 'Teacher payroll', ['payroll'], 'vaep'],
   ['exp', 'Expenses', ['expenses'], 'vaedp'], ['acc', 'Accounts & loans', ['accounts', 'loans'], 'vaed'], ['rep', 'Reports', ['reports'], 'v'],
   ['cls', 'Classes & subjects', ['ac-classes', 'tp-classes', 'tp-home'], 'vaed'], ['att', 'Attendance', ['ac-att', 'tp-att'], 'vae'], ['hw', 'Homework', ['tp-hw'], 'vaed'],
-  ['exam', 'Exams & results', ['ac-exams', 'tp-marks'], 'vaedp'], ['rout', 'Routine', ['ac-routine', 'tp-routine'], 'vae'], ['notes', 'Notes', ['notes'], 'vaed'],
+  ['exam', 'Exams & results', ['ac-exams', 'tp-marks'], 'vaedp'], ['rout', 'Routine', ['ac-routine', 'tp-routine', 'ac-slots', 'tp-slots'], 'vae'], ['notes', 'Notes', ['notes'], 'vaed'],
   ['logins', 'Logins & codes', ['ac-logins'], 'vaed'], ['roles', 'Roles & permissions', ['ac-roles'], 've'], ['safety', 'Data safety & recycle bin', ['ac-safety'], 'vd'],
   ['log', 'Activity log', ['activity'], 'v'], ['set', 'Settings', ['settings'], 've'], ['mine', 'My salary statement', ['mystatement'], 'v']
 ];
@@ -12089,41 +12089,41 @@ html:root #sheet .th .sw{transform:scale(.85);transform-origin:left center}
 .kv>.kv-portal{grid-column:1/-1}.kv-portal span{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px}.kv-portal em{font-style:normal;font-weight:600;font-size:14px;color:var(--muted)}
 
 /* Attendance → Students */
-.v9at-ks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 14px}
-.v9at-k{border-radius:14px;padding:12px 14px;border:1px solid var(--line,rgba(127,127,127,.22));background:var(--card,transparent);min-width:0}
-.v9at-k small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
-.v9at-k b{display:block;margin-top:6px;font-size:clamp(20px,2.4vw,27px);line-height:1.1;font-variant-numeric:tabular-nums}
+.v9at-ks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.v9at-k{border-radius:14px;padding:12px 16px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.v9at-k small{display:block;font-size:12px;font-weight:500;opacity:.75}
+.v9at-k b{display:block;margin-top:8px;font-size:clamp(20px,2.4vw,27px);line-height:1.1;font-variant-numeric:tabular-nums}
 .v9at-k em{display:block;margin-top:4px;font-style:normal;font-size:12px;opacity:.7;overflow-wrap:anywhere}
-.v9at-k.bad{border-color:color-mix(in srgb,var(--bad,#c0392b) 55%,transparent)}.v9at-k.bad b{color:var(--bad,#c0392b)}
-.v9at-k.warn b{color:var(--warn,#d49a1a)}.v9at-k.ok b{color:var(--ok,#2f9e63)}
+.v9at-k.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent)}.v9at-k.bad b{color:var(--bad)}
+.v9at-k.warn b{color:var(--warn)}.v9at-k.ok b{color:var(--ok)}
 .v9at-f{margin-bottom:12px}.v9at-f .fbar{align-items:flex-end}.v9at-f .fld{min-width:150px;flex:1 1 150px}
-.v9at-f .sc-ym{display:flex;gap:6px;align-items:center}.v9at-f .sc-ym select{flex:1 1 auto;min-width:0}.v9at-f .sc-ym .y{width:84px;flex:0 0 84px}
-.v9at-list{display:flex;flex-direction:column;gap:6px}
-.v9at-dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;margin:10px 0 6px;border-radius:12px;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--gold,#c9a24b) 14%,transparent)}
-.v9at-dh span{display:flex;align-items:center;gap:7px}.v9at-dh svg.i{width:14px;height:14px}.v9at-dh em{font-style:normal;font-weight:600;opacity:.8}.v9at-dh em b{color:var(--bad,#c0392b)}
-.v9at-c{border:1px solid var(--line,rgba(127,127,127,.22));border-radius:14px;padding:12px 14px;margin-bottom:8px;background:var(--card,transparent)}
-.v9at-c.st-none{border-color:color-mix(in srgb,var(--bad,#c0392b) 50%,transparent)}
-.v9at-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:10px 14px;align-items:center}
+.v9at-f .sc-ym{display:flex;gap:8px;align-items:center}.v9at-f .sc-ym select{flex:1 1 auto;min-width:0}.v9at-f .sc-ym .y{width:84px;flex:0 0 84px}
+.v9at-list{display:flex;flex-direction:column;gap:8px}
+.v9at-dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;margin:12px 0 8px;border-radius:12px;font-weight:600;font-size:13px;background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.v9at-dh span{display:flex;align-items:center;gap:8px}.v9at-dh svg.i{width:14px;height:14px}.v9at-dh em{font-style:normal;font-weight:600;opacity:.8}.v9at-dh em b{color:var(--bad)}
+.v9at-c{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:8px;background:var(--surface)}
+.v9at-c.st-none{border-color:color-mix(in srgb,var(--bad) 50%,transparent)}
+.v9at-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:12px 16px;align-items:center}
 .v9at-t{min-width:0}.v9at-t b{display:block;overflow-wrap:anywhere}.v9at-t small,.v9at-s small{display:block;opacity:.72;margin-top:2px;overflow-wrap:anywhere}
-.v9at-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.v9at-a .btn svg.i{width:14px;height:14px}
-.v9at-st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid transparent}
-.v9at-st.k-ok{color:var(--ok,#2f9e63);background:color-mix(in srgb,var(--ok,#2f9e63) 14%,transparent)}
-.v9at-st.k-warn{color:var(--warn,#d49a1a);background:color-mix(in srgb,var(--warn,#d49a1a) 16%,transparent)}
-.v9at-st.k-bad{color:var(--bad,#c0392b);background:color-mix(in srgb,var(--bad,#c0392b) 14%,transparent);border-color:color-mix(in srgb,var(--bad,#c0392b) 45%,transparent)}
+.v9at-a{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.v9at-a .btn svg.i{width:14px;height:14px}
+.v9at-st{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent}
+.v9at-st.k-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.v9at-st.k-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.v9at-st.k-bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
 .v9at-st.k-info,.v9at-st.k-n{background:color-mix(in srgb,currentColor 9%,transparent)}
-.v9at-ps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.v9at-p{display:inline-flex;flex-direction:column;gap:1px;min-width:0;max-width:100%;padding:5px 10px;border-radius:10px;font-size:12.5px;line-height:1.25;border:1px solid var(--line,rgba(127,127,127,.25))}
-.v9at-p b{font-weight:700;overflow-wrap:anywhere}.v9at-p i{font-style:normal;opacity:.9;font-size:11.5px;overflow-wrap:anywhere}
-.v9at-p.k-P{background:color-mix(in srgb,var(--ok,#2f9e63) 14%,transparent);border-color:color-mix(in srgb,var(--ok,#2f9e63) 40%,transparent)}.v9at-p.k-P i{color:var(--ok,#2f9e63)}
-.v9at-p.k-L{background:color-mix(in srgb,var(--warn,#d49a1a) 15%,transparent);border-color:color-mix(in srgb,var(--warn,#d49a1a) 40%,transparent)}.v9at-p.k-L i{color:var(--warn,#d49a1a)}
-.v9at-p.k-A{background:color-mix(in srgb,var(--bad,#c0392b) 15%,transparent);border-color:color-mix(in srgb,var(--bad,#c0392b) 50%,transparent)}.v9at-p.k-A i{color:var(--bad,#c0392b)}
+.v9at-ps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v9at-p{display:inline-flex;flex-direction:column;gap:1px;min-width:0;max-width:100%;padding:4px 12px;border-radius:10px;font-size:12.5px;line-height:1.25;border:1px solid var(--line)}
+.v9at-p b{font-weight:600;overflow-wrap:anywhere}.v9at-p i{font-style:normal;opacity:.9;font-size:11.5px;overflow-wrap:anywhere}
+.v9at-p.k-P{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}.v9at-p.k-P i{color:var(--ok)}
+.v9at-p.k-L{background:color-mix(in srgb,var(--warn) 15%,transparent);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}.v9at-p.k-L i{color:var(--warn)}
+.v9at-p.k-A{background:color-mix(in srgb,var(--bad) 15%,transparent);border-color:color-mix(in srgb,var(--bad) 50%,transparent)}.v9at-p.k-A i{color:var(--bad)}
 .v9at-p.k-E{background:color-mix(in srgb,#4b8fd6 14%,transparent);border-color:color-mix(in srgb,#4b8fd6 40%,transparent)}
-.v9at-p.k-none{border-style:dashed;border-color:color-mix(in srgb,var(--bad,#c0392b) 55%,transparent)}.v9at-p.k-none i{color:var(--bad,#c0392b);font-weight:700}
+.v9at-p.k-none{border-style:dashed;border-color:color-mix(in srgb,var(--bad) 55%,transparent)}.v9at-p.k-none i{color:var(--bad);font-weight:600}
 .v9at-p.k-nh{opacity:.8}
 .v9at-e{font-size:12.5px;opacity:.7}
-.v9at-ks.sm{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.v9at-ks.sm>div{padding:8px 10px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.22))}.v9at-ks.sm small{display:block;font-size:11px;opacity:.75}.v9at-ks.sm b{font-size:20px}.v9at-ks.sm b.bad{color:var(--bad,#c0392b)}
-.v9at-sl{margin-top:12px;display:flex;flex-direction:column;border:1px solid var(--line,rgba(127,127,127,.22));border-radius:12px;overflow:hidden}
-.v9at-r{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line,rgba(127,127,127,.15))}.v9at-r:first-child{border-top:0}
+.v9at-ks.sm{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.v9at-ks.sm>div{padding:8px 12px;border-radius:12px;border:1px solid var(--line)}.v9at-ks.sm small{display:block;font-size:11px;opacity:.75}.v9at-ks.sm b{font-size:20px}.v9at-ks.sm b.bad{color:var(--bad)}
+.v9at-sl{margin-top:12px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.v9at-r{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}.v9at-r:first-child{border-top:0}
 .v9at-r small{display:block;opacity:.7}
 @media (max-width:1100px){.v9at-ks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.v9at-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.v9at-h{grid-template-columns:minmax(0,1fr)}.v9at-a{justify-content:flex-start}.v9at-ks.sm{grid-template-columns:repeat(3,minmax(0,1fr))}.v9at-r{grid-template-columns:78px minmax(0,1fr)}.v9at-r .v9at-p{grid-column:1 / -1}}
@@ -12131,63 +12131,71 @@ html:root #sheet .th .sw{transform:scale(.85);transform-origin:left center}
 .va-tabs button{min-height:36px}
 
 /* Salary List workspace */
-.v9sl-f{margin-bottom:14px}.v9sl-f .fbar{align-items:flex-start}.v9sl-f .fld{min-width:200px;flex:1 1 220px}.v9sl-f select{width:100%}
-.v9sl-h{margin-bottom:14px}
-.v9sl-hr{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.v9sl-f{margin-bottom:16px}.v9sl-f .fbar{align-items:flex-start}.v9sl-f .fld{min-width:200px;flex:1 1 220px}.v9sl-f select{width:100%}
+.v9sl-h{margin-bottom:16px}
+.v9sl-hr{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
 .v9sl-tt{flex:1 1 220px;min-width:0}
-.v9sl-pr{display:flex;flex-wrap:wrap;gap:6px}
-.v9sl-tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line,rgba(127,127,127,.28));background:color-mix(in srgb,currentColor 5%,transparent)}
-.v9sl-warn{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;border:1px solid color-mix(in srgb,var(--warn,#d49a1a) 50%,transparent);background:color-mix(in srgb,var(--warn,#d49a1a) 10%,transparent)}
-.v9sl-warn svg.i{flex:0 0 auto;width:18px;height:18px;margin-top:2px;color:var(--warn,#d49a1a)}
+.v9sl-pr{display:flex;flex-wrap:wrap;gap:8px}
+.v9sl-tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:color-mix(in srgb,currentColor 5%,transparent)}
+.v9sl-warn{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:12px 16px;border-radius:14px;font-size:13.5px;line-height:1.5;border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.v9sl-warn svg.i{flex:0 0 auto;width:18px;height:18px;margin-top:2px;color:var(--warn)}
 .v9sl-lk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
-.v9sl-st{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line,rgba(127,127,127,.28))}
-.v9sl-st b{display:block}.v9sl-st small{display:block;margin-top:3px;opacity:.78}
-.v9sl-st.k-ok{border-color:color-mix(in srgb,var(--ok,#2f9e63) 50%,transparent);background:color-mix(in srgb,var(--ok,#2f9e63) 9%,transparent)}
-.v9sl-st.k-warn{border-color:color-mix(in srgb,var(--warn,#d49a1a) 50%,transparent);background:color-mix(in srgb,var(--warn,#d49a1a) 9%,transparent)}
-.v9sl-st.k-bad{border-color:color-mix(in srgb,var(--bad,#c0392b) 50%,transparent);background:color-mix(in srgb,var(--bad,#c0392b) 8%,transparent)}
-.v9sl-adj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.v9sl-adj>div{padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.22))}.v9sl-adj small{display:block;opacity:.72}.v9sl-adj em{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:2px}
+.v9sl-st{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin:0 0 16px;padding:16px 16px;border-radius:14px;border:1px solid var(--line)}
+.v9sl-st b{display:block}.v9sl-st small{display:block;margin-top:4px;opacity:.78}
+.v9sl-st.k-ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.v9sl-st.k-warn{border-color:color-mix(in srgb,var(--warn) 50%,transparent);background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.v9sl-st.k-bad{border-color:color-mix(in srgb,var(--bad) 50%,transparent);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.v9sl-adj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.v9sl-adj>div{padding:12px 12px;border-radius:12px;border:1px solid var(--line)}.v9sl-adj small{display:block;opacity:.72}.v9sl-adj em{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:2px}
 .v9sl-as{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:13px;line-height:1.5;opacity:.9}.v9sl-as svg.i{flex:0 0 auto;width:16px;height:16px;margin-top:2px}
-.v9sl-acts{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.v9sl-acts{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .v9sl-acts .btn svg.i{width:14px;height:14px}
 #view .v9sl-f,#view .v9sl-h,#view .v9sl-st{position:static}
 @media (max-width:700px){.v9sl-adj{grid-template-columns:1fr}.v9sl-f .fld{min-width:100%}}
 
+:root{--fs-c:color-mix(in srgb,var(--ok) 55%,#0b2a22);--fs-w:color-mix(in srgb,var(--ok) 35%,var(--surface))}
 /* Free slots */
 .fs-ks{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fs-find{margin-bottom:12px}.fs-find .fld{min-width:150px;flex:1 1 150px}
-.fs-hit{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.6;background:color-mix(in srgb,var(--ok,#2f9e63) 10%,transparent);border:1px solid color-mix(in srgb,var(--ok,#2f9e63) 35%,transparent)}
-.fs-lk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
-.fs-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.fs-hit{margin-top:12px;padding:12px 12px;border-radius:12px;font-size:13.5px;line-height:1.6;background:color-mix(in srgb,var(--ok) 10%,transparent);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.fs-lk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer}
+.fs-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .fs-t{padding:0;overflow:hidden}
-.fs-th{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto 24px;gap:10px 14px;align-items:center;padding:14px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fs-th{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto 24px;gap:12px 16px;align-items:center;padding:16px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .fs-nm b{display:block;overflow-wrap:anywhere}.fs-nm small{opacity:.65}
-.fs-tags{display:flex;gap:6px;flex-wrap:wrap}
+.fs-tags{display:flex;gap:8px;flex-wrap:wrap}
 .fs-left{text-align:right;font-size:13px;white-space:nowrap}.fs-left b{font-size:16px}.fs-left small{opacity:.65}
 .fs-ar svg{width:18px;height:18px;transition:transform .18s ease}.fs-t.is-open .fs-ar svg{transform:rotate(180deg)}
-.fs-tb{padding:4px 16px 16px;border-top:1px solid var(--line,rgba(127,127,127,.2))}
-.fs-add{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0 14px}
-.fs-add label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;opacity:.9;flex:1 1 130px;min-width:0}
-.fs-add select,.fs-add input{width:100%}.fs-add .btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}.fs-add .btn svg.i{width:15px;height:15px}
+.fs-tb{padding:4px 16px 16px;border-top:1px solid var(--line)}
+.fs-add{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0 16px}
+.fs-add label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;opacity:.9;flex:1 1 130px;min-width:0}
+.fs-add select,.fs-add input{width:100%}.fs-add .btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}.fs-add .btn svg.i{width:15px;height:15px}
 .fs-mine{margin-bottom:0}
-.fs-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
-.fs-sum>div{padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.22))}.fs-sum small{display:block;opacity:.7;font-size:11.5px}.fs-sum b{font-size:20px}
-.fs-legend{display:flex;gap:16px;font-size:12px;margin:2px 0 8px;opacity:.85}.fs-legend span{display:inline-flex;align-items:center;gap:6px}
-.fs-lg{display:inline-block;width:14px;height:10px;border-radius:3px}.fs-lg.c{background:var(--fs-c,#16584a)}.fs-lg.w{background:var(--fs-w,#a9d8c4)}
+.fs-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.fs-sum>div{padding:12px 12px;border-radius:12px;border:1px solid var(--line)}.fs-sum small{display:block;opacity:.7;font-size:11.5px}.fs-sum b{font-size:20px}
+.fs-legend{display:flex;gap:16px;font-size:12px;margin:2px 0 8px;opacity:.85}.fs-legend span{display:inline-flex;align-items:center;gap:8px}
+.fs-lg{display:inline-block;width:14px;height:10px;border-radius:3px}.fs-lg.c{background:var(--fs-c)}.fs-lg.w{background:var(--fs-w)}
 .fs-axis{position:relative;height:16px;margin:0 92px 0 44px;font-size:10.5px;opacity:.65}.fs-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}.fs-axis span:first-child{transform:none}
-.fs-row{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:4px 0;padding:8px 0;border-top:1px solid var(--line,rgba(127,127,127,.15));align-items:start}
-.fs-d{font-weight:800;font-size:13px;padding-top:2px}
+.fs-row{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:4px 0;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+.fs-d{font-weight:600;font-size:13px;padding-top:2px}
 .fs-g{min-width:0}
 .fs-bar{position:relative;height:14px;border-radius:7px;background:color-mix(in srgb,currentColor 8%,transparent);overflow:hidden}
-.fs-bar i{position:absolute;top:0;bottom:0}.fs-w{background:var(--fs-w,#a9d8c4)}.fs-c{background:var(--fs-c,#16584a);border-left:1px solid var(--card,#fff);border-right:1px solid var(--card,#fff)}
-.fs-fr{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin-top:7px;font-size:12px}
-.fs-fr>span{opacity:.65;margin-right:2px;min-width:30px}.fs-fr em{font-style:normal;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fs-w,#a9d8c4) 80%,transparent);background:color-mix(in srgb,var(--fs-w,#a9d8c4) 22%,transparent)}.fs-fr em small{opacity:.65;margin-left:4px}
+.fs-bar i{position:absolute;top:0;bottom:0}.fs-w{background:var(--fs-w)}.fs-c{background:var(--fs-c);border-left:1px solid var(--surface);border-right:1px solid var(--surface)}
+.fs-fr{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:8px;font-size:12px}
+.fs-fr>span{opacity:.65;margin-right:2px;min-width:30px}.fs-fr em{font-style:normal;padding:4px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fs-w) 80%,transparent);background:color-mix(in srgb,var(--fs-w) 22%,transparent)}.fs-fr em small{opacity:.65;margin-left:4px}
 .fs-fr em.fs-none{border-color:transparent;background:none;opacity:.7;padding-left:0}
 .fs-s{text-align:right;font-size:12px;line-height:1.3;padding-top:1px}.fs-s b{font-size:13.5px}.fs-s small{display:block;opacity:.65}
-.fs-x{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-left:44px}
-.fs-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line,rgba(127,127,127,.3));background:none;color:inherit;font:inherit;font-size:12px;cursor:pointer;min-height:32px}.fs-chip:hover{border-color:var(--bad,#c0392b);color:var(--bad,#c0392b)}.fs-chip svg.i{width:12px;height:12px}
+.fs-x{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding-left:44px}
+.fs-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:12px;cursor:pointer;min-height:32px}.fs-chip:hover{border-color:var(--bad);color:var(--bad)}.fs-chip svg.i{width:12px;height:12px}
 @media (max-width:700px){.fs-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.fs-th{grid-template-columns:minmax(0,1fr) 24px}.fs-tags,.fs-left{grid-column:1 / 2;text-align:left}.fs-ar{grid-row:1;grid-column:2}.fs-axis{margin:0 0 0 34px}.fs-row{grid-template-columns:34px minmax(0,1fr)}.fs-s{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}.fs-s small{display:inline}.fs-x{padding-left:34px}.fs-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.fs-axis span:nth-child(even){display:none}}
+.fs-nudge{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-bottom:16px;border-color:color-mix(in srgb,var(--warn) 50%,transparent)}.fs-nudge p{margin:4px 0 0;opacity:.8;font-size:13.5px}.fs-nudge .btn{display:inline-flex;align-items:center;gap:8px}
+
+.fs-strip{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0 0 16px;padding:8px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fs-strip span{flex:1 1 auto;min-width:0}.fs-strip svg.i{flex:0 0 auto;width:16px;height:16px}.fs-strip:hover{border-color:var(--warn)}
+.fs-pa{display:flex;flex-wrap:wrap;gap:8px}.fs-pa .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.fs-ask{margin-bottom:16px}.fs-ar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.fs-ar b{display:block}.fs-ar small{display:block;opacity:.7}.fs-aa{display:flex;flex-wrap:wrap;gap:8px}.fs-aa .btn{display:inline-flex;align-items:center;gap:8px;min-height:40px}
 
 </style>
 <script>
@@ -15419,7 +15427,7 @@ V9AT.page = () => {
   const F = V9AT.F; if (!F.m) F.m = (SCH.OS && SCH.OS.attM) || CUR;
   const items = V9AT.build(), S = V9AT.stats(items), men = MENTORS.filter(m => m.status !== 'Inactive').map(m => [m.id, m.name]);
   const tabs = [['stu', 'Students'], ['day', 'Day view'], ['month', 'Month view'], ['men', 'Teacher view'], ['fs', 'Free slots']].concat(typeof V9A !== 'undefined' && V9A.can && V9A.can() ? [['log', 'Log']] : []);
-  const chips = `<div class="chips" role="tablist" style="margin-bottom:14px">${tabs.map(t => `<button type="button" role="tab" class="${t[0] === 'stu' ? 'on' : ''}" onclick="SCH.OS.attView='${t[0]}';PAGES['ac-att']()">${t[1]}</button>`).join('')}</div>`;
+  const chips = `<div class="chips" role="tablist" style="margin-bottom:14px">${tabs.map(t => `<button type="button" role="tab" class="${t[0] === 'stu' ? 'on' : ''}" onclick="${t[0] === 'fs' ? "go('ac-slots')" : `SCH.OS.attView='${t[0]}';PAGES['ac-att']()`}">${t[1]}</button>`).join('')}</div>`;
   const k = (cls, label, big, sub) => `<div class="v9at-k ${cls}"><small>${label}</small><b>${big}</b><em>${sub}</em></div>`;
   const filt = `<div class="card flat v9at-f"><div class="fbar">${fld('Month', SCH.ym('v9at-m', F.m, "V9AT.set('m',v)"))}${fld('Day (optional)', `<input type="date" value="${esc(F.d)}" max="${TODAY}" onchange="V9AT.set('d',this.value)">`)}${fld('Mentor', `<select onchange="V9AT.set('men',this.value)">${opts([['', 'All mentors']].concat(men), F.men)}</select>`)}${fld('Show', `<select onchange="V9AT.set('st',this.value)">${opts([['', 'Everything'], ['P', 'Present'], ['L', 'Late'], ['A', 'Absent'], ['E', 'Leave'], ['none', 'No update']], F.st)}</select>`)}${fld('Search', `<input type="search" placeholder="Student, subject or mentor" value="${esc(F.q)}" oninput="V9AT.F.q=this.value;clearTimeout(V9AT.t);V9AT.t=setTimeout(()=>{V9AT.F.n=40;PAGES['ac-att']();var i=document.getElementById('v9at-q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)" id="v9at-q">`)}</div></div>`;
   const ks = `<div class="v9at-ks">${k('', 'Sessions', dg(S.cls), 'on the routine or marked')}${k(S.none ? 'warn' : 'ok', 'Mentor updated', dg(S.upd) + ' / ' + dg(S.cls), S.none ? dg(S.none) + ' still waiting' : 'all sessions reported')}${k(S.none ? 'bad' : 'ok', 'Mentor did not update', dg(S.none), 'sessions with nothing sent')}${k('ok', 'Present', dg(S.P + S.L), S.L ? dg(S.L) + ' late' : 'students')}${k(S.A ? 'bad' : '', 'Absent', dg(S.A), 'marks of absent')}${k('', 'Leave', dg(S.E), 'marks of leave')}</div>`;
@@ -15674,7 +15682,7 @@ V9FS.del = (mid, id) => {
   const m = MENTORS.find(x => x.id === mid); if (!m || !V9FS.can(mid)) { toast('You cannot change this teacher’s slots'); return; }
   m.freeSlots = V9FS.slots(m).filter(x => x.id !== id); toast('Free slot removed'); V9FS.redraw();
 };
-V9FS.redraw = () => { if (ST.role === 'Mentor') PAGES['tp-routine'](); else PAGES['ac-att'](); };
+V9FS.redraw = () => { const p = ST.page; if (PAGES[p]) PAGES[p](); };
 
 /* the teacher's own block, on My Routine */
 V9FS.mine = () => {
@@ -15690,7 +15698,7 @@ V9FS.find = () => {
   const F = V9FS.F, t = F.ft ? V9FS.m(F.ft) : null, L = F.fl;
   if (t == null || !F.ft) return '';
   const hits = MENTORS.filter(m => m.status !== 'Inactive').filter(m => V9FS.day(m, F.fd).free.some(r => r[0] <= t && t + L <= r[1]));
-  return `<div class="fs-hit"><b>${hits.length ? dg(hits.length) + (hits.length === 1 ? ' teacher is' : ' teachers are') + ' free' : 'No teacher is free'}</b> on ${esc(V9FS.dayName(F.fd))} at ${esc(V9FS.t12(t))} for ${L} min${hits.length ? ': ' + hits.map(m => `<button type="button" class="fs-lk" onclick="V9FS.F.open['${m.id}']=true;V9FS.F.q='${esc(m.name).replace(/'/g, '')}';PAGES['ac-att']()">${esc(m.name)}</button>`).join(', ') : '. Try another time or duration.'}</div>`;
+  return `<div class="fs-hit"><b>${hits.length ? dg(hits.length) + (hits.length === 1 ? ' teacher is' : ' teachers are') + ' free' : 'No teacher is free'}</b> on ${esc(V9FS.dayName(F.fd))} at ${esc(V9FS.t12(t))} for ${L} min${hits.length ? ': ' + hits.map(m => `<button type="button" class="fs-lk" onclick="V9FS.F.open['${m.id}']=true;V9FS.F.q='${esc(m.name).replace(/'/g, '')}';PAGES['ac-slots']()">${esc(m.name)}</button>`).join(', ') : '. Try another time or duration.'}</div>`;
 };
 
 V9FS.page = () => {
@@ -15701,40 +15709,188 @@ V9FS.page = () => {
   const T = all.reduce((t, r) => ({ off: t.off + r.W.T.offered, fill: t.fill + r.W.T.filled, left: t.left + r.W.T.left, set: t.set + (r.W.n ? 1 : 0) }), { off: 0, fill: 0, left: 0, set: 0 });
   const k = (l, b, s) => `<div class="v9at-k"><small>${l}</small><b>${b}</b><em>${s}</em></div>`;
   const ks = `<div class="v9at-ks fs-ks">${k('Teachers', dg(all.length), dg(T.set) + ' added slots')}${k('Offered / week', esc(V9FS.hm(T.off)), 'all teachers together')}${k('Booked', esc(V9FS.hm(T.fill)), T.off ? Math.round(T.fill / T.off * 100) + '% of offered' : '—')}${k('Still free', esc(V9FS.hm(T.left)), 'can take new students')}</div>`;
-  const find = `<div class="card flat fs-find"><div class="fbar">${fld('Find a free teacher: day', `<select onchange="V9FS.F.fd=this.value;PAGES['ac-att']()">${opts(V9FS.D7().map(d => [d, V9FS.dayName(d)]), F.fd)}</select>`)}${fld('Time', `<input type="time" value="${esc(F.ft)}" onchange="V9FS.F.ft=this.value;PAGES['ac-att']()">`)}${fld('Class length', `<select onchange="V9FS.F.fl=+this.value;PAGES['ac-att']()">${opts([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hours'], [120, '2 hours']], F.fl)}</select>`)}</div>${V9FS.find()}</div>`;
-  const bar = `<div class="card flat v9at-f"><div class="fbar">${fld('Search', `<input type="search" id="fs-q" placeholder="Teacher name or ID" value="${esc(F.q)}" oninput="V9FS.F.q=this.value;clearTimeout(V9FS.t);V9FS.t=setTimeout(()=>{PAGES['ac-att']();var i=document.getElementById('fs-q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)">`)}${fld('Show', `<select onchange="V9FS.F.only=this.value;PAGES['ac-att']()">${opts([['', 'All teachers'], ['free', 'With free time'], ['none', 'No slots added']], F.only)}</select>`)}</div></div>`;
+  const find = `<div class="card flat fs-find"><div class="fbar">${fld('Find a free teacher: day', `<select onchange="V9FS.F.fd=this.value;PAGES['ac-slots']()">${opts(V9FS.D7().map(d => [d, V9FS.dayName(d)]), F.fd)}</select>`)}${fld('Time', `<input type="time" value="${esc(F.ft)}" onchange="V9FS.F.ft=this.value;PAGES['ac-slots']()">`)}${fld('Class length', `<select onchange="V9FS.F.fl=+this.value;PAGES['ac-slots']()">${opts([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hours'], [120, '2 hours']], F.fl)}</select>`)}</div>${V9FS.find()}</div>`;
+  const bar = `<div class="card flat v9at-f"><div class="fbar">${fld('Search', `<input type="search" id="fs-q" placeholder="Teacher name or ID" value="${esc(F.q)}" oninput="V9FS.F.q=this.value;clearTimeout(V9FS.t);V9FS.t=setTimeout(()=>{PAGES['ac-slots']();var i=document.getElementById('fs-q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)">`)}${fld('Show', `<select onchange="V9FS.F.only=this.value;PAGES['ac-slots']()">${opts([['', 'All teachers'], ['free', 'With free time'], ['none', 'No slots added']], F.only)}</select>`)}</div></div>`;
   const cards = list.length ? list.map(r => {
     const open = !!F.open[r.m.id] || list.length === 1, W = r.W, can = V9FS.can(r.m.id);
-    return `<div class="card fs-t ${open ? 'is-open' : ''}"><button type="button" class="fs-th" aria-expanded="${open}" onclick="V9FS.F.open['${r.m.id}']=${!open};PAGES['ac-att']()"><span class="fs-nm"><b>${esc(r.m.name)}</b><small>${esc(r.m.id)}</small></span><span class="fs-tags">${W.n ? `<span class="pill p-ok">${dg(W.n)} ${W.n === 1 ? 'slot' : 'slots'}</span>` : '<span class="pill p-n">No slots added</span>'}<span class="pill p-n">${dg(W.T.cls)} ${W.T.cls === 1 ? 'session' : 'sessions'}</span></span><span class="fs-left">${W.n ? `<b>${esc(V9FS.hm(W.T.left))}</b> left <small>/ week</small>` : ''}</span><span class="fs-ar">${ic('chev')}</span></button>${open ? `<div class="fs-tb">${can ? V9FS.form(r.m.id) : ''}${W.n || W.T.cls ? V9FS.chart(r.m, can) : SCH.empty('This teacher has not added free slots yet.')}</div>` : ''}</div>`;
+    return `<div class="card fs-t ${open ? 'is-open' : ''}"><button type="button" class="fs-th" aria-expanded="${open}" onclick="V9FS.F.open['${r.m.id}']=${!open};PAGES['ac-slots']()"><span class="fs-nm"><b>${esc(r.m.name)}</b><small>${esc(r.m.id)}</small></span><span class="fs-tags">${W.n ? `<span class="pill p-ok">${dg(W.n)} ${W.n === 1 ? 'slot' : 'slots'}</span>` : '<span class="pill p-n">No slots added</span>'}<span class="pill p-n">${dg(W.T.cls)} ${W.T.cls === 1 ? 'session' : 'sessions'}</span></span><span class="fs-left">${W.n ? `<b>${esc(V9FS.hm(W.T.left))}</b> left <small>/ week</small>` : ''}</span><span class="fs-ar">${ic('chev')}</span></button>${open ? `<div class="fs-tb">${can ? V9FS.form(r.m.id) : ''}${W.n || W.T.cls ? V9FS.chart(r.m, can) : SCH.empty('This teacher has not added free slots yet.')}</div>` : ''}</div>`;
   }).join('') : SCH.empty('No teacher matches.');
-  SCH.page('', '', `${V9FS.chips()}${ks}${find}${bar}<div class="fs-list">${cards}</div>`);
+  SCH.page('', 'Each teacher’s free time, booked time, and who is free when', `${ks}${V9FS.askPanel()}${find}${bar}<div class="fs-list">${cards}</div>`);
 };
 V9FS.chips = () => {
   const tabs = [['stu', 'Students'], ['day', 'Day view'], ['month', 'Month view'], ['men', 'Teacher view'], ['fs', 'Free slots']].concat(typeof V9A !== 'undefined' && V9A.can && V9A.can() ? [['log', 'Log']] : []);
-  return `<div class="chips" role="tablist" style="margin-bottom:14px">${tabs.map(t => `<button type="button" role="tab" class="${t[0] === 'fs' ? 'on' : ''}" onclick="SCH.OS.attView='${t[0]}';PAGES['ac-att']()">${t[1]}</button>`).join('')}</div>`;
+  return `<div class="chips" role="tablist" style="margin-bottom:14px">${tabs.map(t => `<button type="button" role="tab" class="${t[0] === 'fs' ? 'on' : ''}" onclick="${t[0] === 'fs' ? "go('ac-slots')" : `SCH.OS.attView='${t[0]}';go('ac-att')`}">${t[1]}</button>`).join('')}</div>`;
 };
 
+/* the teacher's own page, and the office list, each in the menu */
+V9FS.myPage = () => {
+  const m = MENTORS.find(x => x.id === V9FS.me());
+  SCH.page('', 'Tell the office when you can teach. Your classes are taken out, and what is left is your free time.', m ? V9FS.mine() : SCH.empty('Your teacher profile was not found. Ask the office.'));
+};
+V9FS.nudge = () => {
+  const m = MENTORS.find(x => x.id === V9FS.me()); if (!m || V9FS.slots(m).length) return '';
+  return `<div class="card fs-nudge" role="region" aria-label="Free slots"><div><b>Add your free slots</b><p>Tell the office on which days and times you can teach. It takes one minute and helps place new students with you.</p></div><button class="btn p" type="button" onclick="go('tp-slots')">${ic('plus')}Add free slots</button></div>`;
+};
+PAGES['ac-slots'] = () => V9FS.page();
+PAGES['tp-slots'] = () => V9FS.myPage();
 (() => {
   const a0 = PAGES['ac-att'];
   PAGES['ac-att'] = function () {
-    if (ST.role === 'Mentor' || ST.role === 'Student') return a0.apply(this, arguments);
-    if (SCH.OS.attView === 'fs') return V9FS.page();
+    if (SCH.OS.attView === 'fs') SCH.OS.attView = 'stu';
     const r = a0.apply(this, arguments);
     const c = document.querySelector('#view .chips');
-    if (c && !c.querySelector('[data-fs]') && ![...c.children].some(x => /^Free slots$/.test(x.textContent.trim()))) {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-fs', ''); b.textContent = 'Free slots'; b.onclick = () => { SCH.OS.attView = 'fs'; PAGES['ac-att'](); };
+    if (ST.role !== 'Mentor' && ST.role !== 'Student' && c && !c.querySelector('[data-fs]') && ![...c.children].some(x => /^Free slots$/.test(x.textContent.trim()))) {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-fs', ''); b.textContent = 'Free slots'; b.onclick = () => go('ac-slots');
       const log = [...c.children].find(x => /^Log$/.test(x.textContent.trim())); c.insertBefore(b, log || null);
     }
     return r;
   };
-  const r0 = PAGES['tp-routine'];
-  PAGES['tp-routine'] = function () {
+  const h0 = PAGES['tp-home'];
+  PAGES['tp-home'] = function () {
+    const r = h0.apply(this, arguments);
+    try { const pg = document.querySelector('#view .page'); if (pg && ST.role === 'Mentor' && !pg.querySelector('.fs-nudge')) { const n = V9FS.nudge(); if (n) pg.insertAdjacentHTML('afterbegin', n); } } catch (e) { console.warn('[FTA] free slots nudge', e); }
+    return r;
+  };
+})();
+
+/* ---------- reminders: how a teacher is asked to fill in their slots ---------- */
+V9FS.pending = () => MENTORS.filter(m => m.status !== 'Inactive' && !V9FS.slots(m).length);
+V9FS.ask = m => `Assalamu alaikum ${m.name}. Please add your weekly free slots in the FTA app (menu: My free slots). Choose the days and times you can teach. It takes one minute, and the office uses it to place new students with you. Thank you.`;
+V9FS.wa = id => { const m = MENTORS.find(x => x.id === id); if (!m) return; if (!m.phone) { toast('This teacher has no phone number saved'); return; } window.open(waLink(m.phone, V9FS.ask(m)), '_blank', 'noopener'); };
+V9FS.copy = id => { const m = MENTORS.find(x => x.id === id); if (!m) return; try { navigator.clipboard.writeText(V9FS.ask(m)).then(() => toast('Message copied'), () => toast('Could not copy')); } catch (e) { toast('Could not copy'); } };
+V9FS.askPanel = () => {
+  const P = V9FS.pending(); if (!P.length) return '';
+  return `<div class="card fs-ask"><div class="ch"><div><h2>${dg(P.length)} ${P.length === 1 ? 'teacher has' : 'teachers have'} not added slots</h2><p>They also see a reminder in the app each day until they do</p></div></div>${P.map(m => `<div class="fs-ar"><span><b>${esc(m.name)}</b><small>${esc(m.id)}</small></span><span class="fs-aa"><button class="btn" type="button" onclick="V9FS.wa('${m.id}')">${ic('chat')}WhatsApp</button><button class="btn" type="button" onclick="V9FS.copy('${m.id}')">Copy message</button></span></div>`).join('')}</div>`;
+};
+V9FS.dayKey = () => 'fta.fs.snooze.' + V9FS.me();
+V9FS.snoozed = () => { try { return localStorage.getItem(V9FS.dayKey()) === String(TODAY); } catch (e) { return false; } };
+V9FS.later = () => { try { localStorage.setItem(V9FS.dayKey(), String(TODAY)); } catch (e) { } closeSheet(); };
+V9FS.popup = () => {
+  sheet('NEW · FREE SLOTS', 'Add your free slots',
+    `<p style="line-height:1.6;margin:0 0 16px">The office needs to know when you can teach, so new students are placed at times that suit you. Choose the days and times you are free. It takes one minute.</p><div class="fs-pa"><button class="btn p" type="button" onclick="go('tp-slots')">${ic('plus')}Add free slots</button><button class="btn" type="button" onclick="V9FS.later()">Remind me tomorrow</button></div>`);
+};
+V9FS.strip = () => {
+  const m = MENTORS.find(x => x.id === V9FS.me()); if (!m || V9FS.slots(m).length) return '';
+  return `<button type="button" class="fs-strip" onclick="go('tp-slots')">${ic('clock')}<span><b>Your free slots are missing.</b> Tap to add them.</span>${ic('arrow')}</button>`;
+};
+(() => {
+  const r0 = render;
+  render = function () {
     const r = r0.apply(this, arguments);
     try {
-      const wk = document.querySelector('#view .rt-wk'), card = wk && wk.closest('.card');
-      if (card && !document.querySelector('#view .fs-mine')) card.insertAdjacentHTML('beforebegin', V9FS.mine() + '<div style="height:12px"></div>');
-    } catch (e) { console.warn('[FTA] free slots', e); }
+      if (ST.role === 'Mentor' && ST.page !== 'tp-slots') {
+        const pg = document.querySelector('#view .page'), st = V9FS.strip();
+        if (pg && st && !pg.querySelector('.fs-strip')) pg.insertAdjacentHTML('afterbegin', st);
+        if (st && !V9FS.shown && !V9FS.snoozed() && $('#ov').hidden) { V9FS.shown = true; setTimeout(() => { if ($('#ov').hidden && ST.role === 'Mentor') V9FS.popup(); }, 600); }
+      }
+    } catch (e) { console.warn('[FTA] free slots reminder', e); }
     return r;
+  };
+  const n0 = notifs;
+  notifs = function () {
+    const N = n0.apply(this, arguments) || [];
+    try {
+      if (ST.role === 'Mentor' && V9FS.strip()) N.unshift({ k: 'warn', i: 'clock', t: 'Add your free slots', d: 'Tell the office when you can teach', go: "go('tp-slots')" });
+      else if (['Owner', 'Admin', 'Junior Admin'].includes(ST.role)) { const P = V9FS.pending(); if (P.length && MENTORS.length) N.push({ k: 'info', i: 'clock', t: P.length + (P.length === 1 ? ' teacher has' : ' teachers have') + ' not added free slots', d: P.map(m => m.name).slice(0, 3).join(', '), go: "go('ac-slots')" }); }
+    } catch (e) { console.warn('[FTA] free slots notif', e); }
+    return N;
+  };
+})();
+
+;
+/* =====================================================================
+   FTA · v9ex — Edit an expense that is already entered
+   The expense window had Voucher, Record payment and Delete, but no Edit, so a wrong payee,
+   amount, date, account or month could not be corrected.
+   Edit changes the same record, so account balances, the voucher and every report follow at once.
+   Rules that keep the books right:
+     · a locked month can be edited by the Owner only
+     · the total cannot be set below what is already paid
+     · a payment made later (Record payment) keeps its own date and account
+     · changing the amount, the paid amount or the account needs a reason
+     · moving an expense to or from the QIT fund moves the QIT payable with it
+     · every edit is written to the activity log and to the expense's own history
+   ===================================================================== */
+const V9EX = window.V9EX = { busy: false };
+
+V9EX.can = e => !!(R_().edit && can('expenses')) && !(e && locked(e.month) && ST.role !== 'Owner');
+V9EX.later = e => (e.v9pays || []).reduce((s, x) => s + (+x.amt || 0), 0);
+V9EX.n = v => { const n = Math.round(+v); return Number.isFinite(n) ? n : 0; };
+
+V9EX.open = id => {
+  const e = EXPENSES.find(x => x.id === id); if (!e) return;
+  if (!(R_().edit && can('expenses'))) { toast('You do not have permission to edit expenses'); return; }
+  if (locked(e.month) && ST.role !== 'Owner') { toast(mlab(e.month) + ' is locked. Only the Owner can edit it.'); return; }
+  const later = V9EX.later(e), first = Math.max(0, (+e.paid || 0) - later);
+  const months = MONTHS.slice(); if (!months.includes(e.month)) months.push(e.month);
+  const cats = EXP_CATS.slice(); if (!cats.includes(e.cat)) cats.push(e.cat);
+  const accts = ACCOUNTS.map(a => [a.id, a.name]).concat([['FUND-QIT', 'QIT fund (borrowed)']]);
+  if (e.acct && !accts.some(a => a[0] === e.acct)) accts.push([e.acct, accName(e.acct)]);
+  sheet('EDIT EXPENSE · ' + e.id, esc(e.payee || e.cat),
+    `<div class="grid g2">
+      ${fld('Expense date', `<input id="v9ex-d" type="date" value="${esc(e.date || TODAY)}">`)}
+      ${fld('Applicable month', `<select id="v9ex-m">${opts(months.slice().sort().reverse().map(x => [x, mlab(x) + (locked(x) ? ' (locked)' : '')]), e.month)}</select>`)}
+      ${fld('Category', `<select id="v9ex-c">${opts(cats, e.cat)}</select>`)}
+      ${fld('Classification', `<select id="v9ex-k">${opts(Object.keys(CLS_TXT).map(k => [k, CLS_TXT[k]]), e.cls)}</select>`)}
+      ${fld('Payee / vendor', `<input id="v9ex-p" value="${esc(e.payee || '')}" maxlength="120">`)}
+      ${fld('Total amount (BDT)', `<input id="v9ex-a" type="number" min="1" step="1" value="${+e.amt || ''}">`)}
+      ${fld(later ? 'Paid at entry (BDT)' : 'Paid (BDT)', `<input id="v9ex-pd" type="number" min="0" step="1" value="${first}">`, later ? 'Payments added later (' + money(later) + ') are kept as they are' : '')}
+      ${fld('Payment account', `<select id="v9ex-ac">${opts(accts, e.acct || '')}</select>`, later ? 'Applies to the amount paid at entry' : '')}
+    </div>
+    <div style="margin-top:10px">${fld('Description', `<input id="v9ex-ds" value="${esc(e.desc || '')}" maxlength="240">`)}</div>
+    <div id="v9ex-sum"></div>
+    <div style="margin-top:10px">${fld('Reason for the change', `<input id="v9ex-r" maxlength="160" placeholder="Needed when the amount, paid amount or account changes">`)}</div>
+    <div class="acts"><button class="btn" type="button" onclick="expView('${e.id}')">Cancel</button><button class="btn p" type="button" id="v9ex-save" onclick="V9EX.save('${e.id}')">${ic('check')}Save changes</button></div>`);
+  const a = $('#v9ex-a'), pd = $('#v9ex-pd'), box = $('#v9ex-sum');
+  const draw = () => {
+    const t = Math.max(0, V9EX.n(a.value)), p = Math.max(0, V9EX.n(pd.value)) + later, rem = t - p;
+    box.innerHTML = `<div class="v9-pp" style="margin-top:12px"><div><small>Total</small><b class="num">${money(t)}</b></div><div class="now"><small>Paid</small><b class="num">${money(p)}</b></div><div class="${rem > 0 ? 'pend' : rem < 0 ? 'bad' : 'ok'}"><small>${rem < 0 ? 'Paid is more than the total' : rem > 0 ? 'Remaining · Pending' : 'Remaining'}</small><b class="num">${money(Math.max(0, rem))}</b></div></div>`;
+  };
+  a.addEventListener('input', draw); pd.addEventListener('input', draw); draw();
+};
+
+V9EX.save = id => {
+  if (V9EX.busy) return;
+  const e = EXPENSES.find(x => x.id === id); if (!e) return;
+  if (locked(e.month) && ST.role !== 'Owner') { toast(mlab(e.month) + ' is locked. Only the Owner can edit it.'); return; }
+  const later = V9EX.later(e), old = { date: e.date, month: e.month, cat: e.cat, cls: e.cls, payee: e.payee, desc: e.desc, amt: +e.amt || 0, paid: +e.paid || 0, acct: e.acct || '' };
+  const n = { date: $('#v9ex-d').value || old.date, month: $('#v9ex-m').value, cat: $('#v9ex-c').value, cls: $('#v9ex-k').value, payee: $('#v9ex-p').value.trim(), desc: $('#v9ex-ds').value.trim(), amt: V9EX.n($('#v9ex-a').value), acct: $('#v9ex-ac').value };
+  const first = Math.max(0, V9EX.n($('#v9ex-pd').value)); n.paid = first + later;
+  const why = $('#v9ex-r').value.trim();
+  if (!n.payee) { toast('Enter the payee'); return; }
+  if (n.amt <= 0) { toast('Enter the total amount'); return; }
+  if (n.paid > n.amt) { toast('Paid (' + money(n.paid) + ') cannot be more than the total (' + money(n.amt) + ')'); return; }
+  if (locked(n.month) && ST.role !== 'Owner') { toast(mlab(n.month) + ' is locked. Choose another month.'); return; }
+  const money_ch = n.amt !== old.amt || n.paid !== old.paid || n.acct !== old.acct;
+  if (money_ch && why.length < 3) { toast('Write a short reason for changing the amount, paid amount or account'); $('#v9ex-r').focus(); return; }
+  const L = { date: 'date', month: 'month', cat: 'category', cls: 'classification', payee: 'payee', desc: 'description', amt: 'total', paid: 'paid', acct: 'account' };
+  const ch = Object.keys(L).filter(k => String(n[k]) !== String(old[k])).map(k => ({ f: L[k], from: old[k], to: n[k] }));
+  if (!ch.length) { toast('Nothing was changed'); expView(id); return; }
+  V9EX.busy = true; const btn = $('#v9ex-save'); if (btn) btn.disabled = true;
+  try {
+    Object.assign(e, n);
+    if (e.acct === 'FUND-QIT' || old.acct === 'FUND-QIT') {
+      const q = OTHERS && OTHERS[0]; if (q) q.orig = Math.max(0, (+q.orig || 0) - (old.acct === 'FUND-QIT' ? old.amt : 0) + (n.acct === 'FUND-QIT' ? n.amt : 0));
+    }
+    (e.v9hist = e.v9hist || []).push({ at: new Date().toISOString(), by: ME().name, why, ch: ch.map(c => ({ f: c.f, from: String(c.from), to: String(c.to) })) });
+    MOVES = movements();
+    log('Expense edited', e.id + ' · ' + e.cat + ' · ' + e.payee, ch.map(c => c.f).join(', ') + (why ? ' · ' + why : ''));
+    render(); expView(id); toast('Expense updated');
+  } catch (err) { console.error('[FTA] expense edit', err); toast('Could not save. Nothing was changed on screen, please try again'); }
+  finally { V9EX.busy = false; }
+};
+
+V9EX.hist = e => (e.v9hist || []).length ? `<div class="v9-hist"><b>Changes</b>${e.v9hist.slice().reverse().map(h => `<span>${esc(fdate(String(h.at).slice(0, 10)))} · ${esc(h.by || '')}: ${h.ch.map(c => esc(c.f)).join(', ')}${h.why ? ' · “' + esc(h.why) + '”' : ''}</span>`).join('')}</div>` : '';
+
+(() => {
+  const ev = expView;
+  expView = function (id) {
+    ev.apply(this, arguments);
+    try {
+      const e = EXPENSES.find(x => x.id === id), acts = document.querySelector('#sheet .acts'); if (!e || !acts) return;
+      if (V9EX.can(e)) acts.insertAdjacentHTML('afterbegin', `<button class="btn" type="button" onclick="V9EX.open('${id}')">${ic('edit')}Edit</button>`);
+      const h = V9EX.hist(e); if (h) acts.insertAdjacentHTML('beforebegin', h);
+    } catch (x) { console.warn('[FTA] expense edit button', x); }
   };
 })();
 

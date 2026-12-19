@@ -6518,8 +6518,8 @@ SCH.LOG = [
    PAGES, ROLES AND PERMISSIONS
    ===================================================================== */
 SCH.NEWNAV = {
-  academics: ['Academics', [['ac-classes', 'Classes & Subjects', 'cap'], ['ac-att', 'Attendance', 'clip'], ['ac-exams', 'Exams & Results', 'award'], ['ac-routine', 'Routine', 'cal']]],
-  teach: ['My teaching', [['tp-home', 'My Day', 'home'], ['tp-classes', 'My Classes', 'cap'], ['tp-att', 'Attendance', 'clip'], ['tp-hw', 'Homework', 'book'], ['tp-marks', 'Marks Entry', 'award'], ['tp-routine', 'My Routine', 'cal']]],
+  academics: ['Academics', [['ac-classes', 'Classes & Subjects', 'cap'], ['ac-att', 'Attendance', 'clip'], ['ac-exams', 'Exams & Results', 'award'], ['ac-routine', 'Routine', 'cal'], ['ac-slots', 'Free slots', 'clock']]],
+  teach: ['My teaching', [['tp-home', 'My Day', 'home'], ['tp-classes', 'My Classes', 'cap'], ['tp-att', 'Attendance', 'clip'], ['tp-hw', 'Homework', 'book'], ['tp-marks', 'Marks Entry', 'award'], ['tp-routine', 'My Routine', 'cal'], ['tp-slots', 'My free slots', 'clock']]],
   access: ['Access', [['ac-logins', 'Logins & Codes', 'key'], ['ac-roles', 'Roles & Permissions', 'shield'], ['ac-safety', 'Data Safety', 'archive']]]
 };
 (function register() {
@@ -6529,16 +6529,16 @@ SCH.NEWNAV = {
   NAV.splice(at('My work'), 0, SCH.NEWNAV.access);
   Object.values(SCH.NEWNAV).forEach(g => g[1].forEach(f => { FLAT.push(f); PAGE_ICON[f[0]] = f[2]; }));
   Object.assign(SUBS, {
-    'ac-classes': 'Classes, sections, subjects and who teaches them', 'ac-att': 'Who came to class, by date, class and subject', 'ac-exams': 'Exams, marks from teachers, review and published results', 'ac-routine': 'The weekly timetable for every class and teacher',
+    'ac-classes': 'Classes, sections, subjects and who teaches them', 'ac-att': 'Who came to class, by date, class and subject', 'ac-exams': 'Exams, marks from teachers, review and published results', 'ac-slots': 'Each teacher’s free time, booked time and who is free when', 'tp-slots': 'Add the times you can teach and see how many are still free', 'ac-routine': 'The weekly timetable for every class and teacher',
     'tp-home': 'Today’s classes, attendance, homework and marks', 'tp-classes': 'Your subjects and the students in each', 'tp-att': 'Mark who is present, late or absent', 'tp-hw': 'Set, change and check homework', 'tp-marks': 'Enter exam marks and send them for review', 'tp-routine': 'Your weekly timetable',
     'ac-logins': 'Teacher access codes, staff sign-in and active devices', 'ac-roles': 'Who can see, add, edit, delete and approve each part of the app', 'ac-safety': 'Recycle bin, delete rules and the record date range'
   });
   const own = ROLES.Owner.pages;
-  ['ac-classes', 'ac-att', 'ac-exams', 'ac-routine', 'ac-logins', 'ac-roles', 'ac-safety'].forEach(p => own.includes(p) || own.push(p));
-  ROLES.Mentor.pages = ['tp-home', 'tp-classes', 'tp-att', 'tp-hw', 'tp-marks', 'tp-routine', 'mystatement'];
+  ['ac-classes', 'ac-att', 'ac-exams', 'ac-routine', 'ac-slots', 'ac-logins', 'ac-roles', 'ac-safety'].forEach(p => own.includes(p) || own.push(p));
+  ROLES.Mentor.pages = ['tp-home', 'tp-classes', 'tp-att', 'tp-hw', 'tp-marks', 'tp-routine', 'tp-slots', 'mystatement'];
   ROLES.Mentor.desc = 'Teacher Portal: own classes, attendance, homework, marks, routine and own salary statement. No fees, profit or other teachers.';
-  ROLES.Admin = { pages: ['dashboard', 'students', 'programmes', 'invoices', 'payments', 'mentors', 'ac-classes', 'ac-att', 'ac-exams', 'ac-routine', 'ac-logins', 'ac-safety', 'reports', 'activity', 'notes'], money: false, edit: true, approve: false, desc: 'School office head: students, classes, routine, exams, teacher logins. No profit or bank balances. Cannot change roles or settings.' };
-  ROLES['Junior Admin'] = { pages: ['dashboard', 'students', 'ac-classes', 'ac-att', 'ac-routine', 'ac-exams', 'notes'], money: false, edit: true, approve: false, desc: 'Front office: student details, attendance follow-up and routine. Cannot delete, see money totals or manage logins.' };
+  ROLES.Admin = { pages: ['dashboard', 'students', 'programmes', 'invoices', 'payments', 'mentors', 'ac-classes', 'ac-att', 'ac-exams', 'ac-routine', 'ac-slots', 'ac-logins', 'ac-safety', 'reports', 'activity', 'notes'], money: false, edit: true, approve: false, desc: 'School office head: students, classes, routine, exams, teacher logins. No profit or bank balances. Cannot change roles or settings.' };
+  ROLES['Junior Admin'] = { pages: ['dashboard', 'students', 'ac-classes', 'ac-att', 'ac-routine', 'ac-slots', 'ac-exams', 'notes'], money: false, edit: true, approve: false, desc: 'Front office: student details, attendance follow-up and routine. Cannot delete, see money totals or manage logins.' };
 })();
 
 /* modules × actions. 'v' view · 'a' add · 'e' edit · 'd' delete · 'p' approve / publish */
@@ -6547,7 +6547,7 @@ SCH.MODS = [
   ['fees', 'Invoices & dues', ['invoices'], 'vaedp'], ['pay', 'Payments', ['payments'], 'vaedp'], ['tea', 'Teachers', ['mentors'], 'vaed'], ['payroll', 'Teacher payroll', ['payroll'], 'vaep'],
   ['exp', 'Expenses', ['expenses'], 'vaedp'], ['acc', 'Accounts & loans', ['accounts', 'loans'], 'vaed'], ['rep', 'Reports', ['reports'], 'v'],
   ['cls', 'Classes & subjects', ['ac-classes', 'tp-classes', 'tp-home'], 'vaed'], ['att', 'Attendance', ['ac-att', 'tp-att'], 'vae'], ['hw', 'Homework', ['tp-hw'], 'vaed'],
-  ['exam', 'Exams & results', ['ac-exams', 'tp-marks'], 'vaedp'], ['rout', 'Routine', ['ac-routine', 'tp-routine'], 'vae'], ['notes', 'Notes', ['notes'], 'vaed'],
+  ['exam', 'Exams & results', ['ac-exams', 'tp-marks'], 'vaedp'], ['rout', 'Routine', ['ac-routine', 'tp-routine', 'ac-slots', 'tp-slots'], 'vae'], ['notes', 'Notes', ['notes'], 'vaed'],
   ['logins', 'Logins & codes', ['ac-logins'], 'vaed'], ['roles', 'Roles & permissions', ['ac-roles'], 've'], ['safety', 'Data safety & recycle bin', ['ac-safety'], 'vd'],
   ['log', 'Activity log', ['activity'], 'v'], ['set', 'Settings', ['settings'], 've'], ['mine', 'My salary statement', ['mystatement'], 'v']
 ];
